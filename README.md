@@ -46,8 +46,10 @@ Sources are in `artifacts/paper_evidence/` and listed in `reports/readiness/PHAS
 | BugsInPy (real bugs) | 147 pairs, 39 bugs | 0.410 [0.326, 0.494] | `DIAGNOSTIC_REPORT.md` |
 | SBG V6 minus V5 (H5) | V10 | +0.0029 [+0.0003, +0.0060], Holm p = 0.090, not rejected | `V10_INDEPENDENT_EVALUATION.json` |
 
-The H4 null does not show equivalence: the intervals leave roughly 0.05 to 0.07 AUROC open. No artifact-backed
-random-forest score exists yet, so none is reported (see claim R1 in `CLAIMS.md`).
+The H4 null does not show equivalence: the intervals leave roughly 0.05 to 0.07 AUROC open. An exploratory, script-backed
+random forest on execution statistics plus edit size (tuned on development programs only) reaches 0.947 [0.921, 0.968] on V10
+(claim R1), above SBG V5: SBG V5 minus random forest is -0.050 [-0.084, -0.017] (claim R2). That gap is borderline after
+multiplicity correction (claims P71b and P71c); the earlier hand-typed random-forest value did not reproduce (claim R1x).
 
 ## Limitations
 

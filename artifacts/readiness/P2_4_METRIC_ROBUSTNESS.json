@@ -1,0 +1,1086 @@
+{
+  "artifact": "P2_4_METRIC_ROBUSTNESS",
+  "status": "EXPLORATORY (Phase 2; post hoc)",
+  "method": "Phase 2.4 EXPLORATORY: metric robustness / zero-score and tie dependence of SBG V5 AUROC (V10 headline A1 = 0.8968; V9c-val A2).\n\nReuses frozen helpers: sbg.statistics.auroc / cluster_bootstrap_ci (via evaluate_v9.ci), evaluate_v4_dev.pr_auc,\nevaluate_v9.matched_concordance.  Tie handling variants are obtained by passing tuple keys (score, +/-label) to the SAME frozen\nauroc / concordance code:  pessimistic key=(s,-label) puts positives below tied negatives; optimistic key=(s,label) above.\nProgram-cluster bootstrap, seed 42, 2000 resamples.  All variants EXPLORATORY.",
+  "headline_claim_ids": {
+    "V10": "A1 (0.896768)",
+    "V9c-val": "A2 (0.751372)"
+  },
+  "frozen_reproduction_asserts_passed": {
+    "V10_A1": {
+      "auroc": 0.896768,
+      "ci": [
+        0.862918,
+        0.921553
+      ]
+    },
+    "V10_M2": {
+      "concordance": 0.931034,
+      "n_matched_sets": 319,
+      "ci95_cluster_bootstrap": [
+        0.897213,
+        0.957295
+      ]
+    },
+    "V9c-val_A2": {
+      "auroc": 0.751372,
+      "ci": [
+        0.706258,
+        0.79356
+      ]
+    }
+  },
+  "V10": {
+    "sbg_v5": {
+      "n_pairs": 638,
+      "n_changed": 319,
+      "n_equivalent": 319,
+      "pooled_auroc_average_rank_ties(frozen)": {
+        "auroc": 0.896768,
+        "ci": [
+          0.862918,
+          0.921553
+        ]
+      },
+      "auprc_frozen_pr_auc": {
+        "value": 0.886215,
+        "chance_prevalence": 0.5
+      },
+      "tie_handling": {
+        "average": {
+          "auroc": 0.896768,
+          "ci": [
+            0.862918,
+            0.921553
+          ]
+        },
+        "pessimistic_ties_count_0": {
+          "auroc": 0.878706,
+          "ci": [
+            0.842419,
+            0.905706
+          ]
+        },
+        "optimistic_ties_count_1": {
+          "auroc": 0.91483,
+          "ci": [
+            0.8808,
+            0.939422
+          ]
+        }
+      },
+      "cross_label_pair_decomposition": {
+        "n_cross_label_pairs": 101761,
+        "tie_fraction": 0.036124,
+        "both_zero_tie_fraction": 0.035908,
+        "strict_win_fraction": 0.878706,
+        "by_zero_status": {
+          "pos>0_vs_neg=0": {
+            "n": 61103,
+            "share_of_pairs": 0.600456,
+            "auroc_contribution": 0.600456,
+            "category_auroc": 1.0
+          },
+          "pos=0_vs_neg>0": {
+            "n": 2088,
+            "share_of_pairs": 0.020519,
+            "auroc_contribution": 0.0,
+            "category_auroc": 0.0
+          },
+          "both_zero": {
+            "n": 3654,
+            "share_of_pairs": 0.035908,
+            "auroc_contribution": 0.017954,
+            "category_auroc": 0.5
+          },
+          "both_nonzero": {
+            "n": 34916,
+            "share_of_pairs": 0.343118,
+            "auroc_contribution": 0.278358,
+            "category_auroc": 0.811261
+          }
+        },
+        "note": "auroc_contribution values sum to the pooled AUROC; category_auroc is the win+0.5tie rate inside the category."
+      },
+      "exact_zero_rate": {
+        "all": 0.346395,
+        "changed": 0.056426,
+        "equivalent": 0.636364
+      },
+      "auroc_excluding_exact_zero_pairs": {
+        "n_pairs": 417,
+        "n_changed": 301,
+        "n_equivalent": 116,
+        "n_programs": 19,
+        "auroc": 0.811261,
+        "ci": [
+          0.721963,
+          0.879176
+        ],
+        "WARNING": "conditioning on score>0 removes 64% of EQUIVALENT but ~6% of CHANGED pairs; prevalence shifts; descriptive only"
+      },
+      "auroc_matched_sets_with_both_members_nonzero": {
+        "n_sets": 116,
+        "n_programs": 19,
+        "auroc": 0.843416,
+        "ci": [
+          0.762474,
+          0.906768
+        ]
+      },
+      "matched_set_concordance": {
+        "average(frozen)": {
+          "concordance": 0.931034,
+          "n_matched_sets": 319,
+          "ci95_cluster_bootstrap": [
+            0.897213,
+            0.957295
+          ]
+        },
+        "pessimistic": {
+          "concordance": 0.890282,
+          "n_matched_sets": 319,
+          "ci95_cluster_bootstrap": [
+            0.845361,
+            0.925926
+          ]
+        },
+        "optimistic": {
+          "concordance": 0.971787,
+          "n_matched_sets": 319,
+          "ci95_cluster_bootstrap": [
+            0.945087,
+            0.990991
+          ]
+        }
+      },
+      "matched_set_zero_patterns": {
+        "EQ=0/CH>0": 185,
+        "EQ=0/CH=0": 18,
+        "EQ>0/CH>0": 116,
+        "EQ>0/CH=0": 0
+      },
+      "matched_set_tie_fraction": 0.081505
+    },
+    "sbg_v3": {
+      "n_pairs": 638,
+      "n_changed": 319,
+      "n_equivalent": 319,
+      "pooled_auroc_average_rank_ties(frozen)": {
+        "auroc": 0.881743,
+        "ci": [
+          0.843338,
+          0.91115
+        ]
+      },
+      "auprc_frozen_pr_auc": {
+        "value": 0.875754,
+        "chance_prevalence": 0.5
+      },
+      "tie_handling": {
+        "average": {
+          "auroc": 0.881743,
+          "ci": [
+            0.843338,
+            0.91115
+          ]
+        },
+        "pessimistic_ties_count_0": {
+          "auroc": 0.860349,
+          "ci": [
+            0.816723,
+            0.892396
+          ]
+        },
+        "optimistic_ties_count_1": {
+          "auroc": 0.903136,
+          "ci": [
+            0.865086,
+            0.931133
+          ]
+        }
+      },
+      "cross_label_pair_decomposition": {
+        "n_cross_label_pairs": 101761,
+        "tie_fraction": 0.042787,
+        "both_zero_tie_fraction": 0.042511,
+        "strict_win_fraction": 0.860349,
+        "by_zero_status": {
+          "pos>0_vs_neg=0": {
+            "n": 61388,
+            "share_of_pairs": 0.603257,
+            "auroc_contribution": 0.603257,
+            "category_auroc": 1.0
+          },
+          "pos=0_vs_neg>0": {
+            "n": 2373,
+            "share_of_pairs": 0.023319,
+            "auroc_contribution": 0.0,
+            "category_auroc": 0.0
+          },
+          "both_zero": {
+            "n": 4326,
+            "share_of_pairs": 0.042511,
+            "auroc_contribution": 0.021256,
+            "category_auroc": 0.5
+          },
+          "both_nonzero": {
+            "n": 33674,
+            "share_of_pairs": 0.330913,
+            "auroc_contribution": 0.25723,
+            "category_auroc": 0.777336
+          }
+        },
+        "note": "auroc_contribution values sum to the pooled AUROC; category_auroc is the win+0.5tie rate inside the category."
+      },
+      "exact_zero_rate": {
+        "all": 0.355799,
+        "changed": 0.065831,
+        "equivalent": 0.645768
+      },
+      "auroc_excluding_exact_zero_pairs": {
+        "n_pairs": 411,
+        "n_changed": 298,
+        "n_equivalent": 113,
+        "n_programs": 19,
+        "auroc": 0.777336,
+        "ci": [
+          0.672745,
+          0.857557
+        ],
+        "WARNING": "conditioning on score>0 removes 64% of EQUIVALENT but ~6% of CHANGED pairs; prevalence shifts; descriptive only"
+      },
+      "auroc_matched_sets_with_both_members_nonzero": {
+        "n_sets": 113,
+        "n_programs": 19,
+        "auroc": 0.812985,
+        "ci": [
+          0.719734,
+          0.890849
+        ]
+      },
+      "matched_set_concordance": {
+        "average(frozen)": {
+          "concordance": 0.918495,
+          "n_matched_sets": 319,
+          "ci95_cluster_bootstrap": [
+            0.880719,
+            0.951713
+          ]
+        },
+        "pessimistic": {
+          "concordance": 0.868339,
+          "n_matched_sets": 319,
+          "ci95_cluster_bootstrap": [
+            0.815287,
+            0.914826
+          ]
+        },
+        "optimistic": {
+          "concordance": 0.968652,
+          "n_matched_sets": 319,
+          "ci95_cluster_bootstrap": [
+            0.940828,
+            0.993289
+          ]
+        }
+      },
+      "matched_set_zero_patterns": {
+        "EQ=0/CH>0": 185,
+        "EQ=0/CH=0": 21,
+        "EQ>0/CH>0": 113,
+        "EQ>0/CH=0": 0
+      },
+      "matched_set_tie_fraction": 0.100313
+    },
+    "sbg_temporal": {
+      "n_pairs": 638,
+      "n_changed": 319,
+      "n_equivalent": 319,
+      "pooled_auroc_average_rank_ties(frozen)": {
+        "auroc": 0.807013,
+        "ci": [
+          0.724626,
+          0.880514
+        ]
+      },
+      "auprc_frozen_pr_auc": {
+        "value": 0.78153,
+        "chance_prevalence": 0.5
+      },
+      "tie_handling": {
+        "average": {
+          "auroc": 0.807013,
+          "ci": [
+            0.724626,
+            0.880514
+          ]
+        },
+        "pessimistic_ties_count_0": {
+          "auroc": 0.685086,
+          "ci": [
+            0.543086,
+            0.81241
+          ]
+        },
+        "optimistic_ties_count_1": {
+          "auroc": 0.928941,
+          "ci": [
+            0.891361,
+            0.959224
+          ]
+        }
+      },
+      "cross_label_pair_decomposition": {
+        "n_cross_label_pairs": 101761,
+        "tie_fraction": 0.243856,
+        "both_zero_tie_fraction": 0.243659,
+        "strict_win_fraction": 0.685086,
+        "by_zero_status": {
+          "pos>0_vs_neg=0": {
+            "n": 66120,
+            "share_of_pairs": 0.649758,
+            "auroc_contribution": 0.649758,
+            "category_auroc": 1.0
+          },
+          "pos=0_vs_neg>0": {
+            "n": 2958,
+            "share_of_pairs": 0.029068,
+            "auroc_contribution": 0.0,
+            "category_auroc": 0.0
+          },
+          "both_zero": {
+            "n": 24795,
+            "share_of_pairs": 0.243659,
+            "auroc_contribution": 0.12183,
+            "category_auroc": 0.5
+          },
+          "both_nonzero": {
+            "n": 7888,
+            "share_of_pairs": 0.077515,
+            "auroc_contribution": 0.035426,
+            "category_auroc": 0.457023
+          }
+        },
+        "note": "auroc_contribution values sum to the pooled AUROC; category_auroc is the win+0.5tie rate inside the category."
+      },
+      "exact_zero_rate": {
+        "all": 0.583072,
+        "changed": 0.272727,
+        "equivalent": 0.893417
+      },
+      "auroc_excluding_exact_zero_pairs": {
+        "n_pairs": 266,
+        "n_changed": 232,
+        "n_equivalent": 34,
+        "n_programs": 19,
+        "auroc": 0.457023,
+        "ci": [
+          0.246086,
+          0.668345
+        ],
+        "WARNING": "conditioning on score>0 removes 64% of EQUIVALENT but ~6% of CHANGED pairs; prevalence shifts; descriptive only"
+      },
+      "auroc_matched_sets_with_both_members_nonzero": {
+        "n_sets": 29,
+        "n_programs": 14,
+        "auroc": 0.683115,
+        "ci": [
+          0.530612,
+          0.850178
+        ]
+      },
+      "matched_set_concordance": {
+        "average(frozen)": {
+          "concordance": 0.830721,
+          "n_matched_sets": 319,
+          "ci95_cluster_bootstrap": [
+            0.748437,
+            0.899691
+          ]
+        },
+        "pessimistic": {
+          "concordance": 0.69279,
+          "n_matched_sets": 319,
+          "ci95_cluster_bootstrap": [
+            0.540625,
+            0.820988
+          ]
+        },
+        "optimistic": {
+          "concordance": 0.968652,
+          "n_matched_sets": 319,
+          "ci95_cluster_bootstrap": [
+            0.942943,
+            0.988669
+          ]
+        }
+      },
+      "matched_set_zero_patterns": {
+        "EQ=0/CH>0": 203,
+        "EQ=0/CH=0": 82,
+        "EQ>0/CH>0": 29,
+        "EQ>0/CH=0": 5
+      },
+      "matched_set_tie_fraction": 0.275862
+    },
+    "sbg_state": {
+      "n_pairs": 638,
+      "n_changed": 319,
+      "n_equivalent": 319,
+      "pooled_auroc_average_rank_ties(frozen)": {
+        "auroc": 0.9171,
+        "ci": [
+          0.893309,
+          0.937922
+        ]
+      },
+      "auprc_frozen_pr_auc": {
+        "value": 0.909042,
+        "chance_prevalence": 0.5
+      },
+      "tie_handling": {
+        "average": {
+          "auroc": 0.9171,
+          "ci": [
+            0.893309,
+            0.937922
+          ]
+        },
+        "pessimistic_ties_count_0": {
+          "auroc": 0.887216,
+          "ci": [
+            0.859054,
+            0.911738
+          ]
+        },
+        "optimistic_ties_count_1": {
+          "auroc": 0.946984,
+          "ci": [
+            0.924449,
+            0.966675
+          ]
+        }
+      },
+      "cross_label_pair_decomposition": {
+        "n_cross_label_pairs": 101761,
+        "tie_fraction": 0.059767,
+        "both_zero_tie_fraction": 0.059217,
+        "strict_win_fraction": 0.887216,
+        "by_zero_status": {
+          "pos>0_vs_neg=0": {
+            "n": 77552,
+            "share_of_pairs": 0.762099,
+            "auroc_contribution": 0.762099,
+            "category_auroc": 1.0
+          },
+          "pos=0_vs_neg>0": {
+            "n": 1311,
+            "share_of_pairs": 0.012883,
+            "auroc_contribution": 0.0,
+            "category_auroc": 0.0
+          },
+          "both_zero": {
+            "n": 6026,
+            "share_of_pairs": 0.059217,
+            "auroc_contribution": 0.029609,
+            "category_auroc": 0.5
+          },
+          "both_nonzero": {
+            "n": 16872,
+            "share_of_pairs": 0.1658,
+            "auroc_contribution": 0.125392,
+            "category_auroc": 0.756283
+          }
+        },
+        "note": "auroc_contribution values sum to the pooled AUROC; category_auroc is the win+0.5tie rate inside the category."
+      },
+      "exact_zero_rate": {
+        "all": 0.446708,
+        "changed": 0.0721,
+        "equivalent": 0.821317
+      },
+      "auroc_excluding_exact_zero_pairs": {
+        "n_pairs": 353,
+        "n_changed": 296,
+        "n_equivalent": 57,
+        "n_programs": 19,
+        "auroc": 0.756283,
+        "ci": [
+          0.647736,
+          0.851803
+        ],
+        "WARNING": "conditioning on score>0 removes 64% of EQUIVALENT but ~6% of CHANGED pairs; prevalence shifts; descriptive only"
+      },
+      "auroc_matched_sets_with_both_members_nonzero": {
+        "n_sets": 57,
+        "n_programs": 16,
+        "auroc": 0.787319,
+        "ci": [
+          0.703491,
+          0.879357
+        ]
+      },
+      "matched_set_concordance": {
+        "average(frozen)": {
+          "concordance": 0.946708,
+          "n_matched_sets": 319,
+          "ci95_cluster_bootstrap": [
+            0.926036,
+            0.962798
+          ]
+        },
+        "pessimistic": {
+          "concordance": 0.902821,
+          "n_matched_sets": 319,
+          "ci95_cluster_bootstrap": [
+            0.868502,
+            0.928793
+          ]
+        },
+        "optimistic": {
+          "concordance": 0.990596,
+          "n_matched_sets": 319,
+          "ci95_cluster_bootstrap": [
+            0.973941,
+            1.0
+          ]
+        }
+      },
+      "matched_set_zero_patterns": {
+        "EQ=0/CH>0": 239,
+        "EQ=0/CH=0": 23,
+        "EQ>0/CH>0": 57,
+        "EQ>0/CH=0": 0
+      },
+      "matched_set_tie_fraction": 0.087774
+    }
+  },
+  "V9c-val": {
+    "sbg_v5": {
+      "n_pairs": 432,
+      "n_changed": 216,
+      "n_equivalent": 216,
+      "pooled_auroc_average_rank_ties(frozen)": {
+        "auroc": 0.751372,
+        "ci": [
+          0.706258,
+          0.79356
+        ]
+      },
+      "auprc_frozen_pr_auc": {
+        "value": 0.715618,
+        "chance_prevalence": 0.5
+      },
+      "tie_handling": {
+        "average": {
+          "auroc": 0.751372,
+          "ci": [
+            0.706258,
+            0.79356
+          ]
+        },
+        "pessimistic_ties_count_0": {
+          "auroc": 0.705911,
+          "ci": [
+            0.625723,
+            0.764133
+          ]
+        },
+        "optimistic_ties_count_1": {
+          "auroc": 0.796832,
+          "ci": [
+            0.773678,
+            0.825564
+          ]
+        }
+      },
+      "cross_label_pair_decomposition": {
+        "n_cross_label_pairs": 46656,
+        "tie_fraction": 0.090921,
+        "both_zero_tie_fraction": 0.089828,
+        "strict_win_fraction": 0.705911,
+        "by_zero_status": {
+          "pos>0_vs_neg=0": {
+            "n": 23241,
+            "share_of_pairs": 0.498135,
+            "auroc_contribution": 0.498135,
+            "category_auroc": 1.0
+          },
+          "pos=0_vs_neg>0": {
+            "n": 2937,
+            "share_of_pairs": 0.06295,
+            "auroc_contribution": 0.0,
+            "category_auroc": 0.0
+          },
+          "both_zero": {
+            "n": 4191,
+            "share_of_pairs": 0.089828,
+            "auroc_contribution": 0.044914,
+            "category_auroc": 0.5
+          },
+          "both_nonzero": {
+            "n": 16287,
+            "share_of_pairs": 0.349087,
+            "auroc_contribution": 0.208323,
+            "category_auroc": 0.596764
+          }
+        },
+        "note": "auroc_contribution values sum to the pooled AUROC; category_auroc is the win+0.5tie rate inside the category."
+      },
+      "exact_zero_rate": {
+        "all": 0.37037,
+        "changed": 0.152778,
+        "equivalent": 0.587963
+      },
+      "auroc_excluding_exact_zero_pairs": {
+        "n_pairs": 272,
+        "n_changed": 183,
+        "n_equivalent": 89,
+        "n_programs": 11,
+        "auroc": 0.596764,
+        "ci": [
+          0.533166,
+          0.66672
+        ],
+        "WARNING": "conditioning on score>0 removes 64% of EQUIVALENT but ~6% of CHANGED pairs; prevalence shifts; descriptive only"
+      },
+      "auroc_matched_sets_with_both_members_nonzero": {
+        "n_sets": 89,
+        "n_programs": 11,
+        "auroc": 0.623027,
+        "ci": [
+          0.570903,
+          0.672546
+        ]
+      },
+      "matched_set_concordance": {
+        "average(frozen)": {
+          "concordance": 0.805556,
+          "n_matched_sets": 216,
+          "ci95_cluster_bootstrap": [
+            0.738208,
+            0.860619
+          ]
+        },
+        "pessimistic": {
+          "concordance": 0.662037,
+          "n_matched_sets": 216,
+          "ci95_cluster_bootstrap": [
+            0.542453,
+            0.759657
+          ]
+        },
+        "optimistic": {
+          "concordance": 0.949074,
+          "n_matched_sets": 216,
+          "ci95_cluster_bootstrap": [
+            0.930233,
+            0.969027
+          ]
+        }
+      },
+      "matched_set_zero_patterns": {
+        "EQ=0/CH>0": 94,
+        "EQ=0/CH=0": 33,
+        "EQ>0/CH>0": 89,
+        "EQ>0/CH=0": 0
+      },
+      "matched_set_tie_fraction": 0.287037
+    },
+    "sbg_v3": {
+      "n_pairs": 432,
+      "n_changed": 216,
+      "n_equivalent": 216,
+      "pooled_auroc_average_rank_ties(frozen)": {
+        "auroc": 0.739916,
+        "ci": [
+          0.698404,
+          0.779327
+        ]
+      },
+      "auprc_frozen_pr_auc": {
+        "value": 0.704439,
+        "chance_prevalence": 0.5
+      },
+      "tie_handling": {
+        "average": {
+          "auroc": 0.739916,
+          "ci": [
+            0.698404,
+            0.779327
+          ]
+        },
+        "pessimistic_ties_count_0": {
+          "auroc": 0.684199,
+          "ci": [
+            0.610919,
+            0.743206
+          ]
+        },
+        "optimistic_ties_count_1": {
+          "auroc": 0.795632,
+          "ci": [
+            0.770248,
+            0.824103
+          ]
+        }
+      },
+      "cross_label_pair_decomposition": {
+        "n_cross_label_pairs": 46656,
+        "tie_fraction": 0.111433,
+        "both_zero_tie_fraction": 0.110232,
+        "strict_win_fraction": 0.684199,
+        "by_zero_status": {
+          "pos>0_vs_neg=0": {
+            "n": 24881,
+            "share_of_pairs": 0.533286,
+            "auroc_contribution": 0.533286,
+            "category_auroc": 1.0
+          },
+          "pos=0_vs_neg>0": {
+            "n": 2849,
+            "share_of_pairs": 0.061064,
+            "auroc_contribution": 0.0,
+            "category_auroc": 0.0
+          },
+          "both_zero": {
+            "n": 5143,
+            "share_of_pairs": 0.110232,
+            "auroc_contribution": 0.055116,
+            "category_auroc": 0.5
+          },
+          "both_nonzero": {
+            "n": 13783,
+            "share_of_pairs": 0.295418,
+            "auroc_contribution": 0.151513,
+            "category_auroc": 0.512878
+          }
+        },
+        "note": "auroc_contribution values sum to the pooled AUROC; category_auroc is the win+0.5tie rate inside the category."
+      },
+      "exact_zero_rate": {
+        "all": 0.407407,
+        "changed": 0.171296,
+        "equivalent": 0.643519
+      },
+      "auroc_excluding_exact_zero_pairs": {
+        "n_pairs": 256,
+        "n_changed": 179,
+        "n_equivalent": 77,
+        "n_programs": 11,
+        "auroc": 0.512878,
+        "ci": [
+          0.433177,
+          0.59901
+        ],
+        "WARNING": "conditioning on score>0 removes 64% of EQUIVALENT but ~6% of CHANGED pairs; prevalence shifts; descriptive only"
+      },
+      "auroc_matched_sets_with_both_members_nonzero": {
+        "n_sets": 77,
+        "n_programs": 11,
+        "auroc": 0.579103,
+        "ci": [
+          0.530211,
+          0.626736
+        ]
+      },
+      "matched_set_concordance": {
+        "average(frozen)": {
+          "concordance": 0.777778,
+          "n_matched_sets": 216,
+          "ci95_cluster_bootstrap": [
+            0.713615,
+            0.833333
+          ]
+        },
+        "pessimistic": {
+          "concordance": 0.615741,
+          "n_matched_sets": 216,
+          "ci95_cluster_bootstrap": [
+            0.497674,
+            0.72
+          ]
+        },
+        "optimistic": {
+          "concordance": 0.939815,
+          "n_matched_sets": 216,
+          "ci95_cluster_bootstrap": [
+            0.92381,
+            0.956522
+          ]
+        }
+      },
+      "matched_set_zero_patterns": {
+        "EQ=0/CH>0": 102,
+        "EQ=0/CH=0": 37,
+        "EQ>0/CH>0": 77,
+        "EQ>0/CH=0": 0
+      },
+      "matched_set_tie_fraction": 0.324074
+    },
+    "sbg_temporal": {
+      "n_pairs": 432,
+      "n_changed": 216,
+      "n_equivalent": 216,
+      "pooled_auroc_average_rank_ties(frozen)": {
+        "auroc": 0.618849,
+        "ci": [
+          0.55514,
+          0.697242
+        ]
+      },
+      "auprc_frozen_pr_auc": {
+        "value": 0.564247,
+        "chance_prevalence": 0.5
+      },
+      "tie_handling": {
+        "average": {
+          "auroc": 0.618849,
+          "ci": [
+            0.55514,
+            0.697242
+          ]
+        },
+        "pessimistic_ties_count_0": {
+          "auroc": 0.355753,
+          "ci": [
+            0.226981,
+            0.49644
+          ]
+        },
+        "optimistic_ties_count_1": {
+          "auroc": 0.881944,
+          "ci": [
+            0.846028,
+            0.91881
+          ]
+        }
+      },
+      "cross_label_pair_decomposition": {
+        "n_cross_label_pairs": 46656,
+        "tie_fraction": 0.526192,
+        "both_zero_tie_fraction": 0.525056,
+        "strict_win_fraction": 0.355753,
+        "by_zero_status": {
+          "pos>0_vs_neg=0": {
+            "n": 15895,
+            "share_of_pairs": 0.340685,
+            "auroc_contribution": 0.340685,
+            "category_auroc": 1.0
+          },
+          "pos=0_vs_neg>0": {
+            "n": 3799,
+            "share_of_pairs": 0.081426,
+            "auroc_contribution": 0.0,
+            "category_auroc": 0.0
+          },
+          "both_zero": {
+            "n": 24497,
+            "share_of_pairs": 0.525056,
+            "auroc_contribution": 0.262528,
+            "category_auroc": 0.5
+          },
+          "both_nonzero": {
+            "n": 2465,
+            "share_of_pairs": 0.052834,
+            "auroc_contribution": 0.015636,
+            "category_auroc": 0.295943
+          }
+        },
+        "note": "auroc_contribution values sum to the pooled AUROC; category_auroc is the win+0.5tie rate inside the category."
+      },
+      "exact_zero_rate": {
+        "all": 0.736111,
+        "changed": 0.606481,
+        "equivalent": 0.865741
+      },
+      "auroc_excluding_exact_zero_pairs": {
+        "n_pairs": 114,
+        "n_changed": 85,
+        "n_equivalent": 29,
+        "n_programs": 11,
+        "auroc": 0.295943,
+        "ci": [
+          0.210588,
+          0.437061
+        ],
+        "WARNING": "conditioning on score>0 removes 64% of EQUIVALENT but ~6% of CHANGED pairs; prevalence shifts; descriptive only"
+      },
+      "auroc_matched_sets_with_both_members_nonzero": {
+        "n_sets": 24,
+        "n_programs": 11,
+        "auroc": 0.476562,
+        "ci": [
+          0.4275,
+          0.554752
+        ]
+      },
+      "matched_set_concordance": {
+        "average(frozen)": {
+          "concordance": 0.62963,
+          "n_matched_sets": 216,
+          "ci95_cluster_bootstrap": [
+            0.560748,
+            0.711712
+          ]
+        },
+        "pessimistic": {
+          "concordance": 0.296296,
+          "n_matched_sets": 216,
+          "ci95_cluster_bootstrap": [
+            0.162162,
+            0.453704
+          ]
+        },
+        "optimistic": {
+          "concordance": 0.962963,
+          "n_matched_sets": 216,
+          "ci95_cluster_bootstrap": [
+            0.940092,
+            0.985646
+          ]
+        }
+      },
+      "matched_set_zero_patterns": {
+        "EQ=0/CH>0": 61,
+        "EQ=0/CH=0": 126,
+        "EQ>0/CH>0": 24,
+        "EQ>0/CH=0": 5
+      },
+      "matched_set_tie_fraction": 0.666667
+    },
+    "sbg_state": {
+      "n_pairs": 432,
+      "n_changed": 216,
+      "n_equivalent": 216,
+      "pooled_auroc_average_rank_ties(frozen)": {
+        "auroc": 0.762367,
+        "ci": [
+          0.697686,
+          0.807897
+        ]
+      },
+      "auprc_frozen_pr_auc": {
+        "value": 0.728644,
+        "chance_prevalence": 0.5
+      },
+      "tie_handling": {
+        "average": {
+          "auroc": 0.762367,
+          "ci": [
+            0.697686,
+            0.807897
+          ]
+        },
+        "pessimistic_ties_count_0": {
+          "auroc": 0.66746,
+          "ci": [
+            0.534051,
+            0.755499
+          ]
+        },
+        "optimistic_ties_count_1": {
+          "auroc": 0.857275,
+          "ci": [
+            0.842907,
+            0.872375
+          ]
+        }
+      },
+      "cross_label_pair_decomposition": {
+        "n_cross_label_pairs": 46656,
+        "tie_fraction": 0.189815,
+        "both_zero_tie_fraction": 0.188615,
+        "strict_win_fraction": 0.66746,
+        "by_zero_status": {
+          "pos>0_vs_neg=0": {
+            "n": 25760,
+            "share_of_pairs": 0.552126,
+            "auroc_contribution": 0.552126,
+            "category_auroc": 1.0
+          },
+          "pos=0_vs_neg>0": {
+            "n": 3080,
+            "share_of_pairs": 0.066015,
+            "auroc_contribution": 0.0,
+            "category_auroc": 0.0
+          },
+          "both_zero": {
+            "n": 8800,
+            "share_of_pairs": 0.188615,
+            "auroc_contribution": 0.094307,
+            "category_auroc": 0.5
+          },
+          "both_nonzero": {
+            "n": 9016,
+            "share_of_pairs": 0.193244,
+            "auroc_contribution": 0.115934,
+            "category_auroc": 0.599933
+          }
+        },
+        "note": "auroc_contribution values sum to the pooled AUROC; category_auroc is the win+0.5tie rate inside the category."
+      },
+      "exact_zero_rate": {
+        "all": 0.497685,
+        "changed": 0.25463,
+        "equivalent": 0.740741
+      },
+      "auroc_excluding_exact_zero_pairs": {
+        "n_pairs": 217,
+        "n_changed": 161,
+        "n_equivalent": 56,
+        "n_programs": 11,
+        "auroc": 0.599933,
+        "ci": [
+          0.471591,
+          0.696276
+        ],
+        "WARNING": "conditioning on score>0 removes 64% of EQUIVALENT but ~6% of CHANGED pairs; prevalence shifts; descriptive only"
+      },
+      "auroc_matched_sets_with_both_members_nonzero": {
+        "n_sets": 56,
+        "n_programs": 11,
+        "auroc": 0.638552,
+        "ci": [
+          0.575848,
+          0.684685
+        ]
+      },
+      "matched_set_concordance": {
+        "average(frozen)": {
+          "concordance": 0.803241,
+          "n_matched_sets": 216,
+          "ci95_cluster_bootstrap": [
+            0.728365,
+            0.86036
+          ]
+        },
+        "pessimistic": {
+          "concordance": 0.62963,
+          "n_matched_sets": 216,
+          "ci95_cluster_bootstrap": [
+            0.478261,
+            0.744589
+          ]
+        },
+        "optimistic": {
+          "concordance": 0.976852,
+          "n_matched_sets": 216,
+          "ci95_cluster_bootstrap": [
+            0.955157,
+            0.995455
+          ]
+        }
+      },
+      "matched_set_zero_patterns": {
+        "EQ=0/CH>0": 105,
+        "EQ=0/CH=0": 55,
+        "EQ>0/CH>0": 56,
+        "EQ>0/CH=0": 0
+      },
+      "matched_set_tie_fraction": 0.347222
+    }
+  },
+  "runtime_seconds": 10.3
+}

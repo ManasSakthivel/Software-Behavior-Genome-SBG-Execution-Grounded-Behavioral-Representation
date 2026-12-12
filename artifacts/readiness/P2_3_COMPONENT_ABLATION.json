@@ -1,0 +1,257 @@
+{
+  "artifact": "P2_3_COMPONENT_ABLATION",
+  "status": "EXPLORATORY (Phase 2; post hoc; not pre-registered)",
+  "method": "Phase 2.3 EXPLORATORY: component ablation (V3 call-level, temporal, state) on V9c-val and V10.\n\nReads only frozen artifacts; reuses frozen helpers (evaluate_v9 / evaluate_v4_dev / sbg.statistics).\nNo refitting: sbg_v5 is the FIXED combiner 0.50*v3 + 0.25*temporal + 0.25*state (WEIGHT_FITTING.json M0, no fitted\nparameters).  Leave-one-out drops one term and keeps the other frozen weights (un-renormalised; renormalising divides by a\nconstant and cannot change any AUROC).  Bootstrap: program-cluster, seed 42, 2000 resamples (e.ci / e.delta).",
+  "weights": {
+    "sbg_v3": 0.5,
+    "sbg_temporal": 0.25,
+    "sbg_state": 0.25
+  },
+  "seed": 42,
+  "n_boot": 2000,
+  "V9c-val": {
+    "n_pairs": 432,
+    "n_programs": 11,
+    "combiner_check": {
+      "max_abs_diff_vs_frozen_sbg_v5": 7.499999996052331e-10,
+      "zero_pattern_mismatches": 0
+    },
+    "configs": {
+      "single_full_sbg_v5(frozen)": {
+        "auroc": 0.751372,
+        "ci95_cluster_bootstrap": [
+          0.706258,
+          0.79356
+        ],
+        "exact_zero_rate": 0.3704,
+        "delta_vs_full_sbg_v5": null
+      },
+      "full_recombined": {
+        "auroc": 0.751372,
+        "ci95_cluster_bootstrap": [
+          0.706258,
+          0.79356
+        ],
+        "exact_zero_rate": 0.3704,
+        "delta_vs_full_sbg_v5": null
+      },
+      "single_v3": {
+        "auroc": 0.739916,
+        "ci95_cluster_bootstrap": [
+          0.698404,
+          0.779327
+        ],
+        "exact_zero_rate": 0.4074,
+        "delta_vs_full_sbg_v5": {
+          "delta": -0.011456,
+          "ci_lower": -0.021852,
+          "ci_upper": 0.00017
+        }
+      },
+      "single_temporal": {
+        "auroc": 0.618849,
+        "ci95_cluster_bootstrap": [
+          0.55514,
+          0.697242
+        ],
+        "exact_zero_rate": 0.7361,
+        "delta_vs_full_sbg_v5": {
+          "delta": -0.132523,
+          "ci_lower": -0.176599,
+          "ci_upper": -0.080178
+        }
+      },
+      "single_state": {
+        "auroc": 0.762367,
+        "ci95_cluster_bootstrap": [
+          0.697686,
+          0.807897
+        ],
+        "exact_zero_rate": 0.4977,
+        "delta_vs_full_sbg_v5": {
+          "delta": 0.010995,
+          "ci_lower": -0.024,
+          "ci_upper": 0.040388
+        }
+      },
+      "loo_drop_v3(temporal+state)": {
+        "auroc": 0.750472,
+        "ci95_cluster_bootstrap": [
+          0.689318,
+          0.797882
+        ],
+        "exact_zero_rate": 0.4977,
+        "delta_vs_full_sbg_v5": {
+          "delta": -0.0009,
+          "ci_lower": -0.028918,
+          "ci_upper": 0.022704
+        }
+      },
+      "loo_drop_temporal(v3+state)": {
+        "auroc": 0.757094,
+        "ci95_cluster_bootstrap": [
+          0.713296,
+          0.79617
+        ],
+        "exact_zero_rate": 0.3704,
+        "delta_vs_full_sbg_v5": {
+          "delta": 0.005723,
+          "ci_lower": 0.000181,
+          "ci_upper": 0.013314
+        }
+      },
+      "loo_drop_state(v3+temporal)": {
+        "auroc": 0.736208,
+        "ci95_cluster_bootstrap": [
+          0.693871,
+          0.777554
+        ],
+        "exact_zero_rate": 0.4074,
+        "delta_vs_full_sbg_v5": {
+          "delta": -0.015164,
+          "ci_lower": -0.026096,
+          "ci_upper": -0.002069
+        }
+      }
+    }
+  },
+  "V10": {
+    "n_pairs": 638,
+    "n_programs": 19,
+    "combiner_check": {
+      "max_abs_diff_vs_frozen_sbg_v5": 7.499999510329758e-10,
+      "zero_pattern_mismatches": 0
+    },
+    "configs": {
+      "single_full_sbg_v5(frozen)": {
+        "auroc": 0.896768,
+        "ci95_cluster_bootstrap": [
+          0.862918,
+          0.921553
+        ],
+        "exact_zero_rate": 0.3464,
+        "delta_vs_full_sbg_v5": null
+      },
+      "full_recombined": {
+        "auroc": 0.896768,
+        "ci95_cluster_bootstrap": [
+          0.862918,
+          0.921553
+        ],
+        "exact_zero_rate": 0.3464,
+        "delta_vs_full_sbg_v5": null
+      },
+      "single_v3": {
+        "auroc": 0.881743,
+        "ci95_cluster_bootstrap": [
+          0.843338,
+          0.91115
+        ],
+        "exact_zero_rate": 0.3558,
+        "delta_vs_full_sbg_v5": {
+          "delta": -0.015025,
+          "ci_lower": -0.026835,
+          "ci_upper": -0.005347
+        }
+      },
+      "single_temporal": {
+        "auroc": 0.807013,
+        "ci95_cluster_bootstrap": [
+          0.724626,
+          0.880514
+        ],
+        "exact_zero_rate": 0.5831,
+        "delta_vs_full_sbg_v5": {
+          "delta": -0.089754,
+          "ci_lower": -0.153934,
+          "ci_upper": -0.031763
+        }
+      },
+      "single_state": {
+        "auroc": 0.9171,
+        "ci95_cluster_bootstrap": [
+          0.893309,
+          0.937922
+        ],
+        "exact_zero_rate": 0.4467,
+        "delta_vs_full_sbg_v5": {
+          "delta": 0.020332,
+          "ci_lower": 0.006861,
+          "ci_upper": 0.038667
+        }
+      },
+      "loo_drop_v3(temporal+state)": {
+        "auroc": 0.905312,
+        "ci95_cluster_bootstrap": [
+          0.869051,
+          0.933148
+        ],
+        "exact_zero_rate": 0.4467,
+        "delta_vs_full_sbg_v5": {
+          "delta": 0.008545,
+          "ci_lower": 0.002699,
+          "ci_upper": 0.015802
+        }
+      },
+      "loo_drop_temporal(v3+state)": {
+        "auroc": 0.903568,
+        "ci95_cluster_bootstrap": [
+          0.877443,
+          0.924095
+        ],
+        "exact_zero_rate": 0.3464,
+        "delta_vs_full_sbg_v5": {
+          "delta": 0.0068,
+          "ci_lower": -0.000776,
+          "ci_upper": 0.01864
+        }
+      },
+      "loo_drop_state(v3+temporal)": {
+        "auroc": 0.882136,
+        "ci95_cluster_bootstrap": [
+          0.840104,
+          0.912891
+        ],
+        "exact_zero_rate": 0.3558,
+        "delta_vs_full_sbg_v5": {
+          "delta": -0.014632,
+          "ci_lower": -0.023683,
+          "ci_upper": -0.005928
+        }
+      }
+    }
+  },
+  "frozen_reproduction_asserts_passed": {
+    "V9c-val:sbg_v5": {
+      "reproduced_auroc": 0.751372,
+      "frozen_auroc": 0.751372,
+      "ci_match": true
+    },
+    "V9c-val:sbg_v3": {
+      "reproduced_auroc": 0.739916,
+      "frozen_auroc": 0.739916,
+      "ci_match": true
+    },
+    "V9c-val:sbg_temporal": {
+      "reproduced_auroc": 0.618849,
+      "frozen_auroc": 0.618849,
+      "ci_match": true
+    },
+    "V9c-val:sbg_state": {
+      "reproduced_auroc": 0.762367,
+      "frozen_auroc": 0.762367,
+      "ci_match": true
+    },
+    "V10:sbg_v5": {
+      "reproduced_auroc": 0.896768,
+      "frozen_auroc": 0.896768,
+      "ci_match": true
+    },
+    "V10:sbg_state": {
+      "reproduced_auroc": 0.9171,
+      "frozen_auroc": 0.9171,
+      "ci_match": true
+    }
+  },
+  "runtime_seconds": 12.0
+}
