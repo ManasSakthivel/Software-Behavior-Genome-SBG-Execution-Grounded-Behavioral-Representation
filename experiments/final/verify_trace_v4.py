@@ -3,7 +3,7 @@ import json, pathlib, sys
 REPO = pathlib.Path(__file__).resolve().parents[2]
 PE = REPO / "artifacts/paper_evidence"
 NORM = lambda t: t.replace("\u2212", "-")                                         # noqa: E731
-R = NORM((PE / "RESEARCH_STATUS_V4.md").read_text())
+R = NORM((REPO / "archive/artifacts/paper_evidence/RESEARCH_STATUS_V4.md").read_text())
 J = lambda n: json.loads((PE / n).read_text())                                   # noqa: E731
 V10, DEV, VAL, PH = J("V10_INDEPENDENT_EVALUATION.json"), J("V4_DEV_EVALUATION.json")["dev"], J("V9_VAL_EVALUATION.json")["v9c_matched"], J("V10_POSTHOC_SUPPLEMENT.json")
 ADDR = J("raw/zero_score_address_correction_v1.json")["summary"]

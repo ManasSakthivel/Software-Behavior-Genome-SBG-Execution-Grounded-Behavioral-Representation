@@ -87,9 +87,9 @@ Full analysis in `NOVELTY_CLAIM_TO_EVIDENCE.md`. Summary:
 | Paper | Verified source | Overlaps SBG in | Distinct from SBG in |
 |---|---|---|---|
 | Danglot et al. 2020 (DCI) | arXiv:1902.08482, DOI 10.1007/s10664-019-09794-7 | Detecting behaviour-changing commits | Uses test amplification, not trace distance; Java only; no edit-size analysis; no continuous score |
-| Kessel & Atkinson 2019 | IEEE SCAM DOI 10.1109/SCAM.2019.00019 (abstract only; full text unavailable) | Dynamic behaviour comparison for equivalence | Abstract only; full methods unverified; SBG adds structured genome, edit-size baseline, AUROC evaluation — but this distinction needs the manuscript author to verify against full paper |
+| Kessel & Atkinson 2019 | IEEE SCAM DOI 10.1109/SCAM.2019.00030 (abstract only; full text unavailable) | Dynamic behaviour comparison for equivalence | Abstract only; full methods unverified; SBG adds structured genome, edit-size baseline, AUROC evaluation — but this distinction needs the manuscript author to verify against full paper |
 | Krinke & Ragkhitwetsagul 2025 | arXiv:2505.04311 | Dataset label quality / benchmark bias | Clone detection context; motivates SBG's approach; not a competitor |
-| Wei et al. EquiBench 2025 | openreview.net/forum?id=T6xzZvtEAv (abstract excerpt only) | Program equivalence benchmarks | LLM-based; no execution traces; not a competitor |
+| Wei et al. EquiBench 2025 | arXiv:2502.12466 (abstract only) | Program equivalence benchmarks | LLM-based; no execution traces; not a competitor |
 | Ding et al. TRACED 2024 | ACM DL DOI 10.1145/3597503.3608140 (abstract) | Execution traces for code intelligence | Neural pre-training; different task; not a competitor |
 
 ### Concrete flag for manuscript author
@@ -209,3 +209,7 @@ The only action that should be taken before manuscript submission is:
 * **Kessel & Atkinson DOI:** the DOI in §"Novelty table" above (`10.1109/SCAM.2019.00019`) is wrong; the correct DOI is `10.1109/SCAM.2019.00030`. The full text remains closed access and is still the one required pre-submission verification.
 * **Verdict update:** see [`FINAL_SPRINT_REPORT.md`](FINAL_SPRINT_REPORT.md). New deliverables: `INCREMENTAL_CONTRIBUTION_ANALYSIS.md`, `RELATED_WORK_COMPARISON.md`, `FINAL_NOVELTY_POSITION.md`, `CLAIM_TO_EVIDENCE_MATRIX.md`, `REPRESENTATION_CASE_STUDIES.md`, `PRACTICAL_SIGNIFICANCE_ASSESSMENT.md`, `COBOL_CORPUS_INVENTORY.md`, `COBOL_EVALUATION_REPORT.md`, `FINAL_MANUSCRIPT_BLUEPRINT.md`.
 * The statement above, "No further experiments … are required or authorised", was written before the sprint; the sprint added only labelled exploratory analyses over frozen scores. No frozen artefact, label, metric, hypothesis or code path in the primary evaluation was changed.
+
+---
+
+**CORRECTION (Phase 0.4, 2026-12-12).** (1) Kessel & Atkinson DOI: old value `10.1109/SCAM.2019.00019` (which resolves to Harrand et al., SCAM 2019) replaced in place in the citation line by the new value `10.1109/SCAM.2019.00030`; verified against api.crossref.org on 2026-12-12 (Kessel & Atkinson, *On the Efficacy of Dynamic Behavior Comparison for Judging Functional Equivalence*, SCAM 2019, pp. 193-203). (2) EquiBench is cited as arXiv:2502.12466 (old value: OpenReview / NeurIPS 2025 Workshop, unverified; new value: arXiv:2502.12466, Wei et al., *EquiBench: Benchmarking Large Language Models' Reasoning about Program Semantics via Equivalence Checking*, 2025-02-18; verified at export.arxiv.org). No other text was rewritten. See `references.bib` and `reports/readiness/PHASE0_4_citations.md`.

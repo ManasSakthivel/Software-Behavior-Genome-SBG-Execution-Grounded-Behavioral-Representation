@@ -13,7 +13,7 @@ import sys
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
 PE = REPO / "artifacts/paper_evidence"
-REPORT = (PE / "RESEARCH_STATUS_V3.md").read_text()
+REPORT = (REPO / "archive/artifacts/paper_evidence/RESEARCH_STATUS_V3.md").read_text()
 
 
 def J(name):
