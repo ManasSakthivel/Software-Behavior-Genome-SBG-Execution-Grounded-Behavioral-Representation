@@ -25,3 +25,4 @@ All items moved with `git mv`, contents unmodified. Each has a sibling `<name>.s
 | `reports/external_validation/SBG_EXTERNAL_RESULTS_MATRIX.csv` | `archive/reports/external_validation/SBG_EXTERNAL_RESULTS_MATRIX.csv` | Matrix backing the Nov 20 five-dataset report; includes historical-artifact rows |
 
 Not moved: per-dataset CSVs in reports/external_validation (kept in place as evidence), docs/archive/superseded/FINAL_SCIENTIFIC_STATUS_V3/V4.md (already archived).
+| `paper/final_empirical_readiness_2026-11-05/FINAL_SPRINT_COMPLETION_STATUS.md` | `archive/paper/final_empirical_readiness_2026-11-05/FINAL_SPRINT_COMPLETION_STATUS.md` | Sprint status log with untraceable numbers and a COBOL mention; superseded by CLAIMS.md |

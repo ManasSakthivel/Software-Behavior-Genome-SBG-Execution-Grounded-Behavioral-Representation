@@ -46,8 +46,8 @@ Sources are in `artifacts/paper_evidence/` and listed in `reports/readiness/PHAS
 | BugsInPy (real bugs) | 147 pairs, 39 bugs | 0.410 [0.326, 0.494] | `DIAGNOSTIC_REPORT.md` |
 | SBG V6 minus V5 (H5) | V10 | +0.0029 [+0.0003, +0.0060], Holm p = 0.090, not rejected | `V10_INDEPENDENT_EVALUATION.json` |
 
-The H4 null does not show equivalence: the intervals leave roughly 0.05 to 0.07 AUROC open. A random-forest result of
-0.9552 on V10 could not be located in the artifacts and is not reported.
+The H4 null does not show equivalence: the intervals leave roughly 0.05 to 0.07 AUROC open. No artifact-backed
+random-forest score exists yet, so none is reported (see claim R1 in `CLAIMS.md`).
 
 ## Limitations
 
@@ -55,7 +55,7 @@ The H4 null does not show equivalence: the intervals leave roughly 0.05 to 0.07 
 - V10 programs share author and generation procedure with the development programs.
 - The benchmark is synthetic with 50 % prevalence by construction, so precision is not interpretable.
 - The size-aware design reduces the edit-size confound; it does not eliminate it (the changed variant has the larger edit in 92 % of V10 matched sets).
-- Value-only mutations (SC-6) are invisible to the output-free representation: SBG V5 scores 0 on 17 of 23 such changed pairs.
+- Value-only mutations (SC-6) are invisible to the output-free representation: SBG V5 scores exactly 0 on 73.9% of the 23 such changed pairs.
 - Real-bug corpora: the fixed inputs rarely exercise the bug (26 of 41 BugsInPy real-bug pairs score exactly 0); after removing two measurement artefacts the AUROCs are about 0.45 to 0.51 with intervals that include 0.5.
 - The tracer is Python-only. Nothing is claimed for other languages.
 - Reported numbers depend on the CPython version; the committed artifacts were produced on CPython 3.13 (see `docs/current/REPRODUCTION.md`).

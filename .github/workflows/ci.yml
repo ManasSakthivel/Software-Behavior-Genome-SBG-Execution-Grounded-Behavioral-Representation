@@ -84,6 +84,28 @@ jobs:
       - name: Integrity tests
         run: python -m pytest tests/test_integrity.py -q
 
+  claims-traceability:
+    name: claims traceability (python ${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - python-version: "3.9"
+            os: ubuntu-22.04
+          - python-version: "3.13"
+            os: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m pip install --upgrade pip pytest
+      - name: Every claimed number traces to claims.yaml; no forbidden claim
+        run: python scripts/check_claims.py
+      - name: Checker tests
+        run: python -m pytest tests/test_check_claims.py tests/test_forbidden_claims.py -q
+
   fast-experiments:
     name: fast experiments reproduce (python ${{ matrix.python-version }})
     runs-on: ${{ matrix.os }}
