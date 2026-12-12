@@ -51,7 +51,7 @@ This document provides a concise, claim-by-claim assessment of SBG's novelty rel
 
 ### Paper 2: Kessel & Atkinson, "On the Efficacy of Dynamic Behavior Comparison for Judging Functional Equivalence"
 
-**Full citation:** M. Kessel, C. Atkinson. "On the Efficacy of Dynamic Behavior Comparison for Judging Functional Equivalence." *IEEE SCAM 2019*. DOI: 10.1109/SCAM.2019.00019.
+**Full citation:** M. Kessel, C. Atkinson. "On the Efficacy of Dynamic Behavior Comparison for Judging Functional Equivalence." *IEEE SCAM 2019*. DOI: 10.1109/SCAM.2019.00030.
 
 **Verified from:** IEEE Xplore title/abstract (server returned 502 on full text); Scholar abstract and citation count (15 citations). Retrieved 2026-10-30.
 
@@ -84,7 +84,7 @@ This document provides a concise, claim-by-claim assessment of SBG's novelty rel
 
 ### Paper 4: Wei et al., "EquiBench: Benchmarking LLMs' Understanding of Program Semantics via Equivalence Checking"
 
-**Full citation:** A. Wei, J. Cao, R. Li, H. Chen, Y. Zhang. "EquiBench: Benchmarking Large Language Models' Understanding of Program Semantics via Equivalence Checking." NeurIPS 2025 Workshop, OpenReview. (openreview.net/forum?id=T6xzZvtEAv, 14 citations as of 2026-10-30.)
+**Full citation:** A. Wei, J. Cao, R. Li, H. Chen, Y. Zhang, et al. "EquiBench: Benchmarking Large Language Models' Reasoning about Program Semantics via Equivalence Checking." arXiv:2502.12466, 2025.
 
 **Verified from:** OpenReview page title and abstract excerpt (from Scholar result). Full text not retrieved.
 
@@ -158,3 +158,7 @@ The manuscript must explicitly position SBG against:
 4. **The benchmark validity literature broadly** (Yu et al. 2022 on clone benchmarks; Croft et al. 2023 on vulnerability datasets) — positions SBG's confound analysis within a known class of dataset validity threats.
 
 The related work section should not claim exhaustive coverage of execution semantics literature; it should claim precise coverage of the directly relevant comparison points.
+
+---
+
+**CORRECTION (Phase 0.4, 2026-12-12).** (1) Kessel & Atkinson DOI: old value `10.1109/SCAM.2019.00019` (which resolves to Harrand et al., SCAM 2019) replaced in place in the citation line by the new value `10.1109/SCAM.2019.00030`; verified against api.crossref.org on 2026-12-12 (Kessel & Atkinson, *On the Efficacy of Dynamic Behavior Comparison for Judging Functional Equivalence*, SCAM 2019, pp. 193-203). (2) EquiBench is cited as arXiv:2502.12466 (old value: OpenReview / NeurIPS 2025 Workshop, unverified; new value: arXiv:2502.12466, Wei et al., *EquiBench: Benchmarking Large Language Models' Reasoning about Program Semantics via Equivalence Checking*, 2025-02-18; verified at export.arxiv.org). The EquiBench title in the citation line was also aligned to the arXiv record; the author list is abbreviated (11 authors on arXiv). See `references.bib` and `reports/readiness/PHASE0_4_citations.md`.

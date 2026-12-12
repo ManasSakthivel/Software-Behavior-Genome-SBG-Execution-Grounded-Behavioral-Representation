@@ -49,7 +49,7 @@ I do not claim to have performed an exhaustive review. Citations are verified fr
 
 ### [Kessel & Atkinson 2019] Dynamic Behavior Comparison for Equivalence Judgement
 
-- **Citation:** M. Kessel, C. Atkinson. "On the Efficacy of Dynamic Behavior Comparison for Judging Functional Equivalence." *IEEE International Conference on Source Code Analysis and Manipulation (SCAM)*, 2019. DOI: 10.1109/SCAM.2019.00019.  
+- **Citation:** M. Kessel, C. Atkinson. "On the Efficacy of Dynamic Behavior Comparison for Judging Functional Equivalence." *IEEE International Conference on Source Code Analysis and Manipulation (SCAM)*, 2019. DOI: 10.1109/SCAM.2019.00030.  
 - **Research question:** How well does comparing dynamic execution behaviours determine whether two software systems are functionally equivalent?  
 - **Dataset construction:** Pairs of programs with known equivalence judgements.  
 - **Label-generation method:** Manual or formal equivalence reasoning.  
@@ -98,7 +98,7 @@ I do not claim to have performed an exhaustive review. Citations are verified fr
 
 ### [Wei et al. 2025] EquiBench: Benchmarking Program Equivalence Understanding
 
-- **Citation:** A. Wei, J. Cao, R. Li, H. Chen, Y. Zhang. "EquiBench: Benchmarking Large Language Models' Understanding of Program Semantics via Equivalence Checking." NeurIPS 2025 Workshop / OpenReview.  
+- **Citation:** A. Wei, J. Cao, R. Li, H. Chen, Y. Zhang, et al. "EquiBench: Benchmarking Large Language Models' Reasoning about Program Semantics via Equivalence Checking." arXiv:2502.12466, 2025.  
 - **Research question:** Can LLMs determine whether two programs are semantically equivalent?  
 - **Dataset construction:** Benchmark spanning four programming tasks with equivalence/non-equivalence labels.  
 - **Relation to SBG:** Addresses the same fundamental question (equivalence checking) but as an LLM evaluation. EquiBench does not discuss edit-size confounding, does not use dynamic execution traces, and does not evaluate non-neural baselines in the same way as SBG. EquiBench uses LLMs as judges; SBG computes a score from execution traces.  
@@ -183,3 +183,7 @@ The paper should explicitly cite and differentiate from Danglot et al. (DCI), Ke
 Do not claim: "First use of execution traces for behavioural equivalence detection" — this is not supported.  
 Do not claim: "SBG is superior to all dynamic analysis approaches" — this is not tested.  
 Do not claim: "SBG solves the problem of detecting behaviour changes" — the null H4 and real-bug failure prevent this.
+
+---
+
+**CORRECTION (Phase 0.4, 2026-12-12).** (1) Kessel & Atkinson DOI: old value `10.1109/SCAM.2019.00019` (which resolves to Harrand et al., SCAM 2019) replaced in place in the citation line by the new value `10.1109/SCAM.2019.00030`; verified against api.crossref.org on 2026-12-12 (Kessel & Atkinson, *On the Efficacy of Dynamic Behavior Comparison for Judging Functional Equivalence*, SCAM 2019, pp. 193-203). (2) EquiBench is cited as arXiv:2502.12466 (old value: OpenReview / NeurIPS 2025 Workshop, unverified; new value: arXiv:2502.12466, Wei et al., *EquiBench: Benchmarking Large Language Models' Reasoning about Program Semantics via Equivalence Checking*, 2025-02-18; verified at export.arxiv.org). The EquiBench title in the citation line was also aligned to the arXiv record; the author list is abbreviated (11 authors on arXiv). See `references.bib` and `reports/readiness/PHASE0_4_citations.md`.

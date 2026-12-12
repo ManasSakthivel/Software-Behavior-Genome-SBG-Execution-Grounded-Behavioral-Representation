@@ -158,3 +158,22 @@ reproduce-all: reproduce-fast reproduce-v5 reproduce-output-free verify-artifact
 clean:
 	find . -name '__pycache__' -type d -prune -exec rm -rf {} +
 	find . -name '*.pyc' -delete
+
+# ---------------------------------------------------------------------------
+# Containers (podman). Image: sbg-repro. See Containerfile / Containerfile.amd64.
+# The repo is bind-mounted at /work, so reproduce targets write into the host tree.
+# ---------------------------------------------------------------------------
+
+.PHONY: container-build container-test container-reproduce-all
+
+container-build:
+	podman build -t sbg-repro:latest .
+
+container-test:
+	podman run --rm -v $(CURDIR):/work:Z sbg-repro:latest python -m pytest sbg/ tests/ -q
+
+# Runs the existing `reproduce-all` target (reproduce-fast reproduce-v5
+# reproduce-output-free verify-artifacts) inside the container. --user 0 so the
+# bind mount is writable (rootless podman maps container root to the host user).
+container-reproduce-all:
+	podman run --rm --user 0 -v $(CURDIR):/work:Z sbg-repro:latest make reproduce-all PYTHON=python
