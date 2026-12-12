@@ -1,0 +1,99 @@
+{
+  "artifact": "P2_2_output_diff",
+  "status": "EXPLORATORY (not preregistered)",
+  "python": "3.13.5",
+  "oracle": "benchmark/scripts/generate_v10_independent.oracle (frozen, imported)",
+  "datasets": {
+    "V9c-val": {
+      "n_pairs": 432,
+      "n_programs": 11,
+      "n_unusable_oracle": 0,
+      "CHANGED_with_output_difference": 149,
+      "n_changed": 216,
+      "EQUIVALENT_with_output_difference": 16,
+      "n_equivalent": 216,
+      "predictors": {
+        "out_diff": {
+          "auroc": 0.796553,
+          "ci95": [
+            0.730376,
+            0.855966
+          ]
+        },
+        "out_diff_any": {
+          "auroc": 0.80787,
+          "ci95": [
+            0.738208,
+            0.867841
+          ]
+        },
+        "sbg_v5": {
+          "auroc": 0.751372,
+          "ci95": [
+            0.706258,
+            0.79356
+          ]
+        }
+      },
+      "out_diff_minus_sbg_v5": {
+        "delta": 0.045182,
+        "ci_lower": 0.011064,
+        "ci_upper": 0.080578,
+        "p_two_sided": 0.012994
+      },
+      "changed_unobserved_by_program": {
+        "ds_stack_min": 2,
+        "ds_two_sum": 2,
+        "graph_word_ladder": 18,
+        "graph_scc_tarjan": 4,
+        "math_perfect_numbers": 9,
+        "math_largest_rect_hist": 7,
+        "math_ways_to_change": 3,
+        "math_lis_length": 2,
+        "sort_patience_sort": 7,
+        "str_string_multiply": 4,
+        "str_interleave_check": 9
+      }
+    },
+    "V10": {
+      "n_pairs": 638,
+      "n_programs": 19,
+      "n_unusable_oracle": 0,
+      "CHANGED_with_output_difference": 319,
+      "n_changed": 319,
+      "EQUIVALENT_with_output_difference": 0,
+      "n_equivalent": 319,
+      "predictors": {
+        "out_diff": {
+          "auroc": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "out_diff_any": {
+          "auroc": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "sbg_v5": {
+          "auroc": 0.896768,
+          "ci95": [
+            0.862918,
+            0.921553
+          ]
+        }
+      },
+      "out_diff_minus_sbg_v5": {
+        "delta": 0.103232,
+        "ci_lower": 0.078447,
+        "ci_upper": 0.137082,
+        "p_two_sided": 0.001
+      },
+      "changed_unobserved_by_program": {}
+    }
+  },
+  "runtime_seconds": 14
+}

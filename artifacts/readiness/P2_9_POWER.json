@@ -1,0 +1,178 @@
+{
+ "artifact": "P2_9_POWER",
+ "status": "EXPLORATORY",
+ "seed": 42,
+ "H4_definition": "AUROC(M_EX+V5) - AUROC(M_EX) on V10 matched sets, two-sided paired program-cluster bootstrap (2000, seed 42), Holm over H1-H6; evaluate_v10.py docstring; FREEZE_V10.json pins the script",
+ "n_programs": 19,
+ "n_pairs": 638,
+ "observed": {
+  "delta": 0.006299,
+  "ci95": [
+   -0.068992,
+   0.068029
+  ],
+  "p_two_sided": 0.808596,
+  "reproduced_exactly": true
+ },
+ "bootstrap_se_of_delta": 0.035724,
+ "bootstrap_delta_percentiles": {
+  "0.4%": -0.101308,
+  "2.5%": -0.068992,
+  "97.5%": 0.068029,
+  "99.6%": 0.07632
+ },
+ "M1_analytic_normal": {
+  "alpha_0.05": {
+   "alpha": 0.05,
+   "mde_power80": 0.1001,
+   "mde_power90": 0.1158,
+   "power_at": {
+    "0.006299": 0.054,
+    "0.02": 0.087,
+    "0.03": 0.134,
+    "0.05": 0.288,
+    "0.07": 0.5,
+    "0.1": 0.799
+   }
+  },
+  "alpha_0.05_over_6_holm_worst_case": {
+   "alpha": 0.008333,
+   "mde_power80": 0.1243,
+   "mde_power90": 0.14,
+   "power_at": {
+    "0.006299": 0.009,
+    "0.02": 0.02,
+    "0.03": 0.036,
+    "0.05": 0.108,
+    "0.07": 0.249,
+    "0.1": 0.564
+   }
+  }
+ },
+ "observed_interval_exclusions": {
+  "ci95": [
+   -0.068992,
+   0.068029
+  ],
+  "ci_holm_worst_case_1-0.05/6": [
+   -0.101308,
+   0.07632
+  ],
+  "excludes_true_delta_ge": 0.068,
+  "excludes_true_delta_le": -0.069,
+  "holm_level_excludes_true_delta_ge": 0.0763,
+  "holm_level_excludes_true_delta_le": -0.1013,
+  "effect_sizes_checked": {
+   "0.006299": {
+    "excluded_by_95_ci": false,
+    "excluded_by_holm_level_ci": false
+   },
+   "0.019": {
+    "excluded_by_95_ci": false,
+    "excluded_by_holm_level_ci": false
+   },
+   "0.021": {
+    "excluded_by_95_ci": false,
+    "excluded_by_holm_level_ci": false
+   },
+   "0.03": {
+    "excluded_by_95_ci": false,
+    "excluded_by_holm_level_ci": false
+   },
+   "0.05": {
+    "excluded_by_95_ci": false,
+    "excluded_by_holm_level_ci": false
+   },
+   "0.07": {
+    "excluded_by_95_ci": true,
+    "excluded_by_holm_level_ci": false
+   },
+   "0.1": {
+    "excluded_by_95_ci": true,
+    "excluded_by_holm_level_ci": true
+   }
+  },
+  "context": {
+   "V9_dev_H4": 0.019,
+   "V9c_val_H4": 0.021,
+   "note": "those values are inside the observed interval, so they are NOT excluded"
+  },
+  "interval_is_not_equivalence_test": "no equivalence margin was pre-declared; exclusion statements are descriptive of the percentile interval"
+ },
+ "M2_simulation": {
+  "n_sims_per_effect": 200,
+  "inner_bootstrap": 400,
+  "targets": [
+   0.02,
+   0.03,
+   0.05,
+   0.07,
+   0.1,
+   0.12,
+   0.15
+  ],
+  "results": {
+   "0.02": {
+    "reachable": true,
+    "scale_a": 0.0775,
+    "n_sims": 200,
+    "power_alpha_0.05": 1.0,
+    "power_holm_worst_case": 0.94,
+    "mean_estimated_delta": 0.0195,
+    "sd_estimated_delta": 0.0069
+   },
+   "0.03": {
+    "reachable": true,
+    "scale_a": 0.097,
+    "n_sims": 200,
+    "power_alpha_0.05": 1.0,
+    "power_holm_worst_case": 1.0,
+    "mean_estimated_delta": 0.0291,
+    "sd_estimated_delta": 0.0092
+   },
+   "0.05": {
+    "reachable": true,
+    "scale_a": 0.1323,
+    "n_sims": 200,
+    "power_alpha_0.05": 1.0,
+    "power_holm_worst_case": 1.0,
+    "mean_estimated_delta": 0.0502,
+    "sd_estimated_delta": 0.0113
+   },
+   "0.07": {
+    "reachable": true,
+    "scale_a": 0.2807,
+    "n_sims": 200,
+    "power_alpha_0.05": 1.0,
+    "power_holm_worst_case": 1.0,
+    "mean_estimated_delta": 0.0674,
+    "sd_estimated_delta": 0.0147
+   },
+   "0.1": {
+    "reachable": true,
+    "scale_a": 9.8562,
+    "n_sims": 200,
+    "power_alpha_0.05": 0.84,
+    "power_holm_worst_case": 0.485,
+    "mean_estimated_delta": 0.0992,
+    "sd_estimated_delta": 0.0375
+   },
+   "0.12": {
+    "reachable": false,
+    "max_reachable_delta": 0.1014
+   },
+   "0.15": {
+    "reachable": false,
+    "max_reachable_delta": 0.1014
+   }
+  },
+  "max_reachable_delta": 0.1014,
+  "smallest_target_with_power_ge_0.8_at_alpha_0.05": 0.02,
+  "smallest_target_with_power_ge_0.8_holm_worst_case": 0.02
+ },
+ "interpretation": {
+  "primary_mde": "M1 analytic, SE from the observed H4 paired bootstrap: ~0.10 (alpha 0.05, 80% power), ~0.12 (Holm worst case)",
+  "M2_is_optimistic": "simulated estimator sd is far below the observed bootstrap SE (homogeneous injected signal); its high power at small d does not describe H4's real between-program heterogeneity"
+ },
+ "runtime_seconds": 127.3
+}

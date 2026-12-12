@@ -25,6 +25,15 @@ GEN = "reports/external_validation/generate_updated_manifest_and_matrix.py"
 AUDIT = INC  # S1_verification: 42 checks, 0 mismatches (also FINAL_SPRINT_REPORT.md)
 CODE = "sbg/v5/temporal_genome_v5.py"
 RB = "experiments/readiness/build_claims.py"
+AR = "artifacts/readiness/"
+P21, P22, P23, P24, P25, P26 = (AR + n for n in ("P2_1_baselines.json", "P2_2_output_diff.json", "P2_3_COMPONENT_ABLATION.json",
+                                                 "P2_4_METRIC_ROBUSTNESS.json", "P2_5_EDIT_SIZE.json", "P2_6_LOPO.json"))
+P28, P29, P210M, P210X, P210F, P27 = (AR + n for n in ("P2_8_input_sufficiency.json", "P2_9_POWER.json", "P2_10_measurements.json",
+                                                       "P2_10_extras.json", "P2_10_fits.json", "P2_7_multiplicity.json"))
+S21, S22, S23, S24, S25, S26, S27, S28, S29, S210 = (
+    "experiments/readiness/" + n for n in ("p2_1_baselines.py", "p2_2_output_diff.py", "p2_3_ablation.py", "p2_4_metrics.py", "p2_5_edit_size.py",
+                                           "p2_6_lopo.py", "p2_7_multiplicity.py", "p2_8_input_sufficiency.py", "p2_9_power.py", "p2_10_runtime_profile.py"))
+ALIAS_DOC = "docs/current/INPUT_ALIASING_DEFECT.md"
 
 _cache = {}
 
@@ -182,11 +191,18 @@ add("AUD1", "Audit of frozen numbers: number of checks in S1_verification (42 ch
     "S1_verification.n_checks", None, note="Recomputed values match the frozen values in every check (claim AUD2).")
 add("AUD2", "Audit of frozen numbers: mismatches in S1_verification", INC, "FROZEN", "S1_verification (42 checks)", "count of mismatches",
     "S1_verification.n_mismatch", None)
-add("R1", "Random-forest baseline AUROC on V10 (no artifact-backed random-forest score exists yet)", MATRIX, "NOT_FOUND", "V10", "AUROC (random forest)",
-    note="No computed artifact found. The only random-forest-labelled V10 value is a hand-typed literal in "
-         + GEN + " (auroc_rf_conv_exec_edit, 'Synthetic V10 Headline') copied into the CSV; the repo's RandomForest code (evaluate_bugsjar.py, evaluate_codeflaws.py) never scores V10, and the H4 values in the same CSV row disagree with the frozen V10 JSON (see claims A8, A8p and H4). Numerically identical hits elsewhere in the artifacts are unrelated (V4_DEV zero-rate; an SC-11 concordance in INCREMENTAL main.json). Not reported until reproduced by a script.")
-add("R2", "Gap between SBG V5 and the random-forest baseline on V10", MATRIX, "NOT_FOUND", "V10", "AUROC difference",
-    note="Depends on R1, which has no computed source; no difference is computed or reported.")
+add("R1", "Random-forest baseline (tuned on development programs, execution statistics plus edit size) AUROC on V10", P21, "EXPLORATORY", "V10 (638 pairs, 19 programs)",
+    "AUROC (random forest, cluster bootstrap 95% CI)", "datasets.V10.methods.RF_EX_tuned.auroc", "datasets.V10.methods.RF_EX_tuned.ci95", regen=S21,
+    note="Script-backed (P2_1_baselines.json; scikit-learn random forest, hyperparameters chosen by program-grouped cross-validation on development programs only; scored sets never used for tuning). "
+         "Replaces the earlier NOT_FOUND status. The earlier hand-typed random-forest value in the matrix generator did not reproduce (claim R1x). Exploratory and uncorrected; see P71a to P71c for the multiplicity-corrected verdict of the gap R2.")
+add("R1x", "Hand-typed random-forest V10 value in the external-matrix generator: not computed by any script and not reproduced by R1", MATRIX, "NOT_FOUND", "V10", "AUROC (hand-typed, source unknown)",
+    csv=("Synthetic V10 Headline", "auroc_rf_conv_exec_edit"), regen=GEN,
+    note="Kept only so the discrepancy is visible. Its feature set and training data are undocumented, and the H4 values in the same CSV row disagree with the frozen V10 JSON. Do not use.")
+add("R2", "Gap between SBG V5 and the tuned random-forest baseline on V10 (SBG V5 minus random forest)", P21, "EXPLORATORY", "V10", "paired AUROC delta (SBG V5 minus RF)",
+    "datasets.V10.SBG_V5_minus_RF_EX.delta", ci_paths=("datasets.V10.SBG_V5_minus_RF_EX.ci_lower", "datasets.V10.SBG_V5_minus_RF_EX.ci_upper"), regen=S21,
+    note="Raw verdict: the interval excludes zero, random forest above SBG V5. Corrected verdict: borderline and dependent on how the family is drawn. NOT significant after Holm over the pooled baseline-comparison family (claim P71b, fixed before results were seen); "
+         "significant if Holm is applied within the V10 baselines alone (claim P71q) and under Benjamini-Hochberg (claim P71c). "
+         "Treat as suggestive; the validation-split gap (P21b) is significant after correction. Does not change a frozen conclusion; see CONCLUSION_CHANGES.md.")
 add("M1", "Matched-set concordance on V10: forward edit size beats SBG V5 (edit value)", V10, "NEGATIVE", "V10 (319 matched sets)",
     "matched-set concordance (edit size)", "matched_set_concordance.edit.concordance", "matched_set_concordance.edit.ci95_cluster_bootstrap",
     note="Edit size 0.9545 vs SBG V5 0.931 (M2); the changed variant has the larger edit in 91.5% of sets, so this is the residual confound. Not a pre-declared test.")
@@ -227,8 +243,200 @@ add("H4", "H4 null (V10, V9c-val): see A8 and A8b", V10, "NEGATIVE", "V10", "pai
     note="Duplicate of A8 kept for the explicit request.")
 add("L1", "Frozen-code limitation: temporal_genome_v5.py lines 374-382 compute pairwise ordering counts in pure Python with cost O(U^2 * L^2); pair test__ds_hash_table__sp-1_s0 (call_count 3325, 75 functions) exceeded the runtime budget on a 14-core Mac (measurement recorded in reports/readiness/PAIR112_PROVENANCE.md) and did not finish on the s390x VM",
     CODE, "FROZEN-CODE-LIMITATION", "published protocol, test split, pair test__ds_hash_table__sp-1_s0", "runtime (not a numeric result)",
-    note="No numeric value. Frozen file, not modified. The observation is recorded in reports/readiness/PAIR112_PROVENANCE.md (long per-program runtime on the 14-core Mac; effectively unbounded for the base on s390x, U=75, L=3325). Documented ~25 s per variant in docs/current/REPRODUCTION.md is inconsistent with this.",
+    note="No numeric value. Frozen file, not modified. The observation is recorded in reports/readiness/PAIR112_PROVENANCE.md. "
+         "Phase 2 item 10 (P2_10) found the slowness is STATE DEPENDENT: the traced entry function does a lazy import of `random`; if `random` is not yet loaded (cold process) importlib frames enter the call trace, "
+         "giving many more distinct functions (claims P210c and P210d) than in a warm process (claims P210e and P210f). The frozen records match a serial run in which the base was traced cold (claims P210g and P210h) and every variant warm. "
+         "A warm variant extraction takes tens of seconds (claims P210i and P210j), so the documented figure of roughly 25 s per variant is plausible for a warm older interpreter; the cold base is far more expensive "
+         "(timeouts in the same run) and the interpreter used by the frozen run is unrecorded. Cost model: extraction scales with the square of call count and the square of function count (claims P210a and P210b)."
+         " Documented per-variant time in docs/current/REPRODUCTION.md is therefore narrowed, not closed.",
     repro="PENDING")
+
+# ---------------------------------------------------------------- Phase 2 (EXPLORATORY): every value is read from artifacts/readiness/P2_*.json
+EXPL = "EXPLORATORY"
+
+
+def tix(test_id):
+    for i, t in enumerate(load(P27)["tests"]):
+        if t["id"] == test_id:
+            return i
+    raise KeyError(test_id)
+
+
+def fam_key(prefix):
+    return [k for k in load(P27)["summary"] if k.startswith(prefix)][0]
+
+
+# 2.1 baselines
+add("P21a", "Tuned random forest on execution statistics plus edit size, V9c-val", P21, EXPL, "V9c-val (432 pairs, 11 programs)", "AUROC (random forest)",
+    "datasets.V9c-val.methods.RF_EX_tuned.auroc", "datasets.V9c-val.methods.RF_EX_tuned.ci95", regen=S21,
+    note="Same recipe as R1; hyperparameters from development programs only.")
+add("P21b", "SBG V5 minus tuned random forest, V9c-val", P21, EXPL, "V9c-val", "paired AUROC delta (SBG V5 minus RF)",
+    "datasets.V9c-val.SBG_V5_minus_RF_EX.delta", ci_paths=("datasets.V9c-val.SBG_V5_minus_RF_EX.ci_lower", "datasets.V9c-val.SBG_V5_minus_RF_EX.ci_upper"), regen=S21,
+    note="Random forest above SBG V5 on the validation split; remains significant after Holm correction over the baseline-comparison family (claims P71d).")
+add("P21c", "Tuned logistic regression on execution statistics plus edit size, V10", P21, EXPL, "V10 (638 pairs, 19 programs)", "AUROC (tuned logistic M_EX)",
+    "datasets.V10.methods.M_EX_tuned_logistic.auroc", "datasets.V10.methods.M_EX_tuned_logistic.ci95", regen=S21,
+    note="Compare the frozen M_EX (A9) and the leave-one-program-out refit (A9b).")
+# 2.2 output differential
+add("P22a", "Output-differential oracle (fraction of the 11 protocol inputs on which base and variant outputs differ), V9c-val", P22, EXPL, "V9c-val (432 pairs, 11 programs)",
+    "AUROC (output differential)", "datasets.V9c-val.predictors.out_diff.auroc", "datasets.V9c-val.predictors.out_diff.ci95", regen=S22,
+    note="Non-circular: V9c-val labels come from the transformation family, not from this oracle. Limited by CHANGED pairs invisible on the protocol inputs; depends on those inputs. Not a claim of general superiority.")
+add("P22b", "Output-differential oracle minus SBG V5, V9c-val", P22, EXPL, "V9c-val", "paired AUROC delta (oracle minus SBG V5)",
+    "datasets.V9c-val.out_diff_minus_sbg_v5.delta", ci_paths=("datasets.V9c-val.out_diff_minus_sbg_v5.ci_lower", "datasets.V9c-val.out_diff_minus_sbg_v5.ci_upper"), regen=S22,
+    note="Single comparison in its own family, so the within-family corrected verdict equals the raw verdict; under the global exploratory correction it is not significant (claim P71e).")
+add("P22c", "Output-differential AUROC on V10 is circular: V10 labels are defined by the same oracle, so this value is the ceiling of the construction, not a measured advantage", P22, "QUALITATIVE",
+    "V10 (638 pairs, 19 programs)", "AUROC (output differential, circular)", "datasets.V10.predictors.out_diff.auroc", None, regen=S22,
+    note="Excluded from every multiplicity family and from any comparison with SBG V5.")
+# 2.3 ablation
+cfgs = [("full", "full_recombined", "Full SBG V5 recombined from its three components (check against A1 and A2)"),
+        ("single_v3", "single_v3", "Call-level component alone"), ("single_temporal", "single_temporal", "Temporal component alone"),
+        ("single_state", "single_state", "State-transition component alone"),
+        ("loo_no_v3", "loo_drop_v3(temporal+state)", "Leave-one-out: drop the call-level component"),
+        ("loo_no_temporal", "loo_drop_temporal(v3+state)", "Leave-one-out: drop the temporal component"),
+        ("loo_no_state", "loo_drop_state(v3+temporal)", "Leave-one-out: drop the state-transition component")]
+for dsk, dsn, dsl in (("V9c", "V9c-val", "V9c-val (432 pairs, 11 programs)"), ("V10", "V10", "V10 (638 pairs, 19 programs)")):
+    for ck, cn, ct in cfgs:
+        add(f"P23.{dsk}.{ck}", f"{ct}, {dsn}", P23, EXPL, dsl, "AUROC (cluster bootstrap 95% CI)", f"{dsn}.configs.{cn}.auroc",
+            f"{dsn}.configs.{cn}.ci95_cluster_bootstrap", regen=S23,
+            note="No refit; frozen weights unchanged. " + ("Matches the frozen headline (A1 or A2)." if ck == "full" else
+                 "Paired delta against full SBG V5 and its multiplicity-corrected verdict are in the P2_7 table (re-derived p-values; ablation family)."))
+# 2.4 ties and zeros
+T = "V10.sbg_v5."
+add("P24a", "V10 SBG V5 AUROC with ties counted pessimistically (tied cross-label pairs score zero)", P24, EXPL, "V10 (638 pairs, 19 programs)", "AUROC (pessimistic ties)",
+    T + "tie_handling.pessimistic_ties_count_0.auroc", T + "tie_handling.pessimistic_ties_count_0.ci", regen=S24, note="Headline A1 uses average ranks for ties.")
+add("P24b", "V10 SBG V5 AUROC with ties counted optimistically (tied cross-label pairs score one)", P24, EXPL, "V10 (638 pairs, 19 programs)", "AUROC (optimistic ties)",
+    T + "tie_handling.optimistic_ties_count_1.auroc", T + "tie_handling.optimistic_ties_count_1.ci", regen=S24, note="Ties move the headline by under two points of AUROC either way.")
+add("P24c", "Zero-dependence of the V10 headline: share of AUROC from CHANGED pairs with a nonzero score against EQUIVALENT pairs scoring exactly zero", P24, EXPL,
+    "V10 (638 pairs, 19 programs)", "AUROC contribution", T + "cross_label_pair_decomposition.by_zero_status.pos>0_vs_neg=0.auroc_contribution", None, regen=S24,
+    note="Contributions P24c, P24d, P24e and the loss category sum to the pooled AUROC; about two thirds of the headline is the zero versus nonzero indicator.")
+add("P24d", "Zero-dependence: AUROC contribution of tied both-zero cross-label pairs", P24, EXPL, "V10 (638 pairs, 19 programs)", "AUROC contribution",
+    T + "cross_label_pair_decomposition.by_zero_status.both_zero.auroc_contribution", None, regen=S24)
+add("P24e", "Zero-dependence: AUROC contribution of cross-label pairs where both scores are nonzero", P24, EXPL, "V10 (638 pairs, 19 programs)", "AUROC contribution",
+    T + "cross_label_pair_decomposition.by_zero_status.both_nonzero.auroc_contribution", None, regen=S24)
+add("P24f", "V10 SBG V5 AUROC excluding every pair with an exact-zero score", P24, EXPL, "V10 nonzero pairs only (417 pairs, 19 programs)", "AUROC (zeros excluded)",
+    T + "auroc_excluding_exact_zero_pairs.auroc", T + "auroc_excluding_exact_zero_pairs.ci", regen=S24,
+    note="Conditioning on score above zero removes most EQUIVALENT pairs and few CHANGED pairs, so prevalence shifts; descriptive only.")
+add("P24g", "V10 SBG V5 AUROC on matched sets whose two members are both nonzero", P24, EXPL, "V10 matched sets with both members nonzero (116 sets, 19 programs)", "AUROC",
+    T + "auroc_matched_sets_with_both_members_nonzero.auroc", T + "auroc_matched_sets_with_both_members_nonzero.ci", regen=S24)
+V = "V9c-val.sbg_v5."
+add("P24h", "V9c-val SBG V5 AUROC with ties counted pessimistically", P24, EXPL, "V9c-val (432 pairs, 11 programs)", "AUROC (pessimistic ties)",
+    V + "tie_handling.pessimistic_ties_count_0.auroc", V + "tie_handling.pessimistic_ties_count_0.ci", regen=S24)
+add("P24i", "V9c-val SBG V5 AUROC with ties counted optimistically", P24, EXPL, "V9c-val (432 pairs, 11 programs)", "AUROC (optimistic ties)",
+    V + "tie_handling.optimistic_ties_count_1.auroc", V + "tie_handling.optimistic_ties_count_1.ci", regen=S24, note="On the validation split ties matter more than on V10.")
+add("P24j", "V9c-val SBG V5 AUROC excluding every pair with an exact-zero score", P24, EXPL, "V9c-val nonzero pairs only", "AUROC (zeros excluded)",
+    V + "auroc_excluding_exact_zero_pairs.auroc", V + "auroc_excluding_exact_zero_pairs.ci", regen=S24, note="Descriptive; prevalence shifts under this conditioning.")
+# 2.5 edit size
+add("P25a", "V10 SBG V5 AUROC within exact edit-size strata, with a cluster-bootstrap interval (A5 has none)", P25, EXPL, "V10 (638 pairs, 19 programs)", "stratified AUROC",
+    "exact_stratified.sbg_v5.stratified_auroc", "exact_stratified.sbg_v5.ci95_cluster_bootstrap", regen=S25, note="Edit size is at chance by construction in this stratification (claim A5b).")
+add("P25b", "V10 SBG V5 AUROC under the edit-balanced resample (larger class subsampled to the smaller within each exact edit value)", P25, EXPL, "V10 (638 pairs, 19 programs)", "mean AUROC",
+    "edit_balanced_resample.predictors.sbg_v5.mean_auroc", "edit_balanced_resample.predictors.sbg_v5.ci95", regen=S25)
+add("P25c", "Fraction of V10 matched sets in which the changed variant has a strictly larger edit than its equivalent partner", P25, EXPL, "V10 (319 matched sets)", "fraction",
+    "larger_variant_fact.fraction_strictly_larger", "larger_variant_fact.ci95_strictly_larger", regen=S25,
+    note="Reproduces the 91.5% of A7; the matrix text rounds it to an integer percentage.")
+# 2.6 LOPO and provenance
+L6 = "A_v9c_train_LOPO_scored_on_V10."
+add("P26a", "Leave-one-program-out refit of the V5-plus-execution combiners: smallest H4 point delta over folds (V10)", P26, EXPL, "V10, 46 refits on v9c-train programs", "H4 point delta (minimum)",
+    L6 + "H4_point_delta_range.min", None, regen=S26, note="Frozen H4 delta is claim A8.")
+add("P26b", "Leave-one-program-out refit: largest H4 point delta over folds (V10)", P26, EXPL, "V10, 46 refits on v9c-train programs", "H4 point delta (maximum)",
+    L6 + "H4_point_delta_range.max", None, regen=S26, note="The refit range stays near zero.")
+add("P26c", "tau* (v6 development threshold) under leave-one-program-out: smallest value", P26, EXPL, "v6 development, 9 folds", "threshold (minimum)",
+    "C_tau_star_LOPO_v6_dev.tau_range.min", None, regen=S26, note="Frozen threshold value recorded in the same artifact.")
+add("P26d", "tau* under leave-one-program-out: largest value", P26, EXPL, "v6 development, 9 folds", "threshold (maximum)",
+    "C_tau_star_LOPO_v6_dev.tau_range.max", None, regen=S26)
+add("P26e", "SBG V5 Youden threshold under leave-one-program-out (v9c-train): smallest value", P26, EXPL, "v9c-train, 46 folds", "threshold (minimum)",
+    L6 + "sbg_v5_youden_threshold.range.min", None, regen=S26, note="Unstable across folds: this threshold is not a stable operating point.")
+add("P26f", "SBG V5 Youden threshold under leave-one-program-out (v9c-train): largest value", P26, EXPL, "v9c-train, 46 folds", "threshold (maximum)",
+    L6 + "sbg_v5_youden_threshold.range.max", None, regen=S26)
+add("P26g", "V10 leave-one-cluster-out SBG V5 AUROC: smallest value (no refit)", P26, EXPL, "V10, 19 leave-one-program-out folds", "AUROC (minimum)",
+    "D_V10_leave_one_cluster_out_no_refit.sbg_v5_range.min", None, regen=S26)
+add("P26h", "V10 leave-one-cluster-out SBG V5 AUROC: largest value (no refit)", P26, EXPL, "V10, 19 leave-one-program-out folds", "AUROC (maximum)",
+    "D_V10_leave_one_cluster_out_no_refit.sbg_v5_range.max", None, regen=S26)
+for m_, lab in (("M0", "SBG V5 fixed weights"), ("M1", "learned three-feature weights"), ("M2", "learned nine-feature weights")):
+    add(f"P26.{m_}", f"Out-of-fold AUROC on v6 train, leave-one-program-out: {lab}", P26, EXPL, "v6 train (1033 pairs, 28 programs)", "pooled out-of-fold AUROC",
+        f"B_v6_train_LOPO_weights_M1_M2.train_out_of_fold_pooled_auroc.{m_}.auroc", f"B_v6_train_LOPO_weights_M1_M2.train_out_of_fold_pooled_auroc.{m_}.ci95", regen=S26,
+        note="Learned weights do not generalise out of fold; the V5 weights themselves are hand-set constants, never fitted (E_frozen_choices in the artifact)." if m_ == "M0" else "")
+# 2.8 input sufficiency
+for k in (1, 2, 3, 5, 7, 9):
+    add(f"P28.flip.{k}", f"Share of CHANGED V10 pairs whose label would be lost (no oracle difference) if only {k} protocol inputs were used (mean over draws)", P28, EXPL,
+        f"V10 CHANGED pairs (319 pairs, 19 programs), k={k} of 11 inputs", "label flip rate", f"label_flip.{k}.mean", None, regen=S28,
+        note="EQUIVALENT labels cannot flip by construction. Inputs-only labels are exact relative to the battery only." if k == 1 else "")
+for k in (1, 2, 3, 5, 7, 9):
+    add(f"P28.A.{k}", f"SBG V5 AUROC with scores from {k} of the 11 inputs and full-input labels (mean over draws)", P28, EXPL, f"V10 (638 pairs, 19 programs), k={k} of 11 inputs", "AUROC (mean over draws)",
+        f"auroc_summary.full_labels.sbg_v5.{k}.auroc.mean", None, regen=S28)
+for k in (1, 2, 3, 5, 7, 9):
+    add(f"P28.B.{k}", f"SBG V5 AUROC with scores and labels both re-derived from {k} of the 11 inputs (mean over draws)", P28, EXPL, f"V10 (638 pairs, 19 programs), k={k} of 11 inputs", "AUROC (mean over draws)",
+        f"auroc_summary.subset_oracle_labels.sbg_v5.{k}.auroc.mean", None, regen=S28)
+add("P28.single", "V10 CHANGED pairs detected by exactly one of the 11 protocol inputs", P28, EXPL, "V10 CHANGED pairs (319 pairs)", "count of pairs",
+    "changed_pairs_by_number_of_differing_inputs_of_11.1", None, regen=S28, note="Such pairs are labelled CHANGED only because of that single input; equivalence labels hold on the protocol inputs only.")
+# 2.9 power
+add("P29a", "Minimum detectable H4 effect at 80% power, analytic normal approximation from the observed bootstrap SE (conventional level)", P29, EXPL, "V10 H4 (319 matched sets, 19 programs)", "minimum detectable paired AUROC delta",
+    "M1_analytic_normal.alpha_0.05.mde_power80", None, regen=S29)
+add("P29b", "Minimum detectable H4 effect at 80% power at the Holm worst-case level (six hypotheses)", P29, EXPL, "V10 H4", "minimum detectable paired AUROC delta",
+    "M1_analytic_normal.alpha_0.05_over_6_holm_worst_case.mde_power80", None, regen=S29)
+add("P29c", "Bootstrap standard error of the observed H4 delta", P29, EXPL, "V10 H4", "standard error", "bootstrap_se_of_delta", None, regen=S29,
+    note="Frozen H4 delta and raw / Holm p-values: claims A8, A8p, A8h. Not an equivalence test.")
+add("P29d", "Effect size excluded by the observed H4 95% interval (upper side)", P29, EXPL, "V10 H4", "paired AUROC delta", "observed_interval_exclusions.excludes_true_delta_ge", None, regen=S29,
+    note="Descriptive percentile interval, no pre-declared margin. The dev and validation H4 values are inside the interval.")
+add("P29e", "Effect size excluded by the observed H4 interval at the Holm worst-case level (upper side)", P29, EXPL, "V10 H4", "paired AUROC delta", "observed_interval_exclusions.holm_level_excludes_true_delta_ge", None, regen=S29,
+    note="At the Holm level only large effects are excluded, which is weaker than the statement in A8 and the README that the interval leaves a band of effects open.")
+# 2.10 runtime
+add("P210a", "Runtime scaling of the temporal extractor in call count L: log-log exponent (synthetic grid)", P210F, EXPL, "synthetic grid (19 cells above 0.05 s)", "fitted exponent on L",
+    "synthetic_extractor_only.A_lnt=a+b*lnL+c*lnU.exp_L", None, regen=S210, note="Real sampled programs give a similar exponent (claim P210k). Timings are load-sensitive; ratios are the robust part.")
+add("P210b", "Runtime scaling of the temporal extractor in function count U: log-log exponent (synthetic grid)", P210F, EXPL, "synthetic grid (19 cells above 0.05 s)", "fitted exponent on U",
+    "synthetic_extractor_only.A_lnt=a+b*lnL+c*lnU.exp_U", None, regen=S210)
+add("P210k", "Runtime scaling of the temporal extractor in call count L: exponent on real sampled programs", P210F, EXPL, "real sampled programs (8 points)", "fitted exponent on L",
+    "real_programs_extractor_only.A_lnt=a+b*lnL+c*lnU.exp_L", None, regen=S210)
+add("P210c", "ds_hash_table cold-import state: distinct traced functions U (standalone process, `random` not yet imported)", P210M, EXPL, "published/test ds_hash_table, cold", "function count U",
+    "results.0.U", None, regen=S210, note="importlib frames from the lazy import of `random` enter the call trace.")
+add("P210d", "ds_hash_table cold-import state: call count L", P210M, EXPL, "published/test ds_hash_table, cold", "call count L", "results.0.L", None, regen=S210)
+add("P210e", "ds_hash_table warm-import state: distinct traced functions U (`random` already imported)", P210X, EXPL, "published/test ds_hash_table, warm", "function count U",
+    "results.3.U", None, regen=S210)
+add("P210f", "ds_hash_table warm-import state: call count L", P210X, EXPL, "published/test ds_hash_table, warm", "call count L", "results.3.L", None, regen=S210)
+add("P210g", "Recorded frozen statistics for the ds_hash_table base program: function count U (consistent with a cold trace)", P210M, EXPL, "published/test ds_hash_table base, frozen record", "function count U",
+    "results.0.rec_U", None, regen=S210)
+add("P210h", "Recorded frozen statistics for the ds_hash_table base program: call count L", P210M, EXPL, "published/test ds_hash_table base, frozen record", "call count L", "results.0.rec_L", None, regen=S210)
+add("P210i", "Warm ds_hash_table variant, temporal extraction only: seconds on CPython `3.11`", P210X, EXPL, "ds_hash_table sp-1_s0 variant, warm, loaded machine", "seconds (load-inflated)",
+    "results.4.t_extract_s", None, regen=S210, note="Order of magnitude of the documented per-variant figure.")
+add("P210j", "Warm ds_hash_table variant, temporal extraction only: seconds on CPython `3.13`", P210X, EXPL, "ds_hash_table sp-1_s0 variant, warm, loaded machine", "seconds (load-inflated)",
+    "results.8.t_extract_s", None, regen=S210, note="Slower than the older interpreter on the same program.")
+# input-aliasing limitation on frozen artifacts
+add("AL1", "Frozen-code limitation: current frozen-hash code cannot byte-reproduce the output_free_v6 and published artifacts for programs that mutate their input in place, because those artifacts were produced before the input-aliasing fix (October 2026)",
+    ALIAS_DOC, "FROZEN-CODE-LIMITATION", "output_free_v6 and published protocol, in-place-mutating programs (sort_heapsort, res_object_pool, ds_hash_table)", "reproducibility (not a numeric result)",
+    regen=S27, repro="PENDING",
+    note="No numeric value. The committed variant records of sort_heapsort were produced on inputs already sorted by earlier extractions in the same process (event counts differ from a pristine extraction); "
+         "res_object_pool and ds_hash_table are also affected. The per-pair counts reported for these programs during Phase 2 are not backed by an artifact in this repository, so none are stated here. "
+         "The size of the effect on any AUROC has not been computed; no frozen artifact was changed. Source: docs/current/INPUT_ALIASING_DEFECT.md.")
+# 2.7 multiplicity
+i_rf = tix("2.1/V10/RF_EX_tuned")
+add("P71a", "Raw bootstrap p-value of the V10 SBG V5 minus random-forest gap (R2)", P27, EXPL, "V10", "raw p", f"tests.{i_rf}.p_raw", None, regen=S27, note="Bootstrap p has a floor near one in a thousand.")
+add("P71b", "Holm-adjusted p-value of the V10 SBG V5 minus random-forest gap over the baseline-comparison family: not significant", P27, EXPL, "V10", "Holm-adjusted p (family)",
+    f"tests.{i_rf}.p_holm_family", None, regen=S27, note="Corrected verdict differs from the raw verdict (raw: interval excludes zero).")
+add("P71q", "Holm-adjusted p-value of the same V10 gap when Holm is applied within the V10 baselines only (secondary view): significant", P27, EXPL, "V10", "Holm-adjusted p (within dataset)",
+    f"tests.{i_rf}.p_holm_family_dataset", None, regen=S27, note="Secondary view declared after the pooled family; shows the verdict depends on the family definition.")
+add("P71c", "Benjamini-Hochberg-adjusted p-value of the same gap: significant", P27, EXPL, "V10", "BH-adjusted p (family)", f"tests.{i_rf}.p_bh_family", None, regen=S27)
+add("P71d", "Holm-adjusted p-value of the V9c-val SBG V5 minus random-forest gap: significant", P27, EXPL, "V9c-val", "Holm-adjusted p (family)",
+    f"tests.{tix('2.1/V9c-val/RF_EX_tuned')}.p_holm_family", None, regen=S27)
+add("P71e", "Globally Holm-adjusted p-value of the V9c-val output-differential minus SBG V5 comparison: not significant under the all-exploratory correction", P27, EXPL, "V9c-val", "Holm-adjusted p (global)",
+    f"tests.{tix('2.2/V9c-val/out_diff')}.p_holm_global", None, regen=S27)
+add("P71f", "Number of exploratory tests with a p-value corrected together in the global family", P27, EXPL, "Phase 2 exploratory tests", "count of tests",
+    f"summary.GLOBAL.m", None, regen=S27)
+add("P71g", "Baseline-comparison family: number of tests", P27, EXPL, "P2_1 baselines (11 baselines, 2 datasets)", "count of tests", f"summary.{fam_key('F2.1')}.m", None, regen=S27)
+add("P71h", "Baseline-comparison family: tests significant on the raw p-value", P27, EXPL, "P2_1 baselines", "count of tests", f"summary.{fam_key('F2.1')}.raw_significant", None, regen=S27)
+add("P71i", "Baseline-comparison family: tests significant after Holm", P27, EXPL, "P2_1 baselines", "count of tests", f"summary.{fam_key('F2.1')}.holm_significant", None, regen=S27,
+    note="Four verdicts change from significant to not significant under Holm (listed in the P2_7 table); none changes under Benjamini-Hochberg.")
+add("P71j", "Ablation family: tests significant on the raw p-value", P27, EXPL, "P2_3 ablation (6 configurations, 2 datasets)", "count of tests", f"summary.{fam_key('F2.3')}.raw_significant", None, regen=S27,
+    note="p-values re-derived by re-running the frozen paired bootstrap; deltas and intervals asserted equal to the stored P2_3 values.")
+add("P71k", "Ablation family: tests significant after Holm", P27, EXPL, "P2_3 ablation", "count of tests", f"summary.{fam_key('F2.3')}.holm_significant", None, regen=S27,
+    note="On V9c-val the temporal-component removal and state-component removal lose significance after Holm.")
+i_t = tix("2.3/V9c-val/loo_drop_temporal(v3+state)")
+add("P71l", "Ablation V9c-val, drop temporal minus full SBG V5: raw p-value (interval just above zero)", P27, EXPL, "V9c-val", "raw p", f"tests.{i_t}.p_raw", None, regen=S27)
+add("P71m", "Ablation V9c-val, drop temporal minus full SBG V5: Holm-adjusted p-value (not significant)", P27, EXPL, "V9c-val", "Holm-adjusted p (family)", f"tests.{i_t}.p_holm_family", None, regen=S27)
+i_s = tix("2.3/V10/single_state")
+add("P71n", "Ablation V10, state component alone minus full SBG V5 (survives Holm)", P27, EXPL, "V10", "paired AUROC delta", f"tests.{i_s}.delta", f"tests.{i_s}.ci", regen=S27,
+    note="State alone is nominally above the full score on V10 and remains significant after Holm over the ablation family; not significant on V9c-val. Weights are unchanged and no refit is implied.")
+add("P71o", "Ablation V10, state component alone minus full SBG V5: Holm-adjusted p-value", P27, EXPL, "V10", "Holm-adjusted p (family)", f"tests.{i_s}.p_holm_family", None, regen=S27)
+add("P71p", "Edit-size AUROC stratification noise-floor flags and AUROC-versus-inputs confidence-interval screens: number of CI-versus-chance comparisons left UNCORRECTED (no p-value stored)", P27, EXPL,
+    "P2_8 draw-configurations", "count of comparisons", f"uncorrected_families.1.n_comparisons", None, regen=S27,
+    note="UNCORRECTED: only per-draw confidence intervals are stored. An approximate normal screen from the stored intervals (labelled approximate in the P2_7 artifact) clears a Bonferroni threshold for every configuration.")
 
 FORBIDDEN = [
     ("B1", "SBG is the first / a novel / a unique dynamic approach to behaviour comparison or equivalence"),
@@ -278,8 +486,8 @@ def build():
         out.append({
             "id": c["id"], "text": c["text"], "value": value, "ci": ci, "dataset": c["dataset"],
             "metric": c["metric"], "status": c["status"], "source": c["source"],
-            "json_path": c["vpath"], "sha256": sha(c["source"]),
-            "regen_script": RB, "reproduction_status": repro, "audit_file": audit, "note": note.strip()})
+            "json_path": c["vpath"], "ci_json_path": c["cipath"], "sha256": sha(c["source"]),
+            "regen_script": c["regen"] or RB, "reproduction_status": repro, "audit_file": audit, "note": note.strip()})
     return out
 
 
