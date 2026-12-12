@@ -256,8 +256,13 @@ def check_readme_block() -> Tuple[bool, List[str]]:
     text = readme.read_text()
     begin, end = "<!-- BEGIN GENERATED RESULTS -->", "<!-- END GENERATED RESULTS -->"
     start, stop = text.find(begin), text.find(end)
+    if start == -1 and stop == -1:
+        # Readiness rewrite (2026-12-12): the README no longer embeds a generated
+        # block (it would repeat the withdrawn 0.601 claim). Its numbers are
+        # checked against claims.yaml by check C11 (scripts/check_claims.py).
+        return True, []
     if start == -1 or stop == -1:
-        return False, [f"README.md is missing {begin} / {end}"]
+        return False, [f"README.md has only one of {begin} / {end}"]
     embedded = text[start:stop + len(end)].strip()
     if embedded != generated.read_text().strip():
         return False, ["README.md's generated results block differs from "
