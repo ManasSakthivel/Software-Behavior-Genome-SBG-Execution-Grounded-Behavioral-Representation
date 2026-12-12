@@ -1,0 +1,147 @@
+{
+ "label": "EXPLORATORY",
+ "comparisons": [
+  {
+   "protocol": "output_free_v6",
+   "variant": "postfix",
+   "frozen_sha256": "db1160b8c18c68f7627fc5d916ad9d72d5a0ce9ac4963294d49f132747613bbc",
+   "rerun_sha256": "a4ecc03e28badede158d997a4f60bff33483bd7a0ce3ae9df05bde46f75bb8ad",
+   "byte_equal": false,
+   "n_pairs_frozen": 744,
+   "n_pairs_rerun": 744,
+   "n_evaluated_frozen": 378,
+   "n_evaluated_rerun": 378,
+   "n_both_evaluated": 378,
+   "scores": {
+    "sbg_v5": {
+     "n": 378,
+     "n_differing": 45,
+     "max_abs_diff": 0.001984367
+    },
+    "sbg_v3": {
+     "n": 378,
+     "n_differing": 45,
+     "max_abs_diff": 0.0020724
+    },
+    "sbg_state": {
+     "n": 378,
+     "n_differing": 45,
+     "max_abs_diff": 0.003792668
+    },
+    "sbg_temporal": {
+     "n": 378,
+     "n_differing": 0,
+     "max_abs_diff": 0.0
+    }
+   },
+   "event_count_differing_pairs": 45,
+   "event_count_differing_by_base": {
+    "sort_heapsort": 45
+   },
+   "variant_event_offset_frozen_minus_rerun": {
+    "84": 44,
+    "116": 1
+   },
+   "sort_heapsort": {
+    "evaluated_pairs": 51,
+    "variant_events_differ": 45
+   }
+  },
+  {
+   "protocol": "output_free_v6",
+   "variant": "prefix",
+   "frozen_sha256": "db1160b8c18c68f7627fc5d916ad9d72d5a0ce9ac4963294d49f132747613bbc",
+   "rerun_sha256": "37a0d615b13572cad28b42ec886ff4d1e6d1f84dd53b797d3ef6ffa2544b509c",
+   "byte_equal": false,
+   "n_pairs_frozen": 744,
+   "n_pairs_rerun": 744,
+   "n_evaluated_frozen": 378,
+   "n_evaluated_rerun": 378,
+   "n_both_evaluated": 378,
+   "scores": {
+    "sbg_v5": {
+     "n": 378,
+     "n_differing": 0,
+     "max_abs_diff": 0.0
+    },
+    "sbg_v3": {
+     "n": 378,
+     "n_differing": 0,
+     "max_abs_diff": 0.0
+    },
+    "sbg_state": {
+     "n": 378,
+     "n_differing": 0,
+     "max_abs_diff": 0.0
+    },
+    "sbg_temporal": {
+     "n": 378,
+     "n_differing": 0,
+     "max_abs_diff": 0.0
+    }
+   },
+   "event_count_differing_pairs": 0,
+   "event_count_differing_by_base": {},
+   "variant_event_offset_frozen_minus_rerun": {},
+   "sort_heapsort": {
+    "evaluated_pairs": 51,
+    "variant_events_differ": 0
+   }
+  },
+  {
+   "protocol": "published",
+   "variant": "postfix",
+   "frozen_sha256": "b4095bbf888a65bf54751a342ea6acd4aaad432fc2c655e0e053ecff4b0021f7",
+   "rerun_sha256": "1dc56fc42b602d4daeaea07e684268bddc0a942139ebc4072b6f927e48ea30a5",
+   "byte_equal": false,
+   "n_pairs_frozen": 744,
+   "n_pairs_rerun": 744,
+   "n_evaluated_frozen": 643,
+   "n_evaluated_rerun": 643,
+   "n_both_evaluated": 643,
+   "scores": {
+    "sbg_v5": {
+     "n": 643,
+     "n_differing": 130,
+     "max_abs_diff": 0.009673763000000002
+    },
+    "sbg_v3": {
+     "n": 643,
+     "n_differing": 130,
+     "max_abs_diff": 0.01152354099999997
+    },
+    "sbg_state": {
+     "n": 643,
+     "n_differing": 73,
+     "max_abs_diff": 0.010839160000000014
+    },
+    "sbg_temporal": {
+     "n": 643,
+     "n_differing": 73,
+     "max_abs_diff": 0.024082659999999922
+    }
+   },
+   "event_count_differing_pairs": 59,
+   "event_count_differing_by_base": {
+    "ds_hash_table": 11,
+    "res_object_pool": 48
+   },
+   "variant_event_offset_frozen_minus_rerun": {
+    "30": 31,
+    "0": 17,
+    "35": 6,
+    "-635": 3,
+    "-35": 1,
+    "-665": 1
+   },
+   "sort_heapsort": {
+    "evaluated_pairs": 51,
+    "variant_events_differ": 0
+   }
+  },
+  {
+   "status": "NOT_RUN",
+   "path": "artifacts/readiness/repro_mac/prefix/pairs_test_published.jsonl"
+  }
+ ]
+}
