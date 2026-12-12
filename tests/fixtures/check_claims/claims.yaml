@@ -1,0 +1,51 @@
+{
+ "schema_version": 1,
+ "claims": [
+  {
+   "id": "C1",
+   "text": "C1",
+   "value": 0.897,
+   "ci": [
+    0.863,
+    0.922
+   ],
+   "dataset": "V10: 638 pairs, 19 programs",
+   "metric": "AUROC",
+   "status": "MEASURED",
+   "source": "artifacts/evidence.json",
+   "json_path": "h1.auroc",
+   "sha256": "fd5a7eb3cf2d7952f68399dd3789e4a2404dcd63921334fc64d47f2b33ed5af7",
+   "regen_script": null,
+   "reproduction_status": "AUDIT_REDERIVED",
+   "audit_file": null,
+   "note": "",
+   "ci_json_path": "h1.ci"
+  },
+  {
+   "id": "C2",
+   "text": "C2",
+   "value": 0.006,
+   "ci": [
+    -0.069,
+    0.068
+   ],
+   "dataset": "V10",
+   "metric": "AUROC",
+   "status": "MEASURED",
+   "source": "artifacts/evidence.json",
+   "json_path": "h4.delta",
+   "sha256": "fd5a7eb3cf2d7952f68399dd3789e4a2404dcd63921334fc64d47f2b33ed5af7",
+   "regen_script": null,
+   "reproduction_status": "PENDING_GATE0",
+   "audit_file": null,
+   "note": "",
+   "ci_json_path": "h4.ci"
+  }
+ ],
+ "forbidden": [
+  {
+   "id": "F1",
+   "text": "real-bug detection"
+  }
+ ]
+}

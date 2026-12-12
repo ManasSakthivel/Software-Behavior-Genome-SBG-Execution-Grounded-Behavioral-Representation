@@ -177,3 +177,24 @@ container-test:
 # bind mount is writable (rootless podman maps container root to the host user).
 container-reproduce-all:
 	podman run --rm --user 0 -v $(CURDIR):/work:Z sbg-repro:latest make reproduce-all PYTHON=python
+
+# ---------------------------------------------------------------------------
+# Local (Mac arm64 / x86 host) podman targets. The committed Containerfile pins
+# the s390x base digest, so a temporary Containerfile with the arm64 base digest
+# of python:3.13-slim (3.13.18) is generated. Heavy run: use a multi-core host.
+# ---------------------------------------------------------------------------
+
+.PHONY: container-build-local container-test-local container-reproduce-local
+
+LOCAL_BASE ?= docker.io/library/python@sha256:23b1477718ab33f0a4ce93553ba085a09ac7ea65171c7f4af028a9aca223ab5d
+
+container-build-local:
+	sed -E 's#^FROM .*#FROM $(LOCAL_BASE)#' Containerfile > .Containerfile.local
+	podman build -f .Containerfile.local -t sbg-repro:local .
+	rm -f .Containerfile.local
+
+container-test-local:
+	podman run --rm --user 0 -v $(CURDIR):/work:Z sbg-repro:local python -m pytest sbg/ tests/ -q -p no:cacheprovider
+
+container-reproduce-local:
+	podman run --rm --user 0 -v $(CURDIR):/work:Z sbg-repro:local make reproduce-all PYTHON=python
