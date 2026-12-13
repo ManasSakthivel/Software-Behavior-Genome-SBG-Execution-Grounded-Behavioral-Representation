@@ -168,15 +168,14 @@ REPOMAP = '''flowchart LR
 
 TEMPLATE = r"""# Software Behavior Genome (SBG)
 
+> **Target venue: IEEE Access. Status: prepared for submission (not yet submitted).** Contribution framing: an empirical evaluation study and reproducibility record (the framing is pending human sign-off of [`reports/readiness/CLAIM_DECISION.md`](reports/readiness/CLAIM_DECISION.md)). Results are on same-author synthetic benchmarks plus two real-bug corpora where SBG V5 scores below 0.5. The independent-software set is built and preregistered but **not scored**: a blind audit found its labels unreliable (see below).
+
 SBG builds a behavioural profile of a Python program from execution traces on a set of declared inputs (call graph, call-order
 patterns, exception structure, temporal ordering, abstract value-state transitions) and scores the distance between two
 versions of the program. The score does not read return values, printed output, expected outputs or labels. The tracer is
 Python-only (CPython, `sys.settrace`). This repository is the evaluation record for that score: the benchmarks, the frozen
 evaluators, the baselines, a claim ledger that ties every reported number to an artifact, and the analyses of where the
 reported numbers stop being informative.
-
-**Status: prepared for submission to IEEE Access (not yet submitted); contribution framing = evaluation methodology and
-negative-finding study (pending human sign-off of [`reports/readiness/CLAIM_DECISION.md`](reports/readiness/CLAIM_DECISION.md)).**
 
 Start at [`docs/INDEX.md`](docs/INDEX.md). Every number below is generated from [`claims.yaml`](claims.yaml) by
 `experiments/readiness/build_readme.py`; claim IDs are given so each can be looked up in [`CLAIMS.md`](CLAIMS.md).
@@ -271,6 +270,10 @@ Each node is a ledger claim; the group is the ledger status. The independent-sof
 ```mermaid
 @@EVIDENCE@@
 ```
+
+## Label validity and the independent set
+
+Labels are equivalence on a declared set of inputs, produced by an oracle that runs one entry function per program. An AI-assisted blind audit (not an independent human audit) of 60 pairs from the independent set reported 10 disagreements with the oracle labels, 7 of them in one stratum, so that set is **not scored** and any future scoring needs rebuilt labels and a disclosed plan amendment first. See [`reports/readiness/P4_LABEL_AUDIT_REPORT.md`](reports/readiness/P4_LABEL_AUDIT_REPORT.md) (ledger entry LV1), [`docs/current/EVALUATION_PLAN_INDEPENDENT_STATUS.md`](docs/current/EVALUATION_PLAN_INDEPENDENT_STATUS.md) and [`reports/readiness/V10_LABEL_COVERAGE.md`](reports/readiness/V10_LABEL_COVERAGE.md).
 
 ## What this does not show
 
