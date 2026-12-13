@@ -471,6 +471,16 @@ add("P5f", "QuixBugs: SBG V5 minus the best shortcut baseline (call count): nega
 add("P5g", "BugsInPy: SBG V5 minus the best shortcut baseline (static AST edit distance): negative", P5S, "EXPLORATORY", "BugsInPy (147 pairs)", "paired AUROC difference",
     "datasets.bugsinpy.sbg_v5_minus_best_shortcut.delta", None, regen="experiments/readiness/p5_subset.py", ci_paths=("datasets.bugsinpy.sbg_v5_minus_best_shortcut.ci_lower", "datasets.bugsinpy.sbg_v5_minus_best_shortcut.ci_upper"),
     supporting=[(P5S, "datasets.bugsinpy.full.static_ast.auroc")])
+P216 = "artifacts/readiness/P2_16_binary_indicator.json"
+S216 = "experiments/readiness/p2_16_binary_indicator.py"
+add("P216a", "V10: AUROC of the binary indicator 'SBG V5 score is greater than zero' (red-team follow-up): a large share of the V10 headline is carried by whether the trace changed at all", P216, "EXPLORATORY", "V10 (638 pairs, 19 programs)", "AUROC of 1[score>0]",
+    "V10.binary_indicator_score_gt_0.auroc", "V10.binary_indicator_score_gt_0.ci", regen=S216, supporting=[(P216, "V10.sbg_v5_pooled_auroc")])
+add("P216b", "V9c-val: AUROC of the binary indicator 'SBG V5 score is greater than zero'", P216, "EXPLORATORY", "V9c-val (432 pairs, 11 programs)", "AUROC of 1[score>0]",
+    "V9c_val.binary_indicator_score_gt_0.auroc", "V9c_val.binary_indicator_score_gt_0.ci", regen=S216, supporting=[(P216, "V9c_val.sbg_v5_pooled_auroc")])
+add("P216c", "V10: mean over programs of the within-program SBG V5 AUROC (19 programs with both classes)", P216, "EXPLORATORY", "V10", "mean within-program AUROC",
+    "V10.mean_within_program_auroc.value", None, regen=S216)
+add("P216d", "V9c-val: mean over programs of the within-program SBG V5 AUROC (11 programs with both classes)", P216, "EXPLORATORY", "V9c-val", "mean within-program AUROC",
+    "V9c_val.mean_within_program_auroc.value", None, regen=S216)
 P215 = "artifacts/readiness/P2_15_gap_runs.json"
 add("AL2", "Published-protocol reproduction does NOT match the frozen pair file on any tested interpreter, seed or host: 113 of 643 evaluated pairs differ in SBG V5 score even on CPython 3.13.15 (the frozen run's interpreter); cause only partly found. Gate 0 closed as PASS WITH DISCLOSED DEVIATION (tolerance chosen after seeing the data)",
     P215, "FROZEN-CODE-LIMITATION", "published test, 643 evaluated pairs, container re-run CPython 3.13.15", "SBG V5 pooled AUROC, re-run (frozen value is in the supporting values)",

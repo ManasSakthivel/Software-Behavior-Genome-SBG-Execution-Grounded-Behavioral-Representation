@@ -3189,6 +3189,96 @@
    ]
   },
   {
+   "id": "P216a",
+   "text": "V10: AUROC of the binary indicator 'SBG V5 score is greater than zero' (red-team follow-up): a large share of the V10 headline is carried by whether the trace changed at all",
+   "value": 0.789969,
+   "ci": [
+    0.757525,
+    0.81348
+   ],
+   "dataset": "V10 (638 pairs, 19 programs)",
+   "metric": "AUROC of 1[score>0]",
+   "status": "EXPLORATORY",
+   "source": "artifacts/readiness/P2_16_binary_indicator.json",
+   "json_path": "V10.binary_indicator_score_gt_0.auroc",
+   "ci_json_path": "V10.binary_indicator_score_gt_0.ci",
+   "sha256": "10979f3b4d0628cb208fd9f7a8703eae510c729d0b9d2e153fb885893b7d7417",
+   "regen_script": "experiments/readiness/p2_16_binary_indicator.py",
+   "reproduction_status": "NOT_REPRODUCED",
+   "audit_file": null,
+   "note": "",
+   "supporting": [
+    {
+     "source": "artifacts/readiness/P2_16_binary_indicator.json",
+     "json_path": "V10.sbg_v5_pooled_auroc",
+     "value": 0.896768,
+     "sha256": "10979f3b4d0628cb208fd9f7a8703eae510c729d0b9d2e153fb885893b7d7417"
+    }
+   ]
+  },
+  {
+   "id": "P216b",
+   "text": "V9c-val: AUROC of the binary indicator 'SBG V5 score is greater than zero'",
+   "value": 0.717593,
+   "ci": [
+    0.685714,
+    0.743243
+   ],
+   "dataset": "V9c-val (432 pairs, 11 programs)",
+   "metric": "AUROC of 1[score>0]",
+   "status": "EXPLORATORY",
+   "source": "artifacts/readiness/P2_16_binary_indicator.json",
+   "json_path": "V9c_val.binary_indicator_score_gt_0.auroc",
+   "ci_json_path": "V9c_val.binary_indicator_score_gt_0.ci",
+   "sha256": "10979f3b4d0628cb208fd9f7a8703eae510c729d0b9d2e153fb885893b7d7417",
+   "regen_script": "experiments/readiness/p2_16_binary_indicator.py",
+   "reproduction_status": "NOT_REPRODUCED",
+   "audit_file": null,
+   "note": "",
+   "supporting": [
+    {
+     "source": "artifacts/readiness/P2_16_binary_indicator.json",
+     "json_path": "V9c_val.sbg_v5_pooled_auroc",
+     "value": 0.751372,
+     "sha256": "10979f3b4d0628cb208fd9f7a8703eae510c729d0b9d2e153fb885893b7d7417"
+    }
+   ]
+  },
+  {
+   "id": "P216c",
+   "text": "V10: mean over programs of the within-program SBG V5 AUROC (19 programs with both classes)",
+   "value": 0.893004,
+   "ci": null,
+   "dataset": "V10",
+   "metric": "mean within-program AUROC",
+   "status": "EXPLORATORY",
+   "source": "artifacts/readiness/P2_16_binary_indicator.json",
+   "json_path": "V10.mean_within_program_auroc.value",
+   "ci_json_path": null,
+   "sha256": "10979f3b4d0628cb208fd9f7a8703eae510c729d0b9d2e153fb885893b7d7417",
+   "regen_script": "experiments/readiness/p2_16_binary_indicator.py",
+   "reproduction_status": "NOT_REPRODUCED",
+   "audit_file": null,
+   "note": ""
+  },
+  {
+   "id": "P216d",
+   "text": "V9c-val: mean over programs of the within-program SBG V5 AUROC (11 programs with both classes)",
+   "value": 0.752044,
+   "ci": null,
+   "dataset": "V9c-val",
+   "metric": "mean within-program AUROC",
+   "status": "EXPLORATORY",
+   "source": "artifacts/readiness/P2_16_binary_indicator.json",
+   "json_path": "V9c_val.mean_within_program_auroc.value",
+   "ci_json_path": null,
+   "sha256": "10979f3b4d0628cb208fd9f7a8703eae510c729d0b9d2e153fb885893b7d7417",
+   "regen_script": "experiments/readiness/p2_16_binary_indicator.py",
+   "reproduction_status": "NOT_REPRODUCED",
+   "audit_file": null,
+   "note": ""
+  },
+  {
    "id": "AL2",
    "text": "Published-protocol reproduction does NOT match the frozen pair file on any tested interpreter, seed or host: 113 of 643 evaluated pairs differ in SBG V5 score even on CPython 3.13.15 (the frozen run's interpreter); cause only partly found. Gate 0 closed as PASS WITH DISCLOSED DEVIATION (tolerance chosen after seeing the data)",
    "value": 0.5457524248349563,
