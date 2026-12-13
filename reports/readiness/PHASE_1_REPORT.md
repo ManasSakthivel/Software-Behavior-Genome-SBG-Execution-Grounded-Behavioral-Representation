@@ -1,4 +1,4 @@
-# Phase 1 report: Gate 1 = PASS (with Gate 0 still OPEN)
+# Phase 1 report: Gate 1 = PASS (Gate 0 has since closed as PASS WITH DISCLOSED DEVIATION)
 
 Date: 2026-12-12. Commit: see git log (branch ieee-access-readiness).
 
