@@ -170,9 +170,9 @@ def worker(list_file: str, out_file: str):
     def one(item):
         recs = [_run_subproc(item["path"], s) for s in seeds]
         rec = recs[0]
-        rec["id"] = item["id"]
         if len(recs) > 1:
             rec["deterministic"] = all(_strip(r) == _strip(recs[0]) for r in recs[1:])
+        rec["id"] = item["id"]
         return rec
     with concurrent.futures.ThreadPoolExecutor(spec.get("jobs", 4)) as ex:
         res = list(ex.map(one, spec["files"]))

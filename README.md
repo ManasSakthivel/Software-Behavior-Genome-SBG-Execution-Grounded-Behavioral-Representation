@@ -42,9 +42,14 @@ Sources are in `artifacts/paper_evidence/` and listed in `reports/readiness/PHAS
 | H4 null: SBG added to edit size + execution statistics | V10 | +0.006 [-0.069, +0.068], Holm p = 1.0 | `V10_INDEPENDENT_EVALUATION.json` |
 | H4 null | V9c-val | +0.021 [-0.005, +0.048], raw p = 0.117 | `V9_VAL_EVALUATION.json` |
 | Edit-size confound: SBG V5 vs reversed edit size | V8 test: 956 pairs, 22 programs | 0.694 [0.659, 0.727] vs 0.876 [0.859, 0.892] | `V8_TEST_EVALUATION.json` |
-| QuixBugs (real bugs) | 152 pairs, 40 programs | 0.388 [0.285, 0.503] | `DIAGNOSTIC_REPORT.md` |
+| QuixBugs (real bugs) | 152 pairs, 40 programs | 0.388 [0.285, 0.503] (interval includes 0.5) | `DIAGNOSTIC_REPORT.md` |
 | BugsInPy (real bugs) | 147 pairs, 39 bugs | 0.410 [0.326, 0.494] | `DIAGNOSTIC_REPORT.md` |
 | SBG V6 minus V5 (H5) | V10 | +0.0029 [+0.0003, +0.0060], Holm p = 0.090, not rejected | `V10_INDEPENDENT_EVALUATION.json` |
+| Hard negatives (12 pairs): correct at the pre-fixed threshold | canonical inputs | 0.417 (5 of 12); output-reading reference 1.000 | `HARD_NEGATIVE_V5_RESULTS.json` (claim N1a) |
+| Regression corpus (15 bug/fix pairs): detection rate | SBG V5 at the pre-fixed threshold | 0.467 [0.248, 0.699]; output-reading reference 0.867 | `REGRESSION_V5_RESULTS.json` (claim N2) |
+| Silent bugs (9 pairs): detection rate | SBG V5 | 0.333 [0.121, 0.646]; output-reading reference 9 of 9 | `REGRESSION_V5_RESULTS.json` (claim N3) |
+| Published-protocol pooled AUROC | 643 evaluated test pairs | 0.546 (no interval stored with this recomputation) | `P2_12_repro_auroc.json` (claim N5) |
+| output_free_v6 pooled AUROC | 378 evaluated test pairs | 0.502 (chance) | `P2_12_repro_auroc.json` (claim N6) |
 
 The H4 null does not show equivalence: the intervals leave roughly 0.05 to 0.07 AUROC open. An exploratory, script-backed
 random forest on execution statistics plus edit size (tuned on development programs only) reaches 0.947 [0.921, 0.968] on V10
