@@ -21,6 +21,9 @@ C5  retired claims      strings that the evidence has withdrawn must not appear
 C6  oracle attribution  no current document attributes an output-reading result
                         to SBG.
 C7  output-free         the output-free protocol traces no self-test driver.
+C11 claims traceability every number in README/CLAIMS/paper is in claims.yaml,
+                        sources match their SHA-256, no forbidden claim appears
+                        (scripts/check_claims.py).
 
 Archived documents under docs/archive/ are exempt from C5 and C6: they are the
 historical record, and rewriting them would destroy the evidence of what was
@@ -256,8 +259,13 @@ def check_readme_block() -> Tuple[bool, List[str]]:
     text = readme.read_text()
     begin, end = "<!-- BEGIN GENERATED RESULTS -->", "<!-- END GENERATED RESULTS -->"
     start, stop = text.find(begin), text.find(end)
+    if start == -1 and stop == -1:
+        # Readiness rewrite (2026-12-12): the README no longer embeds a generated
+        # block (it would repeat the withdrawn 0.601 claim). Its numbers are
+        # checked against claims.yaml by check C11 (scripts/check_claims.py).
+        return True, []
     if start == -1 or stop == -1:
-        return False, [f"README.md is missing {begin} / {end}"]
+        return False, [f"README.md has only one of {begin} / {end}"]
     embedded = text[start:stop + len(end)].strip()
     if embedded != generated.read_text().strip():
         return False, ["README.md's generated results block differs from "
@@ -442,6 +450,20 @@ def check_gate() -> Tuple[bool, List[str]]:
     return not problems, problems
 
 
+def check_claims_traceability() -> Tuple[bool, List[str]]:
+    """C11: every number in README/CLAIMS/paper traces to claims.yaml; no forbidden claim."""
+    import importlib.util
+    script = REPO_ROOT / "scripts" / "check_claims.py"
+    if not script.exists():
+        return False, ["scripts/check_claims.py is missing"]
+    spec = importlib.util.spec_from_file_location("check_claims", script)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules["check_claims"] = module
+    spec.loader.exec_module(module)
+    result = module.run(REPO_ROOT)
+    return result["ok"], result["failures"]
+
+
 CHECKS = [
     ("C1 generated tables match their artifacts", check_generated_tables),
     ("C2 benchmark manifest is internally consistent", check_manifest),
@@ -454,6 +476,8 @@ CHECKS = [
     ("C9 frozen inputs are unchanged (prereg, benchmark, threshold, corpora)",
      check_frozen_inputs),
     ("C10 gate verdict is recomputed from artifacts and quoted exactly", check_gate),
+    ("C11 every claimed number traces to claims.yaml; no forbidden claim",
+     check_claims_traceability),
 ]
 
 

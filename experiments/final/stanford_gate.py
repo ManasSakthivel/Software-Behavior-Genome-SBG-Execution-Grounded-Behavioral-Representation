@@ -28,7 +28,7 @@ from typing import Callable, Dict, List, Optional, Tuple
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(REPO_ROOT / "experiments" / "final"))
 ART = REPO_ROOT / "artifacts" / "final"
-REPORT = REPO_ROOT / "FINAL_STANFORD_READINESS_REPORT.md"
+REPORT = REPO_ROOT / "archive" / "FINAL_STANFORD_READINESS_REPORT.md"
 README = REPO_ROOT / "README.md"
 
 PROTOCOL = "output_free_v7"

@@ -8,7 +8,7 @@
 
 ## Decision: Protocol freeze is NOT yet permissible.
 
-The confirmatory evaluation cannot begin and `FREEZE_V8.json` (complete, not template) cannot be committed until all prerequisites in §2 are satisfied.
+The single-frozen-run evaluation cannot begin and `FREEZE_V8.json` (complete, not template) cannot be committed until all prerequisites in §2 are satisfied.
 
 ---
 
@@ -50,7 +50,7 @@ The following cannot be completed by a code-writing agent:
 
 1. **Writing ≥50 fresh base programs** — requires human authorship of Python programs meeting the criteria in `FRESH_PROGRAM_PROTOCOL.md`. Estimated effort: 2–4 hours per 10 programs = 10–20 hours.
 2. **Authorising the push to origin** — not automated.
-3. **Running the confirmatory evaluation** (`make v7-test`) — must be done exactly once after the freeze.
+3. **Running the single-frozen-run evaluation** (`make v7-test`) — must be done exactly once after the freeze.
 
 ---
 
@@ -113,9 +113,9 @@ The freeze commit must be made **before** running `make v7-train`. If any of the
 
 ---
 
-## 6. Confirmatory evaluation permissibility
+## 6. Single-frozen-run evaluation permissibility
 
-**Confirmatory evaluation is NOT yet permissible.**
+**Single-frozen-run evaluation is NOT yet permissible.**
 
 The exact conditions under which it becomes permissible are:
 

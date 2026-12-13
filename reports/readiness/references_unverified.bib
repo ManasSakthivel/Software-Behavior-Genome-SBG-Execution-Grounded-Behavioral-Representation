@@ -1,0 +1,39 @@
+% references_unverified.bib - citations that appear in repo prose but could NOT be verified (2026-12-14).
+% None of these may be cited as written. Never invent a DOI: none is given here.
+% See reports/readiness/CITATIONS_CLOSEOUT.md for the evidence behind each status.
+
+% STATUS: NOT FOUND. Crossref title queries (2026-12-12 and 2026-12-14) return no record of this title/venue.
+% Repo text: PRIOR_ART_MATRIX.md [42], docs/archive/v5/PRIOR_ART_ADDITIONS.md.
+% The author list is wrong as cited: Crossref 10.1109/tse.2011.70 (Precise Calling Context Encoding, IEEE TSE 2012) is by Sumner, Zheng, Weeratunge, Zhang; no 'Bhansali' appears on any Sumner record found.
+% Nearest real record, read in full: sumner2011peers in references.bib (ISSTA 2011, not ICST). Its content does not match the repo's description of [42].
+% A human must say which work was intended.
+@inproceedings{sumner2011comparative,
+  author={Sumner, N. and Zheng, Y. and Bhansali, S. and Zhang, X.},
+  title={Comparative analysis of software behavioral traces},
+  year={2011},
+  note={UNVERIFIED, NOT FOUND. As cited in the repo. Do not cite.}}
+
+% STATUS: label only; resolved to two separate real works.
+% (a) The repo entry [5] gives the NDSS 2009 clustering paper under the label 'TTAnalyze'. That paper is bayer2009cluster in references.bib (verified; not TTAnalyze).
+% (b) The separate tool paper is printed as ref [14] of the NDSS 2009 paper (p17 of the retrieved PDF): U. Bayer, C. Kruegel, E. Kirda, 'TTAnalyze: A Tool for Analyzing Malware', 15th EICAR Annual Conference, April 2006.
+%     (The earlier Phase 6 note said DIMVA 2006; the printed reference says EICAR 2006.) No independent publisher/DOI record was fetched, and no DOI is recorded here. Kept unverified for that reason; a TU Wien repository record exists only for a 2005 diploma thesis of the same title, which is a different item.
+@inproceedings{bayer2006ttanalyze,
+  author={Bayer, Ulrich and Kruegel, Christopher and Kirda, Engin},
+  title={{TTAnalyze}: A Tool for Analyzing Malware},
+  booktitle={15th Annual Conference of the European Institute for Computer Antivirus Research (EICAR)},
+  year={2006},
+  note={UNVERIFIED: fields copied from the reference list of Bayer et al. NDSS 2009 (ref 14, p17); no DOI; no independent record fetched}}
+
+% STATUS: UNRESOLVED. 'Buch and Trivedi, Learning Program Semantics with Code Representations: An Empirical Study, SANER 2019' does not exist as cited.
+% Candidate A (title matches): Siow, Liu, Xie, Meng, Liu, SANER 2022, DOI 10.1109/saner53432.2022.00073 (key siow2022semantics in references.bib).
+% Candidate B (author, venue, year match): Buch and Andrzejak, 'Learning-Based Recursive Aggregation of Abstract Syntax Trees for Code Clone Detection', SANER 2019, DOI 10.1109/saner.2019.8668039 (key buch2019aggregation in references.bib).
+% Crossref free-text search 'Buch Trivedi SANER 2019' returned only candidate B and unrelated items (a 2021 book by Buch and Trivedi on geographical indications of Indian handlooms is the only Buch-Trivedi record). No evidence links either candidate to the matrix text ('cross-language comparison of AST/CFG/PDG embeddings').
+% A human must supply what the author intended; until then the matrix description is unsupported.
+@inproceedings{buchtrivedi2019unresolved,
+  author={Buch and Trivedi},
+  title={Learning Program Semantics with Code Representations: An Empirical Study},
+  booktitle={SANER},
+  year={2019},
+  note={UNRESOLVED: does not exist as cited. Do not cite.}}
+
+% NOT LOOKED UP (no entry): PRIOR_ART_MATRIX.md entries [1]-[40] other than those with entries in references.bib (Luo/BinDiff, Pewny, Eschweiler, Xu, Kinable, Cadar/KLEE, Godefroid, Nethercote, Luk, Gabel and Su, DECKARD, White, Feng, Godlin and Strichman, Partush and Yahav, code2seq, CodeBERT, GraphCodeBERT, Nilsson and Offutt, Kim, Cioroaica, Jia and Harman, Papadakis/Pitest, Ferrante, Reps, Horwitz, Perez, Tufano, Ducasse, Yamaguchi, Cummins), plus Chen 1998/2018, McKeeman 1998, Xie 2010, Sen 2013, Tan 2017, Walenstein 2007, Xuan 2015, Wen 2018, Zhao 2018. Also not verified in the matrix: entries [12], [21], [24], [25] have internal title/citation mismatches (NOTES B8). None of these are in references.bib.

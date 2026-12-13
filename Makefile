@@ -22,7 +22,7 @@ help:
 	@echo "  make manifest         rebuild benchmark/benchmark_manifest.json (~5 s)"
 	@echo "  make tables           regenerate docs/generated/ from the artifacts"
 	@echo "  make figures          regenerate docs/figures/ from the artifacts"
-	@echo "  make readme           splice the generated results into README.md"
+	@echo "  make readme           regenerate README.md from claims.yaml (build_readme.py)"
 	@echo "  make verify-artifacts audit + manifest + tables + consistency gate"
 	@echo "  make check            verify-artifacts + the integrity tests"
 	@echo ""
@@ -70,7 +70,7 @@ figures:
 	$(PYTHON) experiments/final/make_figures.py
 
 readme: tables
-	$(PYTHON) experiments/final/assemble_readme.py
+	$(PYTHON) experiments/readiness/build_readme.py
 
 verify-artifacts: audit manifest tables figures readme
 	$(PYTHON) experiments/final/consistency_check.py
@@ -158,3 +158,43 @@ reproduce-all: reproduce-fast reproduce-v5 reproduce-output-free verify-artifact
 clean:
 	find . -name '__pycache__' -type d -prune -exec rm -rf {} +
 	find . -name '*.pyc' -delete
+
+# ---------------------------------------------------------------------------
+# Containers (podman). Image: sbg-repro. See Containerfile / Containerfile.amd64.
+# The repo is bind-mounted at /work, so reproduce targets write into the host tree.
+# ---------------------------------------------------------------------------
+
+.PHONY: container-build container-test container-reproduce-all
+
+container-build:
+	podman build -t sbg-repro:latest .
+
+container-test:
+	podman run --rm -v $(CURDIR):/work:Z sbg-repro:latest python -m pytest sbg/ tests/ -q
+
+# Runs the existing `reproduce-all` target (reproduce-fast reproduce-v5
+# reproduce-output-free verify-artifacts) inside the container. --user 0 so the
+# bind mount is writable (rootless podman maps container root to the host user).
+container-reproduce-all:
+	podman run --rm --user 0 -v $(CURDIR):/work:Z sbg-repro:latest make reproduce-all PYTHON=python
+
+# ---------------------------------------------------------------------------
+# Local (Mac arm64 / x86 host) podman targets. The committed Containerfile pins
+# the s390x base digest, so a temporary Containerfile with the arm64 base digest
+# of python:3.13-slim (3.13.18) is generated. Heavy run: use a multi-core host.
+# ---------------------------------------------------------------------------
+
+.PHONY: container-build-local container-test-local container-reproduce-local
+
+LOCAL_BASE ?= docker.io/library/python@sha256:23b1477718ab33f0a4ce93553ba085a09ac7ea65171c7f4af028a9aca223ab5d
+
+container-build-local:
+	sed -E 's#^FROM .*#FROM $(LOCAL_BASE)#' Containerfile > .Containerfile.local
+	podman build -f .Containerfile.local -t sbg-repro:local .
+	rm -f .Containerfile.local
+
+container-test-local:
+	podman run --rm --user 0 -v $(CURDIR):/work:Z sbg-repro:local python -m pytest sbg/ tests/ -q -p no:cacheprovider
+
+container-reproduce-local:
+	podman run --rm --user 0 -v $(CURDIR):/work:Z sbg-repro:local make reproduce-all PYTHON=python

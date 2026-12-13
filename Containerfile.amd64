@@ -1,0 +1,18 @@
+# UNTESTED: amd64 variant, not built or run. Only the s390x Containerfile was built.
+# Build: podman build --platform linux/amd64 -f Containerfile.amd64 -t sbg-repro:amd64 .
+# Base is tag-pinned (no digest); pin by digest after first build:
+#   podman image inspect --format '{{.Digest}}' docker.io/library/python:3.13-slim
+FROM --platform=linux/amd64 docker.io/library/python:3.13-slim
+ENV PYTHONHASHSEED=0 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    PYTHONUNBUFFERED=1
+WORKDIR /work
+COPY requirements-lock.txt /tmp/requirements-lock.txt
+RUN apt-get update && apt-get install -y --no-install-recommends make \
+    && rm -rf /var/lib/apt/lists/* \
+    && pip install --no-cache-dir -r /tmp/requirements-lock.txt \
+    && useradd --create-home --uid 1000 sbg \
+    && chown sbg /work
+USER sbg
+CMD ["python", "-m", "pytest", "sbg/", "tests/", "-q"]

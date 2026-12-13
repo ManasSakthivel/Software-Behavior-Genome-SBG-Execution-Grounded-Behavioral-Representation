@@ -1,0 +1,143 @@
+{
+ "artifact": "P4_FOREST_EXPORT",
+ "python": "3.13.5",
+ "sklearn": "1.7.2",
+ "training_pool": "v9c train+dev matched-complete: 2114 pairs, 59 programs",
+ "forests": {
+  "RF_X": {
+   "features": [
+    "exception_fraction",
+    "call_count",
+    "coverage_size"
+   ],
+   "chosen": {
+    "max_depth": null,
+    "min_samples_leaf": 5
+   },
+   "p2_1_chosen": {
+    "max_depth": null,
+    "min_samples_leaf": 5
+   },
+   "chosen_matches_p2_1": true,
+   "grid_cv_auroc": [
+    {
+     "hp": {
+      "max_depth": 3,
+      "min_samples_leaf": 5
+     },
+     "cv_auroc": 0.709204
+    },
+    {
+     "hp": {
+      "max_depth": 5,
+      "min_samples_leaf": 5
+     },
+     "cv_auroc": 0.718512
+    },
+    {
+     "hp": {
+      "max_depth": null,
+      "min_samples_leaf": 5
+     },
+     "cv_auroc": 0.719947
+    },
+    {
+     "hp": {
+      "max_depth": 5,
+      "min_samples_leaf": 20
+     },
+     "cv_auroc": 0.710687
+    },
+    {
+     "hp": {
+      "max_depth": null,
+      "min_samples_leaf": 20
+     },
+     "cv_auroc": 0.71354
+    },
+    {
+     "hp": {
+      "max_depth": null,
+      "min_samples_leaf": 1
+     },
+     "cv_auroc": 0.719388
+    }
+   ],
+   "n_v10_pairs_checked": 638,
+   "max_abs_diff_proba": 0.0,
+   "n_bitwise_identical": 638,
+   "auroc_sklearn_v10": 0.909209,
+   "auroc_pure_python_v10": 0.909209,
+   "identical_rank_order": true
+  },
+  "RF_EX": {
+   "features": [
+    "edit",
+    "exception_fraction",
+    "call_count",
+    "coverage_size"
+   ],
+   "chosen": {
+    "max_depth": null,
+    "min_samples_leaf": 5
+   },
+   "p2_1_chosen": {
+    "max_depth": null,
+    "min_samples_leaf": 5
+   },
+   "chosen_matches_p2_1": true,
+   "grid_cv_auroc": [
+    {
+     "hp": {
+      "max_depth": 3,
+      "min_samples_leaf": 5
+     },
+     "cv_auroc": 0.786983
+    },
+    {
+     "hp": {
+      "max_depth": 5,
+      "min_samples_leaf": 5
+     },
+     "cv_auroc": 0.81052
+    },
+    {
+     "hp": {
+      "max_depth": null,
+      "min_samples_leaf": 5
+     },
+     "cv_auroc": 0.849611
+    },
+    {
+     "hp": {
+      "max_depth": 5,
+      "min_samples_leaf": 20
+     },
+     "cv_auroc": 0.806296
+    },
+    {
+     "hp": {
+      "max_depth": null,
+      "min_samples_leaf": 20
+     },
+     "cv_auroc": 0.829469
+    },
+    {
+     "hp": {
+      "max_depth": null,
+      "min_samples_leaf": 1
+     },
+     "cv_auroc": 0.841222
+    }
+   ],
+   "n_v10_pairs_checked": 638,
+   "max_abs_diff_proba": 0.0,
+   "n_bitwise_identical": 638,
+   "auroc_sklearn_v10": 0.947249,
+   "auroc_pure_python_v10": 0.947249,
+   "identical_rank_order": true
+  }
+ },
+ "forest_json_sha256": "301397bd9c86501c49754330f429358fb3c6fc6b522056af7da2d83d6ca96cb0",
+ "forest_json_bytes": 2099812
+}

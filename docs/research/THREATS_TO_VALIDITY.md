@@ -463,7 +463,7 @@ SBG evaluates six distinct hypotheses (H1–H6) across multiple sub-experiments 
 **Mitigation:**  
 1. Pre-register the primary hypothesis and statistical test for each H1–H6 before conducting experiments.  
 2. Apply Holm-Bonferroni or Benjamini-Hochberg FDR correction to all $p$-values reported across the full experiment family.  
-3. Report adjusted $p$-values and distinguish primary (confirmatory) from secondary (exploratory) analyses.
+3. Report adjusted $p$-values and distinguish primary (single-frozen-run) from secondary (exploratory) analyses.
 
 **Residual risk after mitigation:** LOW — standard statistical practice; fully addressable.
 
@@ -562,7 +562,7 @@ SBG genome measurements are by design environment-sensitive (Definition 1 define
 - Genome archives (proposed as supply-chain artifacts in CG-3) become stale when the deployment environment changes.
 
 **Mitigation:**  
-1. Provide a fully containerized replication environment (Docker or OCI container) with pinned OS version, compiler, runtime, and dependency versions.  
+1. Provide a fully containerized replication environment (an OCI container (Podman)) with pinned OS version, compiler, runtime, and dependency versions.  
 2. Report all experiments with the full $\mathcal{E}$ specification (hardware, OS, kernel, language runtime, library versions).  
 3. Conduct a cross-machine reproducibility study: run identical experiments on at least two different hardware configurations and report genome variance attributable to environment.  
 4. For TEMPORAL and RESOURCE dimensions, use relative normalization (as noted in Definition 13, Remark R5) to reduce environment sensitivity.

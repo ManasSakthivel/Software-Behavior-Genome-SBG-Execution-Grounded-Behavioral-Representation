@@ -92,15 +92,16 @@ Each entry follows this schema:
 
 ## Domain 2 — Behavioral Fingerprinting
 
-### [5] Bayer et al. — TTAnalyze
+### [5] Bayer et al. — Scalable, Behavior-Based Malware Clustering (NDSS 2009)
+**[CORRECTION 2026-12-14: the header previously read 'TTAnalyze'. The cited NDSS 2009 paper is not the TTAnalyze tool paper (Bayer, Kruegel, Kirda, EICAR 2006), which it cites as ref [14] (p17). Representation and Metrics below were also contradicted by the paper text, read pages 1, 3-4, 9-11 plus whole-text keyword search; see reports/readiness/literature/NOTES.md B3 and reports/readiness/CITATIONS_CLOSEOUT.md.]**
 **Citation:** Bayer, U., Comparetti, P.M., Hlauschek, C., Kruegel, C., Kirda, E. "Scalable, Behavior-Based Malware Clustering." *NDSS*, 2009.  
 **Year:** 2009  
 **Problem:** Clustering malware samples by runtime behavior at scale.  
-**Representation:** System-call n-grams and API call sequences recorded via full-system emulation.  
+**Representation:** Execution traces abstracted into behavioural profiles of OS objects, operations and dependences (with taint tracking); Jaccard similarity with locality-sensitive hashing (p3, p9-10). [Earlier text said 'system-call n-grams and API call sequences'; no 'n-gram' occurs in the paper text.]  
 **Analysis type:** Dynamic  
 **Language scope:** Windows PE binaries (language-agnostic at OS level)  
-**Benchmarks:** 75,000 malware samples from antivirus feeds  
-**Metrics:** Clustering quality (purity, NMI), scalability  
+**Benchmarks:** More than 75,000 malware samples (p1, p4)  
+**Metrics:** Precision and recall against a reference clustering (p11); scalability. [Earlier text said 'purity, NMI'; neither term occurs in the paper text.]  
 **Limitations:** System call sequences conflate benign OS noise with malicious behavior. Evasion-sensitive: malware can detect sandbox.  
 **SBG delta:** SBG targets correctness/regression detection in known-good software, not malware triage. It builds longitudinal behavioral profiles across versions, not one-shot cluster assignment.
 
@@ -429,10 +430,10 @@ Each entry follows this schema:
 ---
 
 ### [28] Just et al. — Defects4J
-**Citation:** Just, R., Jalali, D., Ernst, M.D. "Defects4J: A Database of Existing Faults to Enable Controlled Testing Studies in Java." *ISSTA*, 2014.  
+**Citation:** Just, R., Jalali, D., Ernst, M.D. "Defects4J: a database of existing faults to enable controlled testing studies for Java programs." *ISSTA*, 2014, pp. 437-440, DOI 10.1145/2610384.2628055 (Crossref-verified 2026-12-14).  
 **Year:** 2014  
 **Problem:** Provide a reproducible benchmark of real Java bugs for testing research.  
-**Representation:** 395 real bugs from 5 Java projects with triggering tests.  
+**Representation:** 357 real bugs from 5 Java projects with triggering tests (ISSTA 2014 paper, p1). [CORRECTION 2026-12-14: earlier text said 395; 395 is the count in Sobreira et al., SANER 2018, for a later Defects4J release.]  
 **Analysis type:** Static (benchmark construction)  
 **Language scope:** Java  
 **Benchmarks:** Self (Defects4J is the benchmark)  
@@ -504,6 +505,7 @@ Each entry follows this schema:
 
 ### [33] Buch & Trivedi — Code2vec Cross-Language
 **[INCORRECT CITATION: this title is Siow et al., SANER 2022; see CITATION_VERIFICATION.md]**
+**[UNRESOLVED 2026-12-14: no 'Buch and Trivedi' SANER paper exists. Candidates: Siow et al. SANER 2022 (title match) or Buch and Andrzejak SANER 2019, 10.1109/saner.2019.8668039 (author/venue/year match, AST aggregation for clone detection). The description below cannot be tied to either; a human must supply the intended work. See reports/readiness/references_unverified.bib.]**
 [CITATION CORRECTION 2026-10-25: title and authors are incorrect. The paper with this title is Siow et al., SANER 2022. See docs/current/CITATION_VERIFICATION.md for details.]
 **Citation:** Buch, L., Trivedi, A. "Learning Program Semantics with Code Representations: An Empirical Study." *SANER*, 2019.
 **Year:** 2019  
@@ -593,14 +595,14 @@ Each entry follows this schema:
 ### [39] Defreez et al. — Path-Based Function Embeddings
 **[VENUE/DESCRIPTION UNVERIFIED: ICSE 2018 Companion and ESEC/FSE 2018 records exist; see CITATION_VERIFICATION.md]**
 [CITATION CORRECTION 2026-10-25: two DeFreez et al. papers exist for 2018: ICSE Companion DOI 10.1145/3183440.3195042 and ESEC/FSE DOI 10.1145/3236024.3236059. Description in matrix may not match either. See docs/current/CITATION_VERIFICATION.md.]
-**Citation:** DeFreez, D., Thakur, A.V., Rubio-González, C. "Path-Based Function Embeddings." *FSE*, 2018.
+**Citation:** DeFreez, D., Thakur, A.V., Rubio-González, C. "Path-based function embedding and its application to error-handling specification mining." *ESEC/FSE*, 2018, pp. 423-433, DOI 10.1145/3236024.3236059 (Crossref-verified; the matrix text previously gave the ICSE 2018 Companion title 'Path-based function embeddings' with the FSE venue).
 **Year:** 2018  
-**Problem:** Embed functions as vectors using CFG paths for similarity and API misuse detection.  
-**Representation:** Random-walk paths over CFG; skip-gram embeddings.  
+**Problem:** [CORRECTION 2026-12-14] Identify function synonyms (functions that play a similar role) and use them to mine error-handling specifications in the Linux kernel (FSE 2018 paper, p1). Earlier text said 'similarity and API misuse detection'.  
+**Representation:** Random walks over an encoding of the program as a labeled pushdown system (l-PDS), then a neural embedding trained on the walks (p1, Sec. 3). Earlier text said 'CFG paths; skip-gram'; not re-checked beyond the l-PDS description.  
 **Analysis type:** Static  
-**Language scope:** C (LLVM IR)  
-**Benchmarks:** API misuse detection on Linux kernel; FFmpeg  
-**Metrics:** Recall@k, AUC  
+**Language scope:** C (built via LLVM)  
+**Benchmarks:** Linux kernel: hand-built gold standard of 9,600 relations over 683 functions; error-handling mining in 5 file systems and 48 drivers (Sec. 4-5). No FFmpeg in the paper text.  
+**Metrics:** Precision, recall, F-score of clusters against the gold standard (F 0.77, precision 87%, recall 71%); precision of mined specifications (Sec. 4-5). No 'AUC' in the paper text.  
 **Limitations:** CFG-path-only; no data semantics; misses equivalent functions with different CFG shapes.  
 **SBG delta:** SBG encodes execution value semantics, not just CFG topology; two functions with identical behavior but different CFG shapes would have similar SBG signatures.
 
@@ -623,6 +625,8 @@ Each entry follows this schema:
 ## COVERAGE GAPS
 
 The following areas are identified as having **no substantial prior work** that addresses the problem from SBG's angle. These represent genuine research opportunities.
+
+> **NOTE 2026-12-14.** The statements below ('no prior work', 'no substantial prior work', 'genuine research opportunities') are not supported by the bounded literature search in `reports/readiness/literature/SEARCH_PROTOCOL.md`, which cannot establish absence of work. Items read there that differ from SBG in stated ways are listed in `reports/readiness/literature/RELATED_WORK_MATRIX.md`. Treat CG-1 to CG-7 as unverified hypotheses, not findings. The 'multi-language' scope statements in this file also conflict with the README (the tracer is Python-only).
 
 ### CG-1 — Longitudinal Behavioral Genome Tracking
 No prior work builds a **versioned behavioral genome** — a structured, queryable record of how a program's full behavioral profile evolves across every release over its entire lifetime. Existing regression tools compare pairs of versions; no system maintains a cumulative genome database.
@@ -684,40 +688,41 @@ No work characterizes how the **same binary's behavior diverges** across operati
 
 ### [41] Piech et al. 2015 — Learning Program Embeddings to Propagate Feedback on Student Code
 
+**[CORRECTED 2026-12-14 against the paper text (arXiv 1505.05969, ICML 2015, full text pp. 1-9 read; reference list not read). Superseded statements are struck out in the table notes. Source: reports/readiness/literature/NOTES.md B1 and CITATIONS_CLOSEOUT.md.]**
+
 | Field | Value |
 |-------|-------|
-| **Citation** | Piech, C., Huang, J., Nguyen, A., Phulsuksombati, M., Sahami, M., Guibas, L. "Learning Program Embeddings to Propagate Feedback on Student Code." ICML 2015. |
-| **Problem** | Propagate instructor feedback from graded student submissions to ungraded ones |
-| **Representation** | Execution trace features → neural embedding (LSTM over variable state traces) |
-| **Static/Dynamic** | Dynamic (execution-grounded) |
-| **Temporal?** | No (aggregate trace statistics) |
-| **State?** | Partial (variable values at execution points — similar to SBG STATE genome) |
-| **Language agnostic?** | No (Python/Java, requires test suite) |
-| **Regression?** | No (student program clustering, not version-pair comparison) |
-| **Benchmark?** | Yes (student code corpus, not publicly available) |
-| **Key difference from SBG** | Piech uses SUPERVISED learning (LSTM trained on correct/incorrect labels). SBG is UNSUPERVISED distance computation with no training phase. Piech targets cross-program clustering (student A vs student B). SBG targets cross-version comparison (program v1 vs v2). Piech requires labeled training data; SBG requires only execution traces. SBG includes SAFEGUARD-2 (output-free by design); Piech uses outputs as training signal. SBG provides a formal pseudometric with provable properties; Piech uses learned similarity with no formal guarantees. Most importantly: Piech requires the execution trace to include output values (the feedback being propagated IS the output); SBG deliberately excludes outputs to maintain oracle independence. |
+| **Citation** | Piech, C., Huang, J., Nguyen, A., Phulsuksombati, M., Sahami, M., Guibas, L. "Learning Program Embeddings to Propagate Feedback on Student Code." ICML 2015 (PMLR 37). |
+| **Problem** | Propagate instructor feedback from annotated student submissions to unannotated ones (p1, p4) |
+| **Representation** | Program as a linear map between an embedded precondition space and an embedded postcondition space, learned from (precondition, subtree, postcondition) triples recorded by running programs on unit tests (p2-4); a recursive neural network over the AST (NPM-RNN) is used for feedback propagation (p5). [Earlier text said 'LSTM over variable state traces'; no LSTM appears in the paper.] |
+| **Static/Dynamic** | Executes programs to collect triples (p4); the model itself is learned |
+| **Temporal?** | Pre/post state pairs per AST subtree, not an ordered call or state sequence (p4) |
+| **State?** | Yes: pre- and postcondition states of gridworld variables (p3) |
+| **Language** | Student programs in maze/gridworld languages (Code.org Hour of Code; Stanford Karel-style assignments, Java-like syntax in Figure 1) without user-defined variables (p1, p5-6). [Earlier text said Python/Java.] |
+| **Regression?** | No (feedback propagation among student programs) |
+| **Benchmark?** | Three assignment datasets; the Code.org dataset is stated as available at code.org/research (p6). [Earlier text said not publicly available.] |
+| **Metrics** | Postcondition prediction accuracy (Table 2, p6); recall at 90% precision for feedback propagation (p7) |
+| **Differences from SBG (stated only from what was read)** | Piech trains neural models on labelled/annotated data (supervised feedback propagation); SBG's reference variant uses fixed weights but `experiments/final/fit_weights.py` also fits weights on labelled training pairs, so 'unsupervised' is not used here. Task differs: feedback propagation among student programs versus scoring a distance between two versions of a program. Piech's feedback labels are instructor annotations (p4), not program outputs; the earlier claim that Piech uses outputs as a training signal and fails on renames is not supported by the text read (programs have no user-defined variables, p1). |
 
-**Why SBG is still novel vs Piech:** The cross-version comparison task (detecting semantic changes between v1 and v2 of the same program) is fundamentally different from cross-program clustering (finding similar student programs). Piech's method would fail on SP-2 (rename) pairs because it uses variable names and output values. SBG's rename-invariant anonymization and output-free design address exactly the failure modes of Piech-style approaches.
+**Positioning (neutral).** Piech et al. and SBG both use execution of programs to obtain state information, but differ in representation (learned pre/post-state embedding versus a hand-specified trace profile), task (feedback propagation versus version-pair distance) and data (student gridworld programs versus Python programs). No claim of priority or novelty is made here.
 
 ---
 
-### [42] Sumner et al. 2011 — Precise Execution Comparison for Regression Detection
+### [42] Sumner et al. 2011 — UNRESOLVED citation (nearest real record: Sumner, Bao, Zhang, ISSTA 2011, "Selecting peers for execution comparison")
 
-| Field | Value |
+**[CORRECTED 2026-12-14. The cited work "Sumner, Zheng, Bhansali, Zhang, 'Comparative analysis of software behavioral traces', ICST 2011" has no Crossref match, and 'Precise Calling Context Encoding' is IEEE TSE 2012 (Sumner, Zheng, Weeratunge, Zhang; 10.1109/tse.2011.70), not TOSEM. The nearest real record, Sumner, Bao, Zhang, ISSTA 2011, DOI 10.1145/2001420.2001458, was read in full (11 pages) and does NOT match the description below. Whether it is the intended work is a human decision (reports/readiness/HUMAN_ACTIONS_CLOSEOUT.md).]**
+
+| Field | Value for the ISSTA 2011 paper (read in full, pp. 1-11) |
 |-------|-------|
-| **Citation** | Sumner, N., Zheng, Y., Bhansali, S., Zhang, X. "Comparative analysis of software behavioral traces." ICST 2011. Also: Sumner, N. and Zhang, X. "Precise Calling Context Encoding." IEEE TOSEM. |
-| **Problem** | Detect behavioral regressions between two versions of a program |
-| **Representation** | Lossless execution trace comparison with dynamic slicing and hash-based alignment |
-| **Static/Dynamic** | Dynamic (full trace capture) |
-| **Temporal?** | Yes (full sequence preserved — not compressed) |
-| **State?** | Yes (heap state tracked at key points) |
-| **Language agnostic?** | No (C/LLVM instrumentation) |
-| **Regression?** | Yes (primary use case: regression detection between C program versions) |
-| **Benchmark?** | Small (6 C programs, not publicly available) |
-| **Key difference from SBG** | Sumner uses LOSSLESS trace comparison (exact sequence matching with hashing) requiring O(trace_length) space. SBG uses LOSSY compression into an 8-dimensional feature vector with O(1) space per genome. Sumner requires identical execution environments (same OS, same inputs); SBG is designed for cross-language comparison where traces cannot be aligned exactly. Sumner provides exact equivalence/difference verdict (binary); SBG provides a graded distance in [0,1] for ranking. Sumner cannot scale to programs with long traces (memory bound); SBG is constant-space after extraction. The core architectural choice of SBG (lossy but portable compression) is a direct design response to the lossless comparison approach: SBG trades precision for portability and scalability. |
+| **Citation** | Sumner, W.N., Bao, T., Zhang, X. "Selecting peers for execution comparison." ISSTA 2011, pp. 309-319. |
+| **Problem** | Peer selection: choosing which second execution to compare a failing execution against when debugging (p1-2). Not regression detection between versions. |
+| **Representation** | Five existing peer-selection techniques are implemented (input isolation, spectrum-based, symbolic execution, predicate switching, value replacement) (p2-5); executions are compared with execution indexing and memory indexing, with a path-similarity and a data-similarity score from 0 to 100 (Eq. 1, p6-7) |
+| **Data** | 20 real bugs from three programs (10 tar, 5 make, 5 grep) taken from one year of repository logs, each with a fixed version used as the reference execution (p6, Table 2) |
+| **Implementation** | LLVM 2.8, about 11,000 lines of C/C++ and 1,500 of Python, KLEE for symbolic execution (p6) |
+| **Results (as stated)** | Predicate switching scored best on average (path and data similarity in the 60s, p8-9); input isolation was fastest; symbolic execution performed poorly (p9-10) |
+| **Differences from SBG** | The compared quantity is a peer execution for debugging, not a distance between two program versions used as a change classifier; scores are graded (0-100), not binary. The earlier claims about 'lossless hashing', '6 C programs', 'binary verdict' and 'heap state at key points' are not in this paper. Whether any other Sumner paper contains them was not checked (candidates: 'Comparative causality' ICSE 2013, 10.1109/icse.2013.6606573, unread). |
 
-**Why SBG is still novel vs Sumner:** SBG's primary contribution is the multi-language, multi-dimensional, formally-specified LOSSY behavioral representation. Sumner shows that lossless works; SBG investigates whether lossy compression can still preserve enough signal for semantic change detection — the answer (partially) and the conditions under which it works are the novel finding.
-
+**Positioning (neutral).** Sumner et al. compare executions across a buggy and a fixed version of C programs using fine-grained aligned traces (indexing), and evaluate peer-selection techniques; SBG scores a distance over a coarse trace profile of Python programs. The two differ in task, language, granularity and data. No claim of priority or novelty is made here.
 
 ---
 
@@ -743,13 +748,13 @@ No work characterizes how the **same binary's behavior diverges** across operati
 
 | Field | Value |
 |-------|-------|
-| **Citation** | Wang, K., Singh, R., Su, Z. "Dynamic Neural Program Embedding for Program Repair." *arXiv 1711.07163*, 2017. |
+| **Citation** | Wang, K., Singh, R., Su, Z. "Dynamic Neural Program Embeddings for Program Repair." *ICLR 2018* (arXiv 1711.07163v4; the v1 title was singular 'Embedding'). Full text pp. 1-9 read 2026-12-14. |
 | **Problem** | Learn neural embeddings of programs grounded in dynamic execution for automated program repair. |
-| **Representation** | LSTM over execution traces (variable states at runtime steps). |
+| **Representation** | RNN (GRU) encoders over execution traces of variable values and program states (variable trace, state trace and dependency-enforcement models), p4-7. [CORRECTED 2026-12-14; earlier text said LSTM.] |
 | **Analysis type** | Dynamic (execution-grounded) |
-| **Language scope** | Python (student programs) |
-| **Benchmarks** | Student code corpora |
-| **Metrics** | Repair accuracy; embedding quality |
-| **Limitations** | Supervised (requires labeled correct/incorrect programs); embedding trained on a fixed task; does not generalize across program domains without retraining. |
-| **SBG delta** | SBG is unsupervised — no labeled training data. SBG targets cross-version behavioral comparison, not single-program repair. SBG's output-free constraint excludes output values from the representation, whereas Wang et al. use observed output states as a learning signal. |
+| **Language scope** | C# (student submissions to Microsoft DEV204.1X on edX and two CodeHunt problems), p2-3, p7. [CORRECTED 2026-12-14; earlier text said Python.] |
+| **Benchmarks** | 3 programming problems; 2,281/505/518 correct and 742/315/371 incorrect real submissions, plus 20K-120K synthetic mutated programs for training (Table 2, p7) |
+| **Metrics** | Accuracy of predicting student error patterns (Table 3, p8: over 92% for the trace embeddings versus under 27% for token/AST/run-time-syntactic-trace baselines); repair-search time (Table 4, p9) |
+| **Limitations** | Supervised error-pattern classification trained on a fixed task with synthetic data (p7-8); does not generalise across program domains without retraining is not stated in the text read. |
+| **SBG delta (neutral)** | Task and representation differ: Wang et al. train neural models on labelled error patterns of student programs; SBG scores a distance between two versions of a program using a hand-specified profile, and the README states the representation does not read return values or printed output. Whether Wang et al.'s traces exclude return or output values is not stated in the text read (traces are values of live variables). The earlier statements 'SBG is unsupervised' and 'Wang et al. use observed output states as a learning signal' are withdrawn: `experiments/final/fit_weights.py` fits weights on labelled pairs, and the second claim was not found in the paper. |
 
