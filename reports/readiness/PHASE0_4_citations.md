@@ -22,3 +22,12 @@ Entries whose Crossref record was only recorded with family names carry family n
 3. Repo citation "Buch & Trivedi, SANER 2019" does not exist as cited (title belongs to Siow et al. SANER 2022; see docs/research/CITATION_VERIFICATION.md). "Churchill ... Sound Loop Summarization, PLDI 2019" and "DeFreez, FSE 2018 Path-Based Function Embeddings" also conflated; both candidate real papers are in the bib.
 4. Author-year citations with no DOI/arXiv id were NOT looked up and are not in the bib: PRIOR_ART_MATRIX.md entries [1]-[40] other than those above (Luo/BinDiff, Pewny, Eschweiler, Xu, Kinable, Cadar/KLEE, Godefroid, Nethercote, Luk, Gabel & Su, DECKARD, White, Feng, Godlin & Strichman, Partush & Yahav, code2seq, CodeBERT, GraphCodeBERT, Nilsson & Offutt, Kim, Cioroaica, Jia & Harman, Papadakis/Pitest, Ferrante, Reps, Horwitz, Perez, Tufano, Ducasse, Yamaguchi, Cummins), plus Chen et al. 1998/2018, McKeeman 1998, Xie 2010, Sen 2013, Tan 2017, Walenstein 2007, Xuan 2015, Wen 2018, Zhao 2018, Bayer 2009. These are UNVERIFIED (not checked).
 5. Full text of Kessel & Atkinson remains unread (closed access); novelty distinction still needs a human check.
+
+## Close-out (2026-12-14)
+See `reports/readiness/CITATIONS_CLOSEOUT.md` for details. Summary of changes to the items above:
+- Item 1 (Sumner ICST 2011): still not found as cited. Nearest real record Sumner, Bao, Zhang, ISSTA 2011 (10.1145/2001420.2001458) read in full; it does not match the repo's description. Intent remains a human decision. The two 'nearest' records listed in item 1 (10.1109/tse.2011.70 = Sumner, Zheng, Weeratunge, Zhang, TSE 2012; 10.1109/icse.2013.6606573) are different papers.
+- Item 2 (Bayer TTAnalyze): the NDSS 2009 paper is `bayer2009cluster` (verified from the PDF, no DOI). TTAnalyze is a separate EICAR 2006 tool paper (ref [14], p17 of the NDSS PDF); its fields are unverified and held in `references_unverified.bib`.
+- Item 3 (Buch and Trivedi): UNRESOLVED; two candidates named in `references_unverified.bib`.
+- Piech: authors and ICML 2015 venue now verified from the PDF title page.
+- Item 5 (Kessel and Atkinson full text): still unread; no local copy found; see `HUMAN_ACTIONS_CLOSEOUT.md`.
+- `references.bib` rebuilt: 61 verified entries; unverified ones moved to `reports/readiness/references_unverified.bib`; `just2014defects4j` now points to the Defects4J tool paper.

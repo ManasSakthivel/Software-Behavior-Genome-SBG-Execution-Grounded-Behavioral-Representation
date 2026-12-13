@@ -688,7 +688,7 @@ No work characterizes how the **same binary's behavior diverges** across operati
 
 ### [41] Piech et al. 2015 — Learning Program Embeddings to Propagate Feedback on Student Code
 
-**[CORRECTED 2026-12-14 against the paper text (arXiv 1505.05969, ICML 2015, full text pp. 1-8 read; references not read). Superseded statements are struck out in the table notes. Source: reports/readiness/literature/NOTES.md B1 and CITATIONS_CLOSEOUT.md.]**
+**[CORRECTED 2026-12-14 against the paper text (arXiv 1505.05969, ICML 2015, full text pp. 1-9 read; reference list not read). Superseded statements are struck out in the table notes. Source: reports/readiness/literature/NOTES.md B1 and CITATIONS_CLOSEOUT.md.]**
 
 | Field | Value |
 |-------|-------|

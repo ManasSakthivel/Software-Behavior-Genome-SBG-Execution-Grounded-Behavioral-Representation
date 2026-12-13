@@ -26,3 +26,15 @@ All items moved with `git mv`, contents unmodified. Each has a sibling `<name>.s
 
 Not moved: per-dataset CSVs in reports/external_validation (kept in place as evidence), docs/archive/superseded/FINAL_SCIENTIFIC_STATUS_V3/V4.md (already archived).
 | `paper/final_empirical_readiness_2026-11-05/FINAL_SPRINT_COMPLETION_STATUS.md` | `archive/paper/final_empirical_readiness_2026-11-05/FINAL_SPRINT_COMPLETION_STATUS.md` | Sprint status log with untraceable numbers and a COBOL mention; superseded by CLAIMS.md |
+
+## Clean-up for submission preparation (2026-12-13)
+
+Moved with `git mv` (not committed), contents unmodified; each has a `.superseded` sidecar. Checks after the move: consistency 11/11, `check_claims.py` exit 0, 18 of 18 frozen hashes.
+
+| Original path | New path | Why moved |
+|---|---|---|
+| `STATUS.md` | `archive/STATUS.md` | Root status file dated October 2026 that opens with "NOT validated" text and Phase 2 blocker text; superseded by `README.md`, `CLAIMS.md` and `reports/readiness/FINAL_READINESS_REPORT.md`. No script, test or manifest referenced it |
+| `docs/SBG_BOB_HANDOFF.md` | `archive/docs/SBG_BOB_HANDOFF.md` | October 2026 hand-off specification for an earlier review; superseded; no script, test or manifest referenced it |
+| `docs/SBG_BOB_FINAL_HANDOFF_REPORT.md` | `archive/docs/SBG_BOB_FINAL_HANDOFF_REPORT.md` | Companion hand-off report of the same date; superseded |
+
+Everything else considered for archiving is referenced by a script, test, manifest or current document and stays in place; see `docs/REPO_MAP.md` ("Items considered and not moved").

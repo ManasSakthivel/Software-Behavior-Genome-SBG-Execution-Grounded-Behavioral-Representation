@@ -22,7 +22,7 @@ help:
 	@echo "  make manifest         rebuild benchmark/benchmark_manifest.json (~5 s)"
 	@echo "  make tables           regenerate docs/generated/ from the artifacts"
 	@echo "  make figures          regenerate docs/figures/ from the artifacts"
-	@echo "  make readme           splice the generated results into README.md"
+	@echo "  make readme           regenerate README.md from claims.yaml (build_readme.py)"
 	@echo "  make verify-artifacts audit + manifest + tables + consistency gate"
 	@echo "  make check            verify-artifacts + the integrity tests"
 	@echo ""
@@ -70,7 +70,7 @@ figures:
 	$(PYTHON) experiments/final/make_figures.py
 
 readme: tables
-	$(PYTHON) experiments/final/assemble_readme.py
+	$(PYTHON) experiments/readiness/build_readme.py
 
 verify-artifacts: audit manifest tables figures readme
 	$(PYTHON) experiments/final/consistency_check.py
