@@ -2,17 +2,23 @@
  "artifact": "P4_FREEZE_MANIFEST",
  "generated": "2026-12-13",
  "generated_by": "experiments/readiness/p4_freeze_manifest.py build",
- "python": "3.13.5",
+ "python": "3.9.6",
  "contains_predictor_scores": false,
- "n_dataset_files": 726,
+ "environment": {
+  "image_digest": "sha256:0810388095f40e58c3d5a04012d7aa660e0be263e1b7fcfdb43fb26504535cfc",
+  "interpreter_version": "3.13.18"
+ },
+ "n_dataset_files": 728,
  "note": "re-verify with: python3 experiments/readiness/p4_freeze_manifest.py verify",
  "plan": {
-  "docs/current/EVALUATION_PLAN_INDEPENDENT.md": "6360871396e3e94cc77efc1e50b7cec55a0214375e1628e9d9444c35a4cde5ee"
+  "docs/current/EVALUATION_PLAN_INDEPENDENT.md": "25afd334b4e7066f756b5b7b607fe58cb16e1300b10e34c367d646ef22d41689"
  },
  "dataset_files": {
   "benchmark/independent/BUILD_REJECTIONS.csv": "50cf81d0e7d847cb132d69caa5163a05297f62c5a98a769509be9f6b0daff4ba",
   "benchmark/independent/EXCLUSION_LOG.csv": "b2d6aeb82a4ed39cc0ed6c0232db67ce91c1d5651650cf1420ce47055caec72c",
+  "benchmark/independent/FOREST_RF.json": "301397bd9c86501c49754330f429358fb3c6fc6b522056af7da2d83d6ca96cb0",
   "benchmark/independent/PROVENANCE.csv": "f3b366775ff5c106c1d284852dcde5940c63a7e7fd5f0f0a0b34ff712a9089c7",
+  "benchmark/independent/REHEARSAL_FIXTURE.json": "2ebeca975fb46b2c5f9efcce8266b965b3ba2f7d74a27b62d5a0267901d27183",
   "benchmark/independent/base/keon__algorithms_array_max_ones_index.py": "c90e6b96be3dba86bb151a7fa12cb64667c920e80caf38f15e231f8f5ed6e0f3",
   "benchmark/independent/base/keon__algorithms_backtracking_combination_sum.py": "21cbf38d5d2efcbe3f9acd2c3b6e78f5dc4e5f9a1b1900d4aeb42a43b714e01b",
   "benchmark/independent/base/keon__algorithms_backtracking_generate_abbreviations.py": "28052aca79cd9ac1344bf81f535a98f85bd00dfcec4802cb901a590a50753cab",
@@ -737,6 +743,12 @@
   "benchmark/independent/variants/s2_nf/talg__sorts_bead_sort__nf2_site1.py": "5a1738adfa8227bb9c3928ecae99db23898a8374e07e8945cc1b7bb878122c9b",
   "benchmark/independent/variants/s2_nf/talg__strings_alternative_string_arrange__nf2_site0.py": "cca113bbaa1a45b54b02d170a0bc98f42a651d554ff44c9ac4ec2aa7f98bef16"
  },
+ "extra_files": {
+  "Containerfile": "f368ed977872fad4951c3ada4ef0bc9f8f675b66b6cd6fc22664b0a2bae0c763",
+  "REPRODUCE.md": "30e7029b27e65e7de436d40d3c7ecc39b1be70045745bd95b58f11c3cd015803",
+  "benchmark/independent/FOREST_RF.json": "301397bd9c86501c49754330f429358fb3c6fc6b522056af7da2d83d6ca96cb0",
+  "benchmark/independent/REHEARSAL_FIXTURE.json": "2ebeca975fb46b2c5f9efcce8266b965b3ba2f7d74a27b62d5a0267901d27183"
+ },
  "label_files": {
   "benchmark/independent/labels.jsonl": "96d8db14e6a21a25d1858f8d75820d427632d5c318296c532b4f0f7ac31a8900",
   "benchmark/independent/oracle/oracle_records.jsonl": "fb0a851db4f6d3f7eea200f132046e01b6e1743509b95f6d750eae1acc29be35",
@@ -835,18 +847,21 @@
   }
  },
  "harness": {
-  "experiments/readiness/p4_score_independent.py": "544fa86511f41b2996399d871fafee37022d79f033b1285c7990abd5e32abe6c"
+  "experiments/readiness/p4_score_independent.py": "f08f04602dee7c70821cca49e3db6ecdac2293f404e2553c629a4e11572e6caf"
  },
  "build_scripts_and_tests": {
   "experiments/readiness/p4_select_programs.py": "e997596c416de16735f1417e31134a3a53b2217e87e84a955034475b6d1e11ff",
   "experiments/readiness/p4_build_variants.py": "462503c94a1f69d14165903905b28dcd45fd7a3cbd0106207eca468140b230f8",
   "experiments/readiness/p4_oracle.py": "1037cf727625bdebc47312f2a106bdbaedfc7c4961d45fe44f0007af6f526782",
-  "experiments/readiness/p4_freeze_manifest.py": "ff563f7130618d981c6df4546912212497222af8a3da1b2459eebf24ca324b77",
+  "experiments/readiness/p4_freeze_manifest.py": "db4c64f933e9d937a4642c9392cf83ef15da2d8d7ca53f742f35b44e0e097ba3",
   "experiments/readiness/p4_edit_size_overlap.py": "5ec1ebae28d04d2ab9b0169fa53978977d7186f8a20a7789d4341da5606c7548",
   "experiments/readiness/p4_label_audit_sample.py": "9dc337b608da736af4ff4b0c78efe92508c2b43e9ac4bb9a403bb9991be0743d",
   "experiments/readiness/p4_mde.py": "df1fd4ce1b8fa164ef8fb29e6e88ed9645c62d1032224e8397eae8eee41c3047",
+  "experiments/readiness/p4_forest_predict.py": "070016776405ad2afc9e6c2dd546173a4aa30d87915a10c0ed0ad5f33d59cc52",
+  "experiments/readiness/p4_export_forest.py": "3dc7b170668bcfe0df9a7208d88a761b0e674e430ddc26cd103cb24b327969bb",
   "tests/test_p4_harness.py": "03f1e82e6d001a7fa241917563ff554b15df3d11eb6a86bdbae7443650dda9d5",
-  "tests/test_p4_dataset.py": "67dad3b1f6a6188297c75ff251f51816597f04deea3dbe1ad909e302698cb2ce"
+  "tests/test_p4_dataset.py": "bb7f86cbb986a6919bb8775b72f5e8471e742cded68810ae207cb5535d70796a",
+  "tests/test_p4_rehearsal.py": "b039d1e6c6cc4553b3a95aae7b861a63c72c80d5043f9de8b7993f349abe9be2"
  },
  "frozen_harness_dependencies": {
   "benchmark/scripts/generate_v8_dataset.py": "1fb62c437decef83c9b6ad4bbbe2775aa969f5f867fd004a04138f0c87db32e7",
