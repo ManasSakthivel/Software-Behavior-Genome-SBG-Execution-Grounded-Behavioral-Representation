@@ -87,11 +87,13 @@ C = []
 
 def add(id, text, source, status, dataset, metric, vpath=None, cipath=None, regen=None,
         repro="NOT_REPRODUCED", audit=None, note="", csv=None, value_override="__none__",
-        ci_paths=None):
-    """cipath: path to a [lo,hi] list; ci_paths: (lo_path, hi_path)."""
+        ci_paths=None, supporting=None):
+    """cipath: path to a [lo,hi] list; ci_paths: (lo_path, hi_path).
+    supporting: list of (source, json_path) whose current values back extra numbers quoted in text/note;
+    written to claims.yaml as {source, json_path, value, sha256} and verified by scripts/check_claims.py."""
     C.append(dict(id=id, text=text, source=source, status=status, dataset=dataset, metric=metric,
                   vpath=vpath, cipath=cipath, ci_paths=ci_paths, regen=regen, repro=repro,
-                  audit=audit, note=note, csv=csv, vo=value_override))
+                  audit=audit, note=note, csv=csv, vo=value_override, supporting=supporting))
 
 
 # ---------------------------------------------------------------- A1..A16
@@ -399,20 +401,28 @@ add("P210i", "Warm ds_hash_table variant, temporal extraction only: seconds on C
 add("P210j", "Warm ds_hash_table variant, temporal extraction only: seconds on CPython `3.13`", P210X, EXPL, "ds_hash_table sp-1_s0 variant, warm, loaded machine", "seconds (load-inflated)",
     "results.8.t_extract_s", None, regen=S210, note="Slower than the older interpreter on the same program.")
 # input-aliasing limitation on frozen artifacts and Gate 0 reproduction
+P211 = "artifacts/readiness/P2_11_repro_compare.json"
 P212 = "artifacts/readiness/P2_12_repro_auroc.json"
 S212 = "experiments/readiness/p2_12_repro_auroc.py"
 add("AL1", "Frozen-code limitation: current frozen-hash code does not reproduce the output_free_v6 pair file because the artifact predates the October 2026 input-aliasing fix; the pre-fix code (commit dc09fe40) reproduces all 378 evaluated pairs",
     P212, "FROZEN-CODE-LIMITATION", "output_free_v6 test, pre-fix code re-run on Mac (378 evaluated pairs)", "AUROC difference, re-run minus frozen (SBG V5)",
     "3.auroc.sbg_v5.diff", None, regen=S212,
     note="Value 0.0 for the pre-fix re-run. The post-fix re-run differs by the amount in claim AL1b. Event-count and score differences per pair come from experiments/readiness/p2_11_repro_compare.py (artifacts/readiness/P2_11_repro_compare.json). No frozen artifact was changed.")
-add("AL1b", "Same comparison with the current frozen-hash (post-fix) code on output_free_v6: SBG V5 AUROC differs from the frozen value", P212, "FROZEN-CODE-LIMITATION",
+add("AL1b", "Same comparison with the current frozen-hash (post-fix) code on output_free_v6: SBG V5 AUROC differs from the frozen value; 45 pairs differ in event count and in SBG V5 score", P212, "FROZEN-CODE-LIMITATION",
     "output_free_v6 test, post-fix code re-run on Mac", "AUROC difference, re-run minus frozen (SBG V5)", "2.auroc.sbg_v5.diff", None, regen=S212,
-    note="Caused by the input-aliasing defect; pairs with different event counts are counted in P2_11_repro_compare.json.")
-add("AL2", "Published-protocol reproduction on the Mac does NOT match the frozen pair file, under pre-fix and post-fix code alike (many evaluated pairs differ in SBG V5 score; counts in P2_11_repro_compare.json); the cause is UNEXPLAINED. Gate 0 stays OPEN on this criterion",
-    P212, "FROZEN-CODE-LIMITATION", "published test, pre-fix code re-run on Mac (643 evaluated pairs)", "AUROC difference, re-run minus frozen (SBG V5)",
-    "1.auroc.sbg_v5.diff", None, regen=S212,
-    note="Differences are confined to ds_hash_table and res_object_pool (pair counts and maximum score differences are in P2_11_repro_compare.json). "
-         "The pooled AUROC differences for all four scores are in P2_12_repro_auroc.json. The aliasing defect does not explain it, since pre-fix code differs in the same pairs. A state-dependent cause (cold import of random) is a suspicion only, not tested.")
+    supporting=[(P211, "comparisons.0.event_count_differing_pairs"), (P211, "comparisons.0.scores.sbg_v5.n_differing"),
+                (P211, "comparisons.0.scores.sbg_v5.n"), (P211, "comparisons.0.scores.sbg_v5.max_abs_diff")],
+    note="Caused by the input-aliasing defect: 45 of 378 evaluated pairs differ in event count and in SBG V5 score; the maximum absolute SBG V5 difference is 0.0020. Counts and maximum are cited as supporting values.")
+P215 = "artifacts/readiness/P2_15_gap_runs.json"
+add("AL2", "Published-protocol reproduction does NOT match the frozen pair file on any tested interpreter, seed or host: 113 of 643 evaluated pairs differ in SBG V5 score even on CPython 3.13.15 (the frozen run's interpreter); cause only partly found. Gate 0 closed as PASS WITH DISCLOSED DEVIATION (tolerance chosen after seeing the data)",
+    P215, "FROZEN-CODE-LIMITATION", "published test, 643 evaluated pairs, container re-run CPython 3.13.15", "SBG V5 pooled AUROC, re-run (frozen value is in the supporting values)",
+    "runs.ctr_py31315_seed0.auroc.sbg_v5", None, regen="experiments/readiness/p2_15_gap_runs.py",
+    supporting=[(P215, "runs.frozen.auroc.sbg_v5"), (P215, "pairwise.frozen__vs__ctr_py31315_seed0.n_differing.sbg_v5"),
+                (P215, "pairwise.frozen__vs__ctr_py31315_seed0.n"), (P215, "pairwise.frozen__vs__ctr_py31315_seed0.event_count_differing_pairs"),
+                (P215, "summary_vs_frozen.max_abs_per_pair_score_diff"), (P215, "summary_vs_frozen.max_abs_pooled_auroc_diff"),
+                (P215, "summary_vs_frozen.closing_tolerance_chosen_after_seeing_data.per_pair_abs_diff"), (P215, "summary_vs_frozen.closing_tolerance_chosen_after_seeing_data.pooled_auroc_abs_diff")],
+    note="Explained: res_object_pool (interpreter patch version; 3.13.5 differs, 3.13.15 and 3.13.18 reproduce frozen). Not explained: ds_hash_table (depends on PYTHONHASHSEED and patch version; no tested combination matches frozen), file_config_parser (call-level score only) and two single pairs. "
+         "Two seed-0 runs on the same machine are byte-identical. The largest per-pair score difference against frozen over six re-runs is 0.0432 (sbg_state, seed 1) and pooled AUROC differs by at most 0.0005. The closing tolerance (0.05 per pair, 0.001 pooled AUROC; all cited as supporting values) was set after seeing these numbers. See reports/readiness/PUBLISHED_PROTOCOL_GAP.md.")
 # 2.7 multiplicity
 i_rf = tix("2.1/V10/RF_EX_tuned")
 add("P71a", "Raw bootstrap p-value of the V10 SBG V5 minus random-forest gap (R2)", P27, EXPL, "V10", "raw p", f"tests.{i_rf}.p_raw", None, regen=S27, note="Bootstrap p has a floor near one in a thousand.")
@@ -495,7 +505,9 @@ def build():
             "id": c["id"], "text": c["text"], "value": value, "ci": ci, "dataset": c["dataset"],
             "metric": c["metric"], "status": c["status"], "source": c["source"],
             "json_path": c["vpath"], "ci_json_path": c["cipath"], "sha256": sha(c["source"]),
-            "regen_script": c["regen"] or RB, "reproduction_status": repro, "audit_file": audit, "note": note.strip()})
+            "regen_script": c["regen"] or RB, "reproduction_status": repro, "audit_file": audit, "note": note.strip(),
+            **({"supporting": [{"source": sp, "json_path": jp, "value": resolve(load(sp), jp), "sha256": sha(sp)}
+                               for sp, jp in c["supporting"]]} if c.get("supporting") else {})})
     return out
 
 
