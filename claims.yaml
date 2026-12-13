@@ -3561,6 +3561,23 @@
    ]
   },
   {
+   "id": "LV1",
+   "text": "Label validity: an AI-assisted blind audit (not an independent human audit) of 60 independent-set pairs found the oracle labels unreliable for that set (10 disagreements as provided by the owner; result files pending), so the independent set is built and preregistered but not scored",
+   "value": null,
+   "ci": null,
+   "dataset": "independent set, 60-pair audit sample",
+   "metric": "label agreement (not a numeric ledger value)",
+   "status": "QUALITATIVE",
+   "source": "reports/readiness/P4_LABEL_AUDIT_REPORT.md",
+   "json_path": null,
+   "ci_json_path": null,
+   "sha256": "b8c684d4a6ce6c6103e8fbe9b09cc3b09680f3a93fe98636dd862f3520a2838f",
+   "regen_script": "experiments/readiness/build_claims.py",
+   "reproduction_status": "NOT_REGENERATED",
+   "audit_file": null,
+   "note": "Figures are as stated by the owner; the auditor result CSV, key and labels were not available in the repository when this was written. 19 rows are PENDING HUMAN REVIEW."
+  },
+  {
    "id": "AL2",
    "text": "Published-protocol reproduction does NOT match the frozen pair file on any tested interpreter, seed or host: 113 of 643 evaluated pairs differ in SBG V5 score even on CPython 3.13.15 (the frozen run's interpreter); cause only partly found. Gate 0 closed as PASS WITH DISCLOSED DEVIATION (tolerance chosen after seeing the data)",
    "value": 0.5457524248349563,

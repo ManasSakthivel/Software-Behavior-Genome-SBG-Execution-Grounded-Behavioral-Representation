@@ -32,3 +32,15 @@ Verification used for this file: `python3 experiments/final/consistency_check.py
 
 - Container image licences (T8): nothing published, nothing changed.
 - No fetch script replaces any redistributed file (nothing could be removed safely), so there is no "fetch instead of redistribute" for the UNKNOWN corpora; the licence-text fetch script is the only new fetch script.
+
+## Status lines (re-read 2026-12-14; this is not legal advice)
+| Item | Status | One-line state |
+|---|---|---|
+| R1 GPL-3.0 ansible units in `external/bugsinpy/units/` | OPEN, accepted as labelled third-party aggregate | Kept in place because frozen manifests, a test and a Makefile target depend on the path; labelled in `external/bugsinpy/NOTICE.md` and `THIRD_PARTY_NOTICES.md`; dropping them means re-freezing a smaller unit set. |
+| R2 BugsInPy unit headers lack copyright lines (49 non-GPL units) | OPEN | Headers are frozen; upstream licence texts are supplied separately in `external/licenses/`. |
+| R3 Corpora of unknown provenance (`benchmark/corpus/base_programs/`, `benchmark/v5/corpus/base_programs/`, `benchmark/cross_language/`, `benchmark/v5/java_programs/`, `phase5/cross_language/corpus/`) | OPEN | Kept because frozen manifests reference them and no upstream exists to fetch from; treated as repository-authored pending author confirmation. |
+| R4 `SbgJdiTracer.java` and baseline implementations | OPEN | Needs author confirmation. |
+| R5 `benchmark/independent/` attribution | OPEN, mitigated | Attribution only in root notices (adding a file in-tree would break the freeze manifest). |
+| R6 Bugs.jar, Codeflaws, SeqCoBench | OPEN | No data or units redistributed; provenance unknown; exclude from the paper or establish provenance. |
+| R7 `FOREST_RF.json` not in the manifest | RESOLVED | The manifest was rebuilt after Amendment 1 and verifies. |
+| BugsInPy catalogue licence (T3) and container image licences (T8) | OPEN | Nothing published or changed. |
