@@ -3316,6 +3316,251 @@
    ]
   },
   {
+   "id": "P3a1",
+   "text": "Trace-hash inequality baseline (base and variant event-sequence hashes differ) on V10: AUROC, below the binary score>0 indicator and SBG V5",
+   "value": 0.741379,
+   "ci": [
+    0.709821,
+    0.765528
+   ],
+   "dataset": "V10 (638 pairs, 19 programs)",
+   "metric": "AUROC of 1[trace hash differs]",
+   "status": "EXPLORATORY",
+   "source": "artifacts/readiness/P3_3a_trace_hash_baseline.json",
+   "json_path": "V10.trace_hash_inequality.auroc",
+   "ci_json_path": "V10.trace_hash_inequality.ci",
+   "sha256": "ef7e8840cc339ab8bc217f161ca1bbfecb25604f254fe5707ec6f98228bedb6a",
+   "regen_script": "experiments/readiness/p3_3a_trace_hash.py",
+   "reproduction_status": "NOT_REGENERATED",
+   "audit_file": null,
+   "note": "The hash differs on almost every CHANGED pair and also on about half of EQUIVALENT pairs.",
+   "supporting": [
+    {
+     "source": "artifacts/readiness/P3_3a_trace_hash_baseline.json",
+     "json_path": "V10.trace_hash_inequality.frac_differs_CHANGED",
+     "value": 0.9969,
+     "sha256": "ef7e8840cc339ab8bc217f161ca1bbfecb25604f254fe5707ec6f98228bedb6a"
+    },
+    {
+     "source": "artifacts/readiness/P3_3a_trace_hash_baseline.json",
+     "json_path": "V10.trace_hash_inequality.frac_differs_EQUIVALENT",
+     "value": 0.5141,
+     "sha256": "ef7e8840cc339ab8bc217f161ca1bbfecb25604f254fe5707ec6f98228bedb6a"
+    }
+   ]
+  },
+  {
+   "id": "P3a2",
+   "text": "Trace-hash inequality baseline on V9c-val: AUROC",
+   "value": 0.696759,
+   "ci": [
+    0.661905,
+    0.726293
+   ],
+   "dataset": "V9c-val (432 pairs, 11 programs)",
+   "metric": "AUROC of 1[trace hash differs]",
+   "status": "EXPLORATORY",
+   "source": "artifacts/readiness/P3_3a_trace_hash_baseline.json",
+   "json_path": "V9c_val.trace_hash_inequality.auroc",
+   "ci_json_path": "V9c_val.trace_hash_inequality.ci",
+   "sha256": "ef7e8840cc339ab8bc217f161ca1bbfecb25604f254fe5707ec6f98228bedb6a",
+   "regen_script": "experiments/readiness/p3_3a_trace_hash.py",
+   "reproduction_status": "NOT_REGENERATED",
+   "audit_file": null,
+   "note": ""
+  },
+  {
+   "id": "P3b1",
+   "text": "V9c-val: CHANGED pairs with no output difference on any of the 11 protocol inputs (output-silent CHANGED class)",
+   "value": 67,
+   "ci": null,
+   "dataset": "V9c-val CHANGED pairs (216)",
+   "metric": "count of output-silent CHANGED pairs",
+   "status": "EXPLORATORY",
+   "source": "artifacts/readiness/P3_3b_silent_exclusion.json",
+   "json_path": "V9c_val.n_output_silent_changed",
+   "ci_json_path": null,
+   "sha256": "96a72bcc0089e10f8f5305d0efe86f03828ace6e498db6de610364973d3423f5",
+   "regen_script": "experiments/readiness/p3_3b_silent_exclusion.py",
+   "reproduction_status": "NOT_REGENERATED",
+   "audit_file": null,
+   "note": "Roughly three in ten V9c-val CHANGED pairs; labels there are assigned by transformation family."
+  },
+  {
+   "id": "P3b2",
+   "text": "V9c-val SBG V5 AUROC after dropping the output-silent CHANGED pairs; the pooled value with all pairs (claim A2) is adopted as the less favourable reading",
+   "value": 0.844037,
+   "ci": [
+    0.81831,
+    0.870001
+   ],
+   "dataset": "V9c-val without output-silent CHANGED pairs (365 pairs)",
+   "metric": "AUROC (SBG V5)",
+   "status": "EXPLORATORY",
+   "source": "artifacts/readiness/P3_3b_silent_exclusion.json",
+   "json_path": "V9c_val.A_drop_silent.auroc",
+   "ci_json_path": "V9c_val.A_drop_silent.ci",
+   "sha256": "96a72bcc0089e10f8f5305d0efe86f03828ace6e498db6de610364973d3423f5",
+   "regen_script": "experiments/readiness/p3_3b_silent_exclusion.py",
+   "reproduction_status": "NOT_REGENERATED",
+   "audit_file": null,
+   "note": "",
+   "supporting": [
+    {
+     "source": "artifacts/readiness/P3_3b_silent_exclusion.json",
+     "json_path": "V9c_val.B_drop_sets.auroc",
+     "value": 0.815706,
+     "sha256": "96a72bcc0089e10f8f5305d0efe86f03828ace6e498db6de610364973d3423f5"
+    }
+   ]
+  },
+  {
+   "id": "P3c1",
+   "text": "V10 headline when the 3 dropped non-terminating CHANGED pairs and their matched partners are restored with the lowest possible score (worst case)",
+   "value": 0.888691,
+   "ci": [
+    0.856293,
+    0.913757
+   ],
+   "dataset": "V10, 644 pairs",
+   "metric": "AUROC (SBG V5), worst-case bound",
+   "status": "EXPLORATORY",
+   "source": "artifacts/readiness/P3_3c_dropped_pairs.json",
+   "json_path": "worst_case_below_all.auroc",
+   "ci_json_path": "worst_case_below_all.ci",
+   "sha256": "6bf7835739fae0c7d0531707befc4cda51fb0d0107cdb10a2cd24b87b7087030",
+   "regen_script": "experiments/readiness/p3_3c_dropped_pairs.py",
+   "reproduction_status": "NOT_REGENERATED",
+   "audit_file": null,
+   "note": "Bounds, not estimates: a non-terminating variant has no score.",
+   "supporting": [
+    {
+     "source": "artifacts/readiness/P3_3c_dropped_pairs.json",
+     "json_path": "best_case_above_all.auroc",
+     "value": 0.898007,
+     "sha256": "6bf7835739fae0c7d0531707befc4cda51fb0d0107cdb10a2cd24b87b7087030"
+    }
+   ]
+  },
+  {
+   "id": "P3d1",
+   "text": "Simulated null: share of 95% program-cluster bootstrap intervals that exclude 0.5 with 19 clusters and the V10 score structure (nominal 5 percent): the interval is anticonservative",
+   "value": 0.0753,
+   "ci": null,
+   "dataset": "simulation, 19 clusters",
+   "metric": "Type I error",
+   "status": "EXPLORATORY",
+   "source": "artifacts/readiness/P3_3d_bootstrap_sim.json",
+   "json_path": "cells.0.p_ci_excludes_0.5",
+   "ci_json_path": null,
+   "sha256": "1b05e6813be2e3eae095fc9af84c70cb8cfa9c622b4392b8d4a8ca6837a95ba0",
+   "regen_script": "experiments/readiness/p3_3d_bootstrap_sim.py",
+   "reproduction_status": "NOT_REGENERATED",
+   "audit_file": null,
+   "note": "Parametric simulation; heterogeneity parameters are assumptions documented in the script.",
+   "supporting": [
+    {
+     "source": "artifacts/readiness/P3_3d_bootstrap_sim.json",
+     "json_path": "cells.0.coverage_of_true_auroc",
+     "value": 0.9257,
+     "sha256": "1b05e6813be2e3eae095fc9af84c70cb8cfa9c622b4392b8d4a8ca6837a95ba0"
+    },
+    {
+     "source": "artifacts/readiness/P3_3d_bootstrap_sim.json",
+     "json_path": "cells.0.mc_se_excl",
+     "value": 0.0048,
+     "sha256": "1b05e6813be2e3eae095fc9af84c70cb8cfa9c622b4392b8d4a8ca6837a95ba0"
+    }
+   ]
+  },
+  {
+   "id": "P3d2",
+   "text": "Simulated null with 11 clusters and the V9c-val score structure: share of 95% intervals that exclude 0.5 (nominal 5 percent)",
+   "value": 0.0933,
+   "ci": null,
+   "dataset": "simulation, 11 clusters",
+   "metric": "Type I error",
+   "status": "EXPLORATORY",
+   "source": "artifacts/readiness/P3_3d_bootstrap_sim.json",
+   "json_path": "cells.5.p_ci_excludes_0.5",
+   "ci_json_path": null,
+   "sha256": "1b05e6813be2e3eae095fc9af84c70cb8cfa9c622b4392b8d4a8ca6837a95ba0",
+   "regen_script": "experiments/readiness/p3_3d_bootstrap_sim.py",
+   "reproduction_status": "NOT_REGENERATED",
+   "audit_file": null,
+   "note": "",
+   "supporting": [
+    {
+     "source": "artifacts/readiness/P3_3d_bootstrap_sim.json",
+     "json_path": "cells.5.coverage_of_true_auroc",
+     "value": 0.9073,
+     "sha256": "1b05e6813be2e3eae095fc9af84c70cb8cfa9c622b4392b8d4a8ca6837a95ba0"
+    }
+   ]
+  },
+  {
+   "id": "P3e1",
+   "text": "QuixBugs canonical-input SBG V5 AUROC (primary under the stated rule); the declared-input value is always reported alongside (claim P3e2)",
+   "value": 0.387723,
+   "ci": [
+    0.284659,
+    0.503378
+   ],
+   "dataset": "QuixBugs canonical (152 pairs, 40 programs)",
+   "metric": "AUROC (SBG V5)",
+   "status": "NEGATIVE",
+   "source": "artifacts/readiness/P3_quixbugs_rule.json",
+   "json_path": "canonical.sbg_v5.auroc",
+   "ci_json_path": "canonical.sbg_v5.ci",
+   "sha256": "82a83e4dde6a713ba3b863cffa57ed3a0ca0e7fe996656a0b2756a858037ef46",
+   "regen_script": "experiments/readiness/p3_3e_quixbugs_rule.py",
+   "reproduction_status": "NOT_REGENERATED",
+   "audit_file": null,
+   "note": "",
+   "supporting": [
+    {
+     "source": "artifacts/readiness/P3_quixbugs_rule.json",
+     "json_path": "canonical.pairs_evaluated",
+     "value": 152,
+     "sha256": "82a83e4dde6a713ba3b863cffa57ed3a0ca0e7fe996656a0b2756a858037ef46"
+    }
+   ]
+  },
+  {
+   "id": "P3e2",
+   "text": "QuixBugs declared-input SBG V5 AUROC, reported alongside the canonical value; only 99 of 152 pairs are evaluated under declared inputs",
+   "value": 0.702222,
+   "ci": [
+    0.583636,
+    0.816576
+   ],
+   "dataset": "QuixBugs declared (99 evaluated of 152)",
+   "metric": "AUROC (SBG V5)",
+   "status": "EXPLORATORY",
+   "source": "artifacts/readiness/P3_quixbugs_rule.json",
+   "json_path": "declared.sbg_v5.auroc",
+   "ci_json_path": "declared.sbg_v5.ci",
+   "sha256": "82a83e4dde6a713ba3b863cffa57ed3a0ca0e7fe996656a0b2756a858037ef46",
+   "regen_script": "experiments/readiness/p3_3e_quixbugs_rule.py",
+   "reproduction_status": "NOT_REGENERATED",
+   "audit_file": null,
+   "note": "Rule: canonical (primary) and declared (alongside), always together with the evaluated-pair counts.",
+   "supporting": [
+    {
+     "source": "artifacts/readiness/P3_quixbugs_rule.json",
+     "json_path": "declared.pairs_evaluated",
+     "value": 99,
+     "sha256": "82a83e4dde6a713ba3b863cffa57ed3a0ca0e7fe996656a0b2756a858037ef46"
+    },
+    {
+     "source": "artifacts/readiness/P3_quixbugs_rule.json",
+     "json_path": "declared.pairs_total",
+     "value": 152,
+     "sha256": "82a83e4dde6a713ba3b863cffa57ed3a0ca0e7fe996656a0b2756a858037ef46"
+    }
+   ]
+  },
+  {
    "id": "AL2",
    "text": "Published-protocol reproduction does NOT match the frozen pair file on any tested interpreter, seed or host: 113 of 643 evaluated pairs differ in SBG V5 score even on CPython 3.13.15 (the frozen run's interpreter); cause only partly found. Gate 0 closed as PASS WITH DISCLOSED DEVIATION (tolerance chosen after seeing the data)",
    "value": 0.5457524248349563,
