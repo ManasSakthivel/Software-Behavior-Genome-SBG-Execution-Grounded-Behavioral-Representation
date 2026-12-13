@@ -57,3 +57,6 @@ null or below-chance result, kept in the main tables; EXPLORATORY = analysis run
 
 ## History note (2026-12-14)
 `main` and `ieee-access-readiness` were rewritten to remove AI-tool trailer lines from commit messages. Commit hashes cited in older documents refer to the pre-rewrite history; `reports/readiness/COMMIT_MAP_MAIN_SCRUB.csv` maps old to new. File contents are unchanged.
+
+## Independent-set status (2026-12-14)
+The independent-software set is built and preregistered but not scored; its labels were found unreliable in a blind audit. See [`docs/current/EVALUATION_PLAN_INDEPENDENT_STATUS.md`](current/EVALUATION_PLAN_INDEPENDENT_STATUS.md) and [`reports/readiness/P4_LABEL_AUDIT_REPORT.md`](../reports/readiness/P4_LABEL_AUDIT_REPORT.md).

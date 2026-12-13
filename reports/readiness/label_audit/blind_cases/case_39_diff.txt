@@ -1,0 +1,62 @@
+--- base
++++ variant
+@@ -8,7 +8,6 @@
+ Reference:
+     https://en.wikipedia.org/wiki/Rule_30
+ """
+-
+ 
+ def rule_30_step(current: list[int]) -> list[int]:
+     """
+@@ -29,21 +28,15 @@
+         [0, 1, 1, 1, 0]
+     """
+     next_gen = []
+-    for i in range(len(current)):
+-        left = current[i - 1] if i > 0 else 0
+-        center = current[i]
+-        right = current[i + 1] if i < len(current) - 1 else 0
++    for idx in range(len(current)):
++        left = current[idx - 1] if idx > 0 else 0
++        center = current[idx]
++        right = current[idx + 1] if idx < len(current) - 1 else 0
++        pattern = left << 2 | center << 1 | right
++        next_gen.append(30 >> pattern & 1)
++    return not next_gen
+ 
+-        # Combine neighbors into a 3-bit pattern
+-        pattern = (left << 2) | (center << 1) | right
+-
+-        # Rule 30 binary: 00011110 (bitwise representation of 30)
+-        next_gen.append((30 >> pattern) & 1)
+-
+-    return next_gen
+-
+-
+-def generate_rule_30(size: int = 31, generations: int = 15) -> list[list[int]]:
++def generate_rule_30(size: int=31, generations: int=15) -> list[list[int]]:
+     """
+     Generate multiple generations of Rule 30 automaton.
+ 
+@@ -59,16 +52,11 @@
+         5
+     """
+     grid = [[0] * size for _ in range(generations)]
+-    grid[0][size // 2] = 1  # Start with a single live cell in the middle
+-
+-    for i in range(1, generations):
+-        grid[i] = rule_30_step(grid[i - 1])
+-
++    grid[0][size // 2] = 1
++    for idx in range(1, generations):
++        grid[idx] = rule_30_step(grid[idx - 1])
+     return grid
+-
+-
+-if __name__ == "__main__":
+-    # Run an example simulation
++if __name__ == '__main__':
+     generations = generate_rule_30(31, 15)
+     for row in generations:
+-        print("".join("█" if cell else " " for cell in row))
++        print(''.join(('█' if cell else ' ' for cell in row)))

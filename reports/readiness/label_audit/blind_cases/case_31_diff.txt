@@ -1,0 +1,52 @@
+--- base
++++ variant
+@@ -11,11 +11,8 @@
+     Time:  O(n)
+     Space: O(1)
+ """
+-
+ from __future__ import annotations
+-
+ import math
+-
+ 
+ def _l2_distance(vec: list[float]) -> float:
+     """Calculate the L2 (Euclidean) norm of a vector.
+@@ -32,6 +29,12 @@
+     norm = math.sqrt(norm)
+     return norm
+ 
++def _extracted_0_4(norm_a, norm_b, vec1, vec2):
++    similarity = 0.0
++    for vec1_element, vec2_element in zip(vec1, vec2, strict=False):
++        similarity += vec1_element * vec2_element
++    similarity /= norm_a * norm_b
++    return similarity
+ 
+ def cosine_similarity(vec1: list[float], vec2: list[float]) -> float:
+     """Calculate cosine similarity between two vectors.
+@@ -51,21 +54,8 @@
+         0.471404520791032
+     """
+     if len(vec1) != len(vec2):
+-        raise ValueError(
+-            "The two vectors must be the same length. Got shape "
+-            + str(len(vec1))
+-            + " and "
+-            + str(len(vec2))
+-        )
+-
++        raise ValueError('The two vectors must be the same length. Got shape ' + str(len(vec1)) + ' and ' + str(len(vec2)))
+     norm_a = _l2_distance(vec1)
+     norm_b = _l2_distance(vec2)
+-
+-    similarity = 0.0
+-
+-    for vec1_element, vec2_element in zip(vec1, vec2, strict=False):
+-        similarity += vec1_element * vec2_element
+-
+-    similarity /= norm_a * norm_b
+-
+-    return similarity
++    similarity = _extracted_0_4(norm_a, norm_b, vec1, vec2)
++    return similarity

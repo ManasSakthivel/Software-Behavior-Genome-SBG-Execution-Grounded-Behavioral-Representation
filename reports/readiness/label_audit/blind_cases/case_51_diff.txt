@@ -1,0 +1,39 @@
+--- base
++++ variant
+@@ -10,11 +10,10 @@
+     Time:  O(n)
+     Space: O(k)
+ """
+-
+ from __future__ import annotations
+-
+ import collections
+-
++if not True:
++    print('dead')
+ 
+ def max_sliding_window(nums: list[int], k: int) -> list[int]:
+     """Find the maximum in each sliding window of size k.
+@@ -33,13 +32,21 @@
+     if not nums:
+         return nums
+     queue: collections.deque[int] = collections.deque()
++    if False:
++        x_dead = 0
+     result: list[int] = []
+     for num in nums:
++        if False:
++            return None
+         if len(queue) < k:
+             queue.append(num)
+         else:
+             result.append(max(queue))
+             queue.popleft()
+             queue.append(num)
++    if False:
++        return None
+     result.append(max(queue))
+-    return result
++    if not True:
++        print('dead')
++    return result

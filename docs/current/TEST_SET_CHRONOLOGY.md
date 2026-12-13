@@ -35,3 +35,6 @@ A **fresh program-level split** (new programs, not new variants of the 13), with
 dataset hash, protocol hash, threshold and analysis plan frozen and committed
 before any scoring. See `EVALUATION_PLAN_V8.md`. If new programs cannot be
 written, results on the existing 13 must be labelled exploratory.
+
+## Note on commit hashes (2026-12-14)
+After this chronology was written, the history of `main` and `ieee-access-readiness` was rewritten to remove attribution trailer lines from commit messages. Every commit hash cited in this document and in earlier reports (for example `9a9104fd`, `d9d6380c`, `dc09fe40`, `c5bc130e`) refers to the pre-rewrite history; file contents and commit dates are unchanged. The old-to-new mapping is in `reports/readiness/COMMIT_MAP_MAIN_SCRUB.csv`. The tags `independent-freeze-v2` and `readiness-merged-v1` were re-pointed to the rewritten commits with identical trees. The chronology problem noted in the red-team review (R6: order attested only by file-internal timestamps and commit dates) is unchanged by the rewrite.

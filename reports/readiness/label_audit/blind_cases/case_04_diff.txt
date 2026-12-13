@@ -1,0 +1,31 @@
+--- base
++++ variant
+@@ -8,7 +8,6 @@
+ 
+ Source: https://en.wikipedia.org/wiki/Fletcher%27s_checksum
+ """
+-
+ 
+ def fletcher16(text: str) -> int:
+     """
+@@ -21,16 +20,13 @@
+     >>> fletcher16('The quick brown fox jumps over the lazy dog.')
+     5655
+     """
+-    data = bytes(text, "ascii")
++    data = bytes(text, 'ascii')
+     sum1 = 0
+     sum2 = 0
+-    for character in data:
++    for character in reversed(list(data)):
+         sum1 = (sum1 + character) % 255
+         sum2 = (sum1 + sum2) % 255
+-    return (sum2 << 8) | sum1
+-
+-
+-if __name__ == "__main__":
++    return sum2 << 8 | sum1
++if __name__ == '__main__':
+     import doctest
+-
+     doctest.testmod()
