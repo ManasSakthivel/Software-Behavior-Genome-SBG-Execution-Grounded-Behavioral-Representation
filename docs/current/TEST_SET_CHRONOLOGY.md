@@ -2,7 +2,7 @@
 
 **Conclusion: the v6 test split and the older 744-pair test split are *observed*.
 Neither may be described as held-out. A fresh split is needed for any
-confirmatory claim.**
+single-frozen-run claim.**
 
 Only commit timestamps exist (all +0530). Wall-clock execution times for the
 2026-09-28 artifacts were not recorded, so ordering within that day cannot be
@@ -29,7 +29,7 @@ Additional facts:
 * Threshold tau* = 0.072905 was derived from dev only
   (`tests/test_threshold_provenance.py`). tau = 0.08 has no derivation record.
 
-## Required for a confirmatory evaluation
+## Required for a single-frozen-run evaluation
 
 A **fresh program-level split** (new programs, not new variants of the 13), with
 dataset hash, protocol hash, threshold and analysis plan frozen and committed

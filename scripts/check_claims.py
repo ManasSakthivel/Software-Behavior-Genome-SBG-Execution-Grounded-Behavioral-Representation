@@ -219,7 +219,8 @@ def load_claims(path: pathlib.Path) -> Tuple[Optional[dict], List[str]]:
             errors.append(f"{path.name}: duplicate claim id {cid}")
         seen.add(cid)
         if isinstance(c, dict) and c.get("reproduction_status") not in (
-                "PENDING_GATE0", "AUDIT_REDERIVED", "NOT_REPRODUCED"):
+                "PENDING_GATE0", "AUDIT_REDERIVED", "NOT_REPRODUCED",
+                "REGENERATED_IDENTICAL", "REGENERATED_WITH_DEVIATION", "NOT_REGENERATED"):
             errors.append(f"claim {cid}: invalid reproduction_status {c.get('reproduction_status')!r}")
     return data, errors
 
@@ -504,7 +505,7 @@ def scan_numbers(root, files, universe, allow) -> Tuple[List[dict], List[dict]]:
                         hits = []
                 rel = str(f.relative_to(root))
                 if hits:
-                    if all(rs == "NOT_REPRODUCED" for _, rs in hits):
+                    if all(rs in ("NOT_REPRODUCED", "NOT_REGENERATED") for _, rs in hits):
                         weak.append({"file": rel, "line": i + 1, "number": tok,
                                      "claims": sorted({c for c, _ in hits})})
                     continue
@@ -572,7 +573,7 @@ def run(root: pathlib.Path, claims_path: Optional[pathlib.Path] = None,
     forb = data.get("forbidden") or []
     res["forbidden"] = scan_forbidden(root, files, [x.get("text", "") for x in forb if isinstance(x, dict)])
     res["pending_gate0"] = [c["id"] for c in claims if c.get("reproduction_status") == "PENDING_GATE0"]
-    res["not_reproduced"] = [c["id"] for c in claims if c.get("reproduction_status") == "NOT_REPRODUCED"]
+    res["not_reproduced"] = [c["id"] for c in claims if c.get("reproduction_status") in ("NOT_REPRODUCED", "NOT_REGENERATED")]
     res["failures"] = (
         list(res["registry"]) + list(src_fail)
         + [f"{n['file']}:{n['line']}: number {n['number']} not traceable to claims.yaml "
@@ -595,7 +596,7 @@ def render(res: Dict[str, Any]) -> str:
         out.extend("  " + w for w in res["warnings"])
     if res["not_reproduced_cited"]:
         w = res["not_reproduced_cited"]
-        out.append(f"{len(w)} number(s) trace only to NOT_REPRODUCED claims (not a failure); first 10:")
+        out.append(f"{len(w)} number(s) trace only to NOT_REGENERATED claims (no independent regeneration recorded; not a failure); first 10:")
         out.extend(f"  {n['file']}:{n['line']}: {n['number']} ({', '.join(n['claims'])})" for n in w[:10])
     out.append(f"PENDING_GATE0 claims (traceable, not yet reproduced at Gate 0): {len(res['pending_gate0'])}")
     out.extend("  " + c for c in res["pending_gate0"])

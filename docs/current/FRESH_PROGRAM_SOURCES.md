@@ -1,4 +1,4 @@
-# Fresh program sources (candidate base programs for the v8 confirmatory split)
+# Fresh program sources (candidate base programs for the v8 single-frozen-run split)
 
 Status: **reference for whoever writes the programs. Not frozen, not approved.** Companion to
 `EVALUATION_PLAN_V8.md` (§2 option A) and `reports/remediation/agent_e_fresh_dataset.md`
@@ -343,7 +343,7 @@ Same header, spec docstring, self-test and `__main__` guard. Differences:
 * Time/clock are **arguments** or a logical counter owned by the object, never `time`.
 * Exceptions raised by the API must be documented in the spec; invalid transitions must raise
   (not silently ignored) so that mutations of the guard (SC-4/SC-5) are observable.
-* Counted in the confirmatory total only per plan §4 / owner's class-tier decision; otherwise
+* Counted in the single-frozen-run total only per plan §4 / owner's class-tier decision; otherwise
   reported as the exploratory stateful subgroup.
 
 ### 4.3 Provenance file (one per program, kept outside the program file)

@@ -68,7 +68,7 @@ Fill one row per completed stage.
 
 An external audit was verified against the files and partly fixed. The test split
 is **observed, not held out**; a fresh program-level split is required before any
-confirmatory claim. Details: `reports/remediation/` (`04_REMEDIATION_REPORT.md`
+single-frozen-run claim. Details: `reports/remediation/` (`04_REMEDIATION_REPORT.md`
 is the summary) and `docs/current/EVALUATION_PLAN_V8.md`. The gate reports
 8/20 PASS, 12 BLOCKED (2026-10-28, after train + weight fitting). Gate D6 (`real_program_validity`) was corrected to require
 AUROC ≥ 0.5 on external corpora, not just evaluation coverage (BugsInPy AUROC
