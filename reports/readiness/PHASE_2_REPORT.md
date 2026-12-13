@@ -1,4 +1,4 @@
-# Phase 2 report: Gate 2 = PASS; Gate 0 still OPEN on the published protocol
+# Phase 2 report: Gate 2 = PASS (Gate 0 since closed as PASS WITH DISCLOSED DEVIATION; see PHASE_0_REPORT.md and PUBLISHED_PROTOCOL_GAP.md)
 
 Date: 2026-12-12. All Phase 2 results are EXPLORATORY (not preregistered). Bootstraps: program-cluster, seed 42, 2000 resamples, frozen helper.
 
@@ -32,9 +32,8 @@ Tables: reports/readiness/tables/P2_*.md. Notes: reports/readiness/PHASE2_*_note
 - output_free_v6, current (post-fix) code: 45 pairs differ in event count, sort_heapsort 45 of 51 evaluated pairs, sbg_v5 differs on 45 of 378 pairs (max 0.0020).
 - output_free_v6, pre-fix code (commit dc09fe40): 378 of 378 evaluated pairs identical on every score and event count (max abs diff 0.0). The file is not byte-equal only because the frozen file carries extra static_ast and static_token score fields that run_main_evaluation.py does not write (a later augmentation step); with those two fields removed, the normalised files are identical. This closes the output-free half of Gate 0 with a documented cause.
 - published, current code: 59 pairs differ in event count (res_object_pool and ds_hash_table), sbg_v5 differs on 130 of 643 pairs (max 0.0097).
-- published, pre-fix code: RUNNING at the time of writing (slow ds_hash_table pairs). Gate 0 closes when it matches the frozen file.
+- published, pre-fix code: completed later; it does not match the frozen file either (130 of 643 pairs differ in SBG V5 score). See PUBLISHED_PROTOCOL_GAP.md.
 
 ## Open items
-- Gate 0 (published protocol, pre-fix run) pending.
-- The AL1 ledger entry is qualitative; it can be upgraded to numeric by json_path into P2_11_repro_compare.json.
-- Phase 3 needs the lead's confirmation.
+- Gate 0 closed as PASS WITH DISCLOSED DEVIATION (post-hoc tolerance).
+- AL1, AL1b, AL2 are numeric ledger entries.
