@@ -42,7 +42,7 @@ def main():
         rows = []
         for pid, r in frozen.items():
             if ds == "bugsinpy" and r["label"] == 1 and not r.get("observable"): continue          # VALID set
-            e = ex_rows[pid]; r = dict(r, d1=e["d1_exposed"], d2=e["d2_exposed"], unit=r["base_path"]); rows.append(r)
+            e = ex_rows[pid]; r = dict(r, d1=e["d1_exposed"], d1c=e["d1c_exposed"], d2=e["d2_exposed"], unit=r["base_path"]); rows.append(r)
         cons = [(e["d1_exposed"], e["frozen_output_reading_reference"]) for e in ex["pairs"][ds]]
         ent = [(e["d1_entry_base"], e["frozen_base_entry"]) for e in ex["pairs"][ds]]
         cons_known = [(a_, b_) for a_, b_ in cons if a_ is not None and b_ is not None]
@@ -59,7 +59,7 @@ def main():
         res["full_row_note"] = f"best shortcut by full-set AUROC: {best}"
         npos = sum(y); B.append(f'| {HEAD[ds]} | {len(rows)} ({npos}/{len(rows)-npos}) | {len(set(c))} | ' + " | ".join(fmt(res["full"][p]) for p in PRED) +
                                 f' | {best}: {dl["delta"]:+.3f} [{dl["ci_lower"]:+.3f}, {dl["ci_upper"]:+.3f}] |')
-        for d in ("d1", "d2"):
+        for d in ("d1", "d1c", "d2"):
             pos = [r for r in rows if r["label"] == 1]; neg = [r for r in rows if r["label"] == 0]
             EX.append(f'| {HEAD[ds]} | {d.upper()} | {sum(r[d] is True for r in pos)} | {sum(r[d] is False for r in pos)} | {sum(r[d] is None for r in pos)} | '
                       f'{sum(r[d] is True for r in neg)} of {len(neg)} | {sum(r[d] is None for r in neg)} |')

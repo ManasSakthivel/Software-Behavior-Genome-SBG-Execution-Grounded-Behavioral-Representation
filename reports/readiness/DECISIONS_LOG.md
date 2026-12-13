@@ -14,3 +14,4 @@ Further entries are appended below as decisions arise.
 
 ## Entry: interpreter used by the frozen runs (found by the Phase 7 documentation agent)
 `requirements-lock.txt` says the published artifacts came from CPython 3.13.15; `FREEZE_V8.json` and `FREEZE_V10.json` record 3.13.5. D1's premise "the frozen run used 3.13.5" is therefore true for the V8/V10 freezes and (per the lockfile) not for the September published-protocol artifacts. Both 3.13.5 and 3.13.15 were tested for the published protocol; neither reproduces it, so D1's "cause not found" branch stands. V10 reproduces exactly on 3.13.5 (ALIASING_IMPACT.json).
+- Phase 4 preregistration + freeze manifest committed at a9182fef (2026-12-13T13:02:33Z), before any scoring of the independent set.

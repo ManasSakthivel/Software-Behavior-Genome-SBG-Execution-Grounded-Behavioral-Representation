@@ -1,0 +1,4 @@
+| Dataset (original frozen set) | n pairs (pos/neg) | programs | sbg_v5 | sbg_v3 | static_ast | static_token | exception_fraction | call_count | coverage_size | combined_shortcut | sbg_v5 minus best shortcut: delta [CI] |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| QuixBugs canonical v7 (all evaluated pairs) | 152 (40/112) | 40 | 0.388 [0.285, 0.503] | 0.452 [0.378, 0.535] | 0.490 [0.428, 0.549] | 0.209 [0.151, 0.269] | 0.517 [0.482, 0.555] | 0.550 [0.512, 0.600] | 0.422 [0.362, 0.490] | 0.453 [0.380, 0.532] | call_count: -0.162 [-0.244, -0.075] |
+| BugsInPy v7 (VALID set) | 147 (41/106) | 39 | 0.410 [0.326, 0.494] | 0.440 [0.362, 0.513] | 0.636 [0.563, 0.710] | 0.451 [0.337, 0.566] | 0.495 [0.485, 0.500] | 0.476 [0.414, 0.529] | 0.437 [0.365, 0.505] | 0.445 [0.376, 0.506] | static_ast: -0.226 [-0.324, -0.125] |

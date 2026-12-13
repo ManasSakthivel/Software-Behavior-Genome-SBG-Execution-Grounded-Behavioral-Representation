@@ -1,0 +1,2746 @@
+{
+ "label": "EXPLORATORY P5(b,c); frozen scores partitioned by execution-only exposure; no harness changed",
+ "exposure_python": "3.13.5 (main, Jul 28 2026, 11:59:44) [Clang 17.0.0 (clang-1700.0.13.5)]",
+ "datasets": {
+  "quixbugs": {
+   "d1_vs_frozen_output_reading_reference": {
+    "n_pairs_with_both": 0,
+    "agree": 0,
+    "frozen_reference_available": 0,
+    "recomputed_d1_known": 152,
+    "entry_name_matches_frozen_base_entry": 152,
+    "entry_pairs_logged": 152
+   },
+   "n_pairs": 152,
+   "full": {
+    "sbg_v5": {
+     "n": 152,
+     "n_pos": 40,
+     "n_neg": 112,
+     "n_clusters": 40,
+     "auroc": 0.387723,
+     "ci95": [
+      0.284659,
+      0.503378
+     ],
+     "ci_n_effective": 2000
+    },
+    "sbg_v3": {
+     "n": 152,
+     "n_pos": 40,
+     "n_neg": 112,
+     "n_clusters": 40,
+     "auroc": 0.452455,
+     "ci95": [
+      0.377765,
+      0.535135
+     ],
+     "ci_n_effective": 2000
+    },
+    "static_ast": {
+     "n": 152,
+     "n_pos": 40,
+     "n_neg": 112,
+     "n_clusters": 40,
+     "auroc": 0.49029,
+     "ci95": [
+      0.427928,
+      0.548996
+     ],
+     "ci_n_effective": 2000
+    },
+    "static_token": {
+     "n": 152,
+     "n_pos": 40,
+     "n_neg": 112,
+     "n_clusters": 40,
+     "auroc": 0.209487,
+     "ci95": [
+      0.150558,
+      0.268519
+     ],
+     "ci_n_effective": 2000
+    },
+    "exception_fraction": {
+     "n": 152,
+     "n_pos": 40,
+     "n_neg": 112,
+     "n_clusters": 40,
+     "auroc": 0.516518,
+     "ci95": [
+      0.481982,
+      0.554891
+     ],
+     "ci_n_effective": 2000
+    },
+    "call_count": {
+     "n": 152,
+     "n_pos": 40,
+     "n_neg": 112,
+     "n_clusters": 40,
+     "auroc": 0.55,
+     "ci95": [
+      0.5125,
+      0.6
+     ],
+     "ci_n_effective": 2000
+    },
+    "coverage_size": {
+     "n": 152,
+     "n_pos": 40,
+     "n_neg": 112,
+     "n_clusters": 40,
+     "auroc": 0.422433,
+     "ci95": [
+      0.362385,
+      0.489886
+     ],
+     "ci_n_effective": 2000
+    },
+    "combined_shortcut": {
+     "n": 152,
+     "n_pos": 40,
+     "n_neg": 112,
+     "n_clusters": 40,
+     "auroc": 0.452679,
+     "ci95": [
+      0.379934,
+      0.532045
+     ],
+     "ci_n_effective": 2000
+    }
+   },
+   "readings": {
+    "d1_M_exposed": {
+     "n_pos": 8,
+     "n_pairs": 32,
+     "metrics": {
+      "sbg_v5": {
+       "n": 32,
+       "n_pos": 8,
+       "n_neg": 24,
+       "n_clusters": 8,
+       "auroc": 0.898438,
+       "ci95": [
+        0.752604,
+        1.0
+       ],
+       "ci_n_effective": 2000
+      },
+      "sbg_v3": {
+       "n": 32,
+       "n_pos": 8,
+       "n_neg": 24,
+       "n_clusters": 8,
+       "auroc": 0.721354,
+       "ci95": [
+        0.479167,
+        0.921875
+       ],
+       "ci_n_effective": 2000
+      },
+      "static_ast": {
+       "n": 32,
+       "n_pos": 8,
+       "n_neg": 24,
+       "n_clusters": 8,
+       "auroc": 0.432292,
+       "ci95": [
+        0.304688,
+        0.557292
+       ],
+       "ci_n_effective": 2000
+      },
+      "static_token": {
+       "n": 32,
+       "n_pos": 8,
+       "n_neg": 24,
+       "n_clusters": 8,
+       "auroc": 0.210938,
+       "ci95": [
+        0.083333,
+        0.322917
+       ],
+       "ci_n_effective": 2000
+      },
+      "exception_fraction": {
+       "n": 32,
+       "n_pos": 8,
+       "n_neg": 24,
+       "n_clusters": 8,
+       "auroc": 0.59375,
+       "ci95": [
+        0.416667,
+        0.75
+       ],
+       "ci_n_effective": 2000
+      },
+      "call_count": {
+       "n": 32,
+       "n_pos": 8,
+       "n_neg": 24,
+       "n_clusters": 8,
+       "auroc": 0.6875,
+       "ci95": [
+        0.5625,
+        0.875
+       ],
+       "ci_n_effective": 2000
+      },
+      "coverage_size": {
+       "n": 32,
+       "n_pos": 8,
+       "n_neg": 24,
+       "n_clusters": 8,
+       "auroc": 0.552083,
+       "ci95": [
+        0.375,
+        0.734375
+       ],
+       "ci_n_effective": 2000
+      },
+      "combined_shortcut": {
+       "n": 32,
+       "n_pos": 8,
+       "n_neg": 24,
+       "n_clusters": 8,
+       "auroc": 0.697917,
+       "ci95": [
+        0.46875,
+        0.921875
+       ],
+       "ci_n_effective": 2000
+      }
+     }
+    },
+    "d1_M_complement": {
+     "n_pos": 32,
+     "n_pairs": 120,
+     "metrics": {
+      "sbg_v5": {
+       "n": 120,
+       "n_pos": 32,
+       "n_neg": 88,
+       "n_clusters": 32,
+       "auroc": 0.240412,
+       "ci95": [
+        0.1875,
+        0.298735
+       ],
+       "ci_n_effective": 2000
+      },
+      "sbg_v3": {
+       "n": 120,
+       "n_pos": 32,
+       "n_neg": 88,
+       "n_clusters": 32,
+       "auroc": 0.383523,
+       "ci95": [
+        0.327778,
+        0.4375
+       ],
+       "ci_n_effective": 2000
+      },
+      "static_ast": {
+       "n": 120,
+       "n_pos": 32,
+       "n_neg": 88,
+       "n_clusters": 32,
+       "auroc": 0.507635,
+       "ci95": [
+        0.439706,
+        0.574132
+       ],
+       "ci_n_effective": 2000
+      },
+      "static_token": {
+       "n": 120,
+       "n_pos": 32,
+       "n_neg": 88,
+       "n_clusters": 32,
+       "auroc": 0.211825,
+       "ci95": [
+        0.146067,
+        0.286517
+       ],
+       "ci_n_effective": 2000
+      },
+      "exception_fraction": {
+       "n": 120,
+       "n_pos": 32,
+       "n_neg": 88,
+       "n_clusters": 32,
+       "auroc": 0.5,
+       "ci95": [
+        0.5,
+        0.5
+       ],
+       "ci_n_effective": 2000
+      },
+      "call_count": {
+       "n": 120,
+       "n_pos": 32,
+       "n_neg": 88,
+       "n_clusters": 32,
+       "auroc": 0.515625,
+       "ci95": [
+        0.5,
+        0.546875
+       ],
+       "ci_n_effective": 2000
+      },
+      "coverage_size": {
+       "n": 120,
+       "n_pos": 32,
+       "n_neg": 88,
+       "n_clusters": 32,
+       "auroc": 0.388494,
+       "ci95": [
+        0.335165,
+        0.439607
+       ],
+       "ci_n_effective": 2000
+      },
+      "combined_shortcut": {
+       "n": 120,
+       "n_pos": 32,
+       "n_neg": 88,
+       "n_clusters": 32,
+       "auroc": 0.389027,
+       "ci95": [
+        0.335165,
+        0.440696
+       ],
+       "ci_n_effective": 2000
+      }
+     }
+    },
+    "d1_P_exposed": {
+     "n_pos": 8,
+     "n_pairs": 120,
+     "metrics": {
+      "sbg_v5": {
+       "n": 120,
+       "n_pos": 8,
+       "n_neg": 112,
+       "n_clusters": 40,
+       "auroc": 0.862165,
+       "ci95": [
+        0.649123,
+        1.0
+       ],
+       "ci_n_effective": 2000
+      },
+      "sbg_v3": {
+       "n": 120,
+       "n_pos": 8,
+       "n_neg": 112,
+       "n_clusters": 40,
+       "auroc": 0.701451,
+       "ci95": [
+        0.486486,
+        0.901316
+       ],
+       "ci_n_effective": 2000
+      },
+      "static_ast": {
+       "n": 120,
+       "n_pos": 8,
+       "n_neg": 112,
+       "n_clusters": 40,
+       "auroc": 0.427455,
+       "ci95": [
+        0.313063,
+        0.557522
+       ],
+       "ci_n_effective": 2000
+      },
+      "static_token": {
+       "n": 120,
+       "n_pos": 8,
+       "n_neg": 112,
+       "n_clusters": 40,
+       "auroc": 0.203683,
+       "ci95": [
+        0.083821,
+        0.360447
+       ],
+       "ci_n_effective": 2000
+      },
+      "exception_fraction": {
+       "n": 120,
+       "n_pos": 8,
+       "n_neg": 112,
+       "n_clusters": 40,
+       "auroc": 0.618304,
+       "ci95": [
+        0.482143,
+        0.796429
+       ],
+       "ci_n_effective": 2000
+      },
+      "call_count": {
+       "n": 120,
+       "n_pos": 8,
+       "n_neg": 112,
+       "n_clusters": 40,
+       "auroc": 0.6875,
+       "ci95": [
+        0.5,
+        0.875
+       ],
+       "ci_n_effective": 2000
+      },
+      "coverage_size": {
+       "n": 120,
+       "n_pos": 8,
+       "n_neg": 112,
+       "n_clusters": 40,
+       "auroc": 0.518415,
+       "ci95": [
+        0.356481,
+        0.710059
+       ],
+       "ci_n_effective": 2000
+      },
+      "combined_shortcut": {
+       "n": 120,
+       "n_pos": 8,
+       "n_neg": 112,
+       "n_clusters": 40,
+       "auroc": 0.685268,
+       "ci95": [
+        0.461652,
+        0.906888
+       ],
+       "ci_n_effective": 2000
+      }
+     }
+    },
+    "d1_P_complement": {
+     "n_pos": 32,
+     "n_pairs": 144,
+     "metrics": {
+      "sbg_v5": {
+       "n": 144,
+       "n_pos": 32,
+       "n_neg": 112,
+       "n_clusters": 40,
+       "auroc": 0.269113,
+       "ci95": [
+        0.214286,
+        0.333333
+       ],
+       "ci_n_effective": 2000
+      },
+      "sbg_v3": {
+       "n": 144,
+       "n_pos": 32,
+       "n_neg": 112,
+       "n_clusters": 40,
+       "auroc": 0.390206,
+       "ci95": [
+        0.340708,
+        0.44459
+       ],
+       "ci_n_effective": 2000
+      },
+      "static_ast": {
+       "n": 144,
+       "n_pos": 32,
+       "n_neg": 112,
+       "n_clusters": 40,
+       "auroc": 0.505999,
+       "ci95": [
+        0.439286,
+        0.570101
+       ],
+       "ci_n_effective": 2000
+      },
+      "static_token": {
+       "n": 144,
+       "n_pos": 32,
+       "n_neg": 112,
+       "n_clusters": 40,
+       "auroc": 0.210938,
+       "ci95": [
+        0.147277,
+        0.282009
+       ],
+       "ci_n_effective": 2000
+      },
+      "exception_fraction": {
+       "n": 144,
+       "n_pos": 32,
+       "n_neg": 112,
+       "n_clusters": 40,
+       "auroc": 0.491071,
+       "ci95": [
+        0.472727,
+        0.5
+       ],
+       "ci_n_effective": 2000
+      },
+      "call_count": {
+       "n": 144,
+       "n_pos": 32,
+       "n_neg": 112,
+       "n_clusters": 40,
+       "auroc": 0.515625,
+       "ci95": [
+        0.5,
+        0.553571
+       ],
+       "ci_n_effective": 2000
+      },
+      "coverage_size": {
+       "n": 144,
+       "n_pos": 32,
+       "n_neg": 112,
+       "n_clusters": 40,
+       "auroc": 0.398438,
+       "ci95": [
+        0.352174,
+        0.449676
+       ],
+       "ci_n_effective": 2000
+      },
+      "combined_shortcut": {
+       "n": 144,
+       "n_pos": 32,
+       "n_neg": 112,
+       "n_clusters": 40,
+       "auroc": 0.394531,
+       "ci95": [
+        0.34596,
+        0.447581
+       ],
+       "ci_n_effective": 2000
+      }
+     }
+    },
+    "d1c_M_exposed": {
+     "n_pos": 8,
+     "n_pairs": 32,
+     "metrics": {
+      "sbg_v5": {
+       "n": 32,
+       "n_pos": 8,
+       "n_neg": 24,
+       "n_clusters": 8,
+       "auroc": 0.898438,
+       "ci95": [
+        0.752604,
+        1.0
+       ],
+       "ci_n_effective": 2000
+      },
+      "sbg_v3": {
+       "n": 32,
+       "n_pos": 8,
+       "n_neg": 24,
+       "n_clusters": 8,
+       "auroc": 0.721354,
+       "ci95": [
+        0.479167,
+        0.921875
+       ],
+       "ci_n_effective": 2000
+      },
+      "static_ast": {
+       "n": 32,
+       "n_pos": 8,
+       "n_neg": 24,
+       "n_clusters": 8,
+       "auroc": 0.432292,
+       "ci95": [
+        0.304688,
+        0.557292
+       ],
+       "ci_n_effective": 2000
+      },
+      "static_token": {
+       "n": 32,
+       "n_pos": 8,
+       "n_neg": 24,
+       "n_clusters": 8,
+       "auroc": 0.210938,
+       "ci95": [
+        0.083333,
+        0.322917
+       ],
+       "ci_n_effective": 2000
+      },
+      "exception_fraction": {
+       "n": 32,
+       "n_pos": 8,
+       "n_neg": 24,
+       "n_clusters": 8,
+       "auroc": 0.59375,
+       "ci95": [
+        0.416667,
+        0.75
+       ],
+       "ci_n_effective": 2000
+      },
+      "call_count": {
+       "n": 32,
+       "n_pos": 8,
+       "n_neg": 24,
+       "n_clusters": 8,
+       "auroc": 0.6875,
+       "ci95": [
+        0.5625,
+        0.875
+       ],
+       "ci_n_effective": 2000
+      },
+      "coverage_size": {
+       "n": 32,
+       "n_pos": 8,
+       "n_neg": 24,
+       "n_clusters": 8,
+       "auroc": 0.552083,
+       "ci95": [
+        0.375,
+        0.734375
+       ],
+       "ci_n_effective": 2000
+      },
+      "combined_shortcut": {
+       "n": 32,
+       "n_pos": 8,
+       "n_neg": 24,
+       "n_clusters": 8,
+       "auroc": 0.697917,
+       "ci95": [
+        0.46875,
+        0.921875
+       ],
+       "ci_n_effective": 2000
+      }
+     }
+    },
+    "d1c_M_complement": {
+     "n_pos": 32,
+     "n_pairs": 120,
+     "metrics": {
+      "sbg_v5": {
+       "n": 120,
+       "n_pos": 32,
+       "n_neg": 88,
+       "n_clusters": 32,
+       "auroc": 0.240412,
+       "ci95": [
+        0.1875,
+        0.298735
+       ],
+       "ci_n_effective": 2000
+      },
+      "sbg_v3": {
+       "n": 120,
+       "n_pos": 32,
+       "n_neg": 88,
+       "n_clusters": 32,
+       "auroc": 0.383523,
+       "ci95": [
+        0.327778,
+        0.4375
+       ],
+       "ci_n_effective": 2000
+      },
+      "static_ast": {
+       "n": 120,
+       "n_pos": 32,
+       "n_neg": 88,
+       "n_clusters": 32,
+       "auroc": 0.507635,
+       "ci95": [
+        0.439706,
+        0.574132
+       ],
+       "ci_n_effective": 2000
+      },
+      "static_token": {
+       "n": 120,
+       "n_pos": 32,
+       "n_neg": 88,
+       "n_clusters": 32,
+       "auroc": 0.211825,
+       "ci95": [
+        0.146067,
+        0.286517
+       ],
+       "ci_n_effective": 2000
+      },
+      "exception_fraction": {
+       "n": 120,
+       "n_pos": 32,
+       "n_neg": 88,
+       "n_clusters": 32,
+       "auroc": 0.5,
+       "ci95": [
+        0.5,
+        0.5
+       ],
+       "ci_n_effective": 2000
+      },
+      "call_count": {
+       "n": 120,
+       "n_pos": 32,
+       "n_neg": 88,
+       "n_clusters": 32,
+       "auroc": 0.515625,
+       "ci95": [
+        0.5,
+        0.546875
+       ],
+       "ci_n_effective": 2000
+      },
+      "coverage_size": {
+       "n": 120,
+       "n_pos": 32,
+       "n_neg": 88,
+       "n_clusters": 32,
+       "auroc": 0.388494,
+       "ci95": [
+        0.335165,
+        0.439607
+       ],
+       "ci_n_effective": 2000
+      },
+      "combined_shortcut": {
+       "n": 120,
+       "n_pos": 32,
+       "n_neg": 88,
+       "n_clusters": 32,
+       "auroc": 0.389027,
+       "ci95": [
+        0.335165,
+        0.440696
+       ],
+       "ci_n_effective": 2000
+      }
+     }
+    },
+    "d1c_P_exposed": {
+     "n_pos": 8,
+     "n_pairs": 120,
+     "metrics": {
+      "sbg_v5": {
+       "n": 120,
+       "n_pos": 8,
+       "n_neg": 112,
+       "n_clusters": 40,
+       "auroc": 0.862165,
+       "ci95": [
+        0.649123,
+        1.0
+       ],
+       "ci_n_effective": 2000
+      },
+      "sbg_v3": {
+       "n": 120,
+       "n_pos": 8,
+       "n_neg": 112,
+       "n_clusters": 40,
+       "auroc": 0.701451,
+       "ci95": [
+        0.486486,
+        0.901316
+       ],
+       "ci_n_effective": 2000
+      },
+      "static_ast": {
+       "n": 120,
+       "n_pos": 8,
+       "n_neg": 112,
+       "n_clusters": 40,
+       "auroc": 0.427455,
+       "ci95": [
+        0.313063,
+        0.557522
+       ],
+       "ci_n_effective": 2000
+      },
+      "static_token": {
+       "n": 120,
+       "n_pos": 8,
+       "n_neg": 112,
+       "n_clusters": 40,
+       "auroc": 0.203683,
+       "ci95": [
+        0.083821,
+        0.360447
+       ],
+       "ci_n_effective": 2000
+      },
+      "exception_fraction": {
+       "n": 120,
+       "n_pos": 8,
+       "n_neg": 112,
+       "n_clusters": 40,
+       "auroc": 0.618304,
+       "ci95": [
+        0.482143,
+        0.796429
+       ],
+       "ci_n_effective": 2000
+      },
+      "call_count": {
+       "n": 120,
+       "n_pos": 8,
+       "n_neg": 112,
+       "n_clusters": 40,
+       "auroc": 0.6875,
+       "ci95": [
+        0.5,
+        0.875
+       ],
+       "ci_n_effective": 2000
+      },
+      "coverage_size": {
+       "n": 120,
+       "n_pos": 8,
+       "n_neg": 112,
+       "n_clusters": 40,
+       "auroc": 0.518415,
+       "ci95": [
+        0.356481,
+        0.710059
+       ],
+       "ci_n_effective": 2000
+      },
+      "combined_shortcut": {
+       "n": 120,
+       "n_pos": 8,
+       "n_neg": 112,
+       "n_clusters": 40,
+       "auroc": 0.685268,
+       "ci95": [
+        0.461652,
+        0.906888
+       ],
+       "ci_n_effective": 2000
+      }
+     }
+    },
+    "d1c_P_complement": {
+     "n_pos": 32,
+     "n_pairs": 144,
+     "metrics": {
+      "sbg_v5": {
+       "n": 144,
+       "n_pos": 32,
+       "n_neg": 112,
+       "n_clusters": 40,
+       "auroc": 0.269113,
+       "ci95": [
+        0.214286,
+        0.333333
+       ],
+       "ci_n_effective": 2000
+      },
+      "sbg_v3": {
+       "n": 144,
+       "n_pos": 32,
+       "n_neg": 112,
+       "n_clusters": 40,
+       "auroc": 0.390206,
+       "ci95": [
+        0.340708,
+        0.44459
+       ],
+       "ci_n_effective": 2000
+      },
+      "static_ast": {
+       "n": 144,
+       "n_pos": 32,
+       "n_neg": 112,
+       "n_clusters": 40,
+       "auroc": 0.505999,
+       "ci95": [
+        0.439286,
+        0.570101
+       ],
+       "ci_n_effective": 2000
+      },
+      "static_token": {
+       "n": 144,
+       "n_pos": 32,
+       "n_neg": 112,
+       "n_clusters": 40,
+       "auroc": 0.210938,
+       "ci95": [
+        0.147277,
+        0.282009
+       ],
+       "ci_n_effective": 2000
+      },
+      "exception_fraction": {
+       "n": 144,
+       "n_pos": 32,
+       "n_neg": 112,
+       "n_clusters": 40,
+       "auroc": 0.491071,
+       "ci95": [
+        0.472727,
+        0.5
+       ],
+       "ci_n_effective": 2000
+      },
+      "call_count": {
+       "n": 144,
+       "n_pos": 32,
+       "n_neg": 112,
+       "n_clusters": 40,
+       "auroc": 0.515625,
+       "ci95": [
+        0.5,
+        0.553571
+       ],
+       "ci_n_effective": 2000
+      },
+      "coverage_size": {
+       "n": 144,
+       "n_pos": 32,
+       "n_neg": 112,
+       "n_clusters": 40,
+       "auroc": 0.398438,
+       "ci95": [
+        0.352174,
+        0.449676
+       ],
+       "ci_n_effective": 2000
+      },
+      "combined_shortcut": {
+       "n": 144,
+       "n_pos": 32,
+       "n_neg": 112,
+       "n_clusters": 40,
+       "auroc": 0.394531,
+       "ci95": [
+        0.34596,
+        0.447581
+       ],
+       "ci_n_effective": 2000
+      }
+     }
+    },
+    "d2_M_exposed": {
+     "n_pos": 8,
+     "n_pairs": 32,
+     "metrics": {
+      "sbg_v5": {
+       "n": 32,
+       "n_pos": 8,
+       "n_neg": 24,
+       "n_clusters": 8,
+       "auroc": 0.898438,
+       "ci95": [
+        0.752604,
+        1.0
+       ],
+       "ci_n_effective": 2000
+      },
+      "sbg_v3": {
+       "n": 32,
+       "n_pos": 8,
+       "n_neg": 24,
+       "n_clusters": 8,
+       "auroc": 0.721354,
+       "ci95": [
+        0.479167,
+        0.921875
+       ],
+       "ci_n_effective": 2000
+      },
+      "static_ast": {
+       "n": 32,
+       "n_pos": 8,
+       "n_neg": 24,
+       "n_clusters": 8,
+       "auroc": 0.432292,
+       "ci95": [
+        0.304688,
+        0.557292
+       ],
+       "ci_n_effective": 2000
+      },
+      "static_token": {
+       "n": 32,
+       "n_pos": 8,
+       "n_neg": 24,
+       "n_clusters": 8,
+       "auroc": 0.210938,
+       "ci95": [
+        0.083333,
+        0.322917
+       ],
+       "ci_n_effective": 2000
+      },
+      "exception_fraction": {
+       "n": 32,
+       "n_pos": 8,
+       "n_neg": 24,
+       "n_clusters": 8,
+       "auroc": 0.59375,
+       "ci95": [
+        0.416667,
+        0.75
+       ],
+       "ci_n_effective": 2000
+      },
+      "call_count": {
+       "n": 32,
+       "n_pos": 8,
+       "n_neg": 24,
+       "n_clusters": 8,
+       "auroc": 0.6875,
+       "ci95": [
+        0.5625,
+        0.875
+       ],
+       "ci_n_effective": 2000
+      },
+      "coverage_size": {
+       "n": 32,
+       "n_pos": 8,
+       "n_neg": 24,
+       "n_clusters": 8,
+       "auroc": 0.552083,
+       "ci95": [
+        0.375,
+        0.734375
+       ],
+       "ci_n_effective": 2000
+      },
+      "combined_shortcut": {
+       "n": 32,
+       "n_pos": 8,
+       "n_neg": 24,
+       "n_clusters": 8,
+       "auroc": 0.697917,
+       "ci95": [
+        0.46875,
+        0.921875
+       ],
+       "ci_n_effective": 2000
+      }
+     }
+    },
+    "d2_M_complement": {
+     "n_pos": 32,
+     "n_pairs": 120,
+     "metrics": {
+      "sbg_v5": {
+       "n": 120,
+       "n_pos": 32,
+       "n_neg": 88,
+       "n_clusters": 32,
+       "auroc": 0.240412,
+       "ci95": [
+        0.1875,
+        0.298735
+       ],
+       "ci_n_effective": 2000
+      },
+      "sbg_v3": {
+       "n": 120,
+       "n_pos": 32,
+       "n_neg": 88,
+       "n_clusters": 32,
+       "auroc": 0.383523,
+       "ci95": [
+        0.327778,
+        0.4375
+       ],
+       "ci_n_effective": 2000
+      },
+      "static_ast": {
+       "n": 120,
+       "n_pos": 32,
+       "n_neg": 88,
+       "n_clusters": 32,
+       "auroc": 0.507635,
+       "ci95": [
+        0.439706,
+        0.574132
+       ],
+       "ci_n_effective": 2000
+      },
+      "static_token": {
+       "n": 120,
+       "n_pos": 32,
+       "n_neg": 88,
+       "n_clusters": 32,
+       "auroc": 0.211825,
+       "ci95": [
+        0.146067,
+        0.286517
+       ],
+       "ci_n_effective": 2000
+      },
+      "exception_fraction": {
+       "n": 120,
+       "n_pos": 32,
+       "n_neg": 88,
+       "n_clusters": 32,
+       "auroc": 0.5,
+       "ci95": [
+        0.5,
+        0.5
+       ],
+       "ci_n_effective": 2000
+      },
+      "call_count": {
+       "n": 120,
+       "n_pos": 32,
+       "n_neg": 88,
+       "n_clusters": 32,
+       "auroc": 0.515625,
+       "ci95": [
+        0.5,
+        0.546875
+       ],
+       "ci_n_effective": 2000
+      },
+      "coverage_size": {
+       "n": 120,
+       "n_pos": 32,
+       "n_neg": 88,
+       "n_clusters": 32,
+       "auroc": 0.388494,
+       "ci95": [
+        0.335165,
+        0.439607
+       ],
+       "ci_n_effective": 2000
+      },
+      "combined_shortcut": {
+       "n": 120,
+       "n_pos": 32,
+       "n_neg": 88,
+       "n_clusters": 32,
+       "auroc": 0.389027,
+       "ci95": [
+        0.335165,
+        0.440696
+       ],
+       "ci_n_effective": 2000
+      }
+     }
+    },
+    "d2_P_exposed": {
+     "n_pos": 8,
+     "n_pairs": 120,
+     "metrics": {
+      "sbg_v5": {
+       "n": 120,
+       "n_pos": 8,
+       "n_neg": 112,
+       "n_clusters": 40,
+       "auroc": 0.862165,
+       "ci95": [
+        0.649123,
+        1.0
+       ],
+       "ci_n_effective": 2000
+      },
+      "sbg_v3": {
+       "n": 120,
+       "n_pos": 8,
+       "n_neg": 112,
+       "n_clusters": 40,
+       "auroc": 0.701451,
+       "ci95": [
+        0.486486,
+        0.901316
+       ],
+       "ci_n_effective": 2000
+      },
+      "static_ast": {
+       "n": 120,
+       "n_pos": 8,
+       "n_neg": 112,
+       "n_clusters": 40,
+       "auroc": 0.427455,
+       "ci95": [
+        0.313063,
+        0.557522
+       ],
+       "ci_n_effective": 2000
+      },
+      "static_token": {
+       "n": 120,
+       "n_pos": 8,
+       "n_neg": 112,
+       "n_clusters": 40,
+       "auroc": 0.203683,
+       "ci95": [
+        0.083821,
+        0.360447
+       ],
+       "ci_n_effective": 2000
+      },
+      "exception_fraction": {
+       "n": 120,
+       "n_pos": 8,
+       "n_neg": 112,
+       "n_clusters": 40,
+       "auroc": 0.618304,
+       "ci95": [
+        0.482143,
+        0.796429
+       ],
+       "ci_n_effective": 2000
+      },
+      "call_count": {
+       "n": 120,
+       "n_pos": 8,
+       "n_neg": 112,
+       "n_clusters": 40,
+       "auroc": 0.6875,
+       "ci95": [
+        0.5,
+        0.875
+       ],
+       "ci_n_effective": 2000
+      },
+      "coverage_size": {
+       "n": 120,
+       "n_pos": 8,
+       "n_neg": 112,
+       "n_clusters": 40,
+       "auroc": 0.518415,
+       "ci95": [
+        0.356481,
+        0.710059
+       ],
+       "ci_n_effective": 2000
+      },
+      "combined_shortcut": {
+       "n": 120,
+       "n_pos": 8,
+       "n_neg": 112,
+       "n_clusters": 40,
+       "auroc": 0.685268,
+       "ci95": [
+        0.461652,
+        0.906888
+       ],
+       "ci_n_effective": 2000
+      }
+     }
+    },
+    "d2_P_complement": {
+     "n_pos": 32,
+     "n_pairs": 144,
+     "metrics": {
+      "sbg_v5": {
+       "n": 144,
+       "n_pos": 32,
+       "n_neg": 112,
+       "n_clusters": 40,
+       "auroc": 0.269113,
+       "ci95": [
+        0.214286,
+        0.333333
+       ],
+       "ci_n_effective": 2000
+      },
+      "sbg_v3": {
+       "n": 144,
+       "n_pos": 32,
+       "n_neg": 112,
+       "n_clusters": 40,
+       "auroc": 0.390206,
+       "ci95": [
+        0.340708,
+        0.44459
+       ],
+       "ci_n_effective": 2000
+      },
+      "static_ast": {
+       "n": 144,
+       "n_pos": 32,
+       "n_neg": 112,
+       "n_clusters": 40,
+       "auroc": 0.505999,
+       "ci95": [
+        0.439286,
+        0.570101
+       ],
+       "ci_n_effective": 2000
+      },
+      "static_token": {
+       "n": 144,
+       "n_pos": 32,
+       "n_neg": 112,
+       "n_clusters": 40,
+       "auroc": 0.210938,
+       "ci95": [
+        0.147277,
+        0.282009
+       ],
+       "ci_n_effective": 2000
+      },
+      "exception_fraction": {
+       "n": 144,
+       "n_pos": 32,
+       "n_neg": 112,
+       "n_clusters": 40,
+       "auroc": 0.491071,
+       "ci95": [
+        0.472727,
+        0.5
+       ],
+       "ci_n_effective": 2000
+      },
+      "call_count": {
+       "n": 144,
+       "n_pos": 32,
+       "n_neg": 112,
+       "n_clusters": 40,
+       "auroc": 0.515625,
+       "ci95": [
+        0.5,
+        0.553571
+       ],
+       "ci_n_effective": 2000
+      },
+      "coverage_size": {
+       "n": 144,
+       "n_pos": 32,
+       "n_neg": 112,
+       "n_clusters": 40,
+       "auroc": 0.398438,
+       "ci95": [
+        0.352174,
+        0.449676
+       ],
+       "ci_n_effective": 2000
+      },
+      "combined_shortcut": {
+       "n": 144,
+       "n_pos": 32,
+       "n_neg": 112,
+       "n_clusters": 40,
+       "auroc": 0.394531,
+       "ci95": [
+        0.34596,
+        0.447581
+       ],
+       "ci_n_effective": 2000
+      }
+     }
+    }
+   },
+   "sbg_v5_minus_best_shortcut": {
+    "shortcut": "call_count",
+    "delta": -0.162277,
+    "ci_lower": -0.243634,
+    "ci_upper": -0.074668,
+    "p_two_sided": 0.003998
+   },
+   "full_row_note": "best shortcut by full-set AUROC: call_count",
+   "adopted_reading": {
+    "reading": "d1_P_exposed",
+    "exposed_sbg_v5": {
+     "n": 120,
+     "n_pos": 8,
+     "n_neg": 112,
+     "n_clusters": 40,
+     "auroc": 0.862165,
+     "ci95": [
+      0.649123,
+      1.0
+     ],
+     "ci_n_effective": 2000
+    },
+    "complement_sbg_v5": {
+     "n": 144,
+     "n_pos": 32,
+     "n_neg": 112,
+     "n_clusters": 40,
+     "auroc": 0.269113,
+     "ci95": [
+      0.214286,
+      0.333333
+     ],
+     "ci_n_effective": 2000
+    }
+   }
+  },
+  "bugsinpy": {
+   "d1_vs_frozen_output_reading_reference": {
+    "n_pairs_with_both": 140,
+    "agree": 140,
+    "frozen_reference_available": 140,
+    "recomputed_d1_known": 140,
+    "entry_name_matches_frozen_base_entry": 140,
+    "entry_pairs_logged": 147
+   },
+   "n_pairs": 147,
+   "full": {
+    "sbg_v5": {
+     "n": 147,
+     "n_pos": 41,
+     "n_neg": 106,
+     "n_clusters": 39,
+     "auroc": 0.409917,
+     "ci95": [
+      0.326232,
+      0.493946
+     ],
+     "ci_n_effective": 2000
+    },
+    "sbg_v3": {
+     "n": 147,
+     "n_pos": 41,
+     "n_neg": 106,
+     "n_clusters": 39,
+     "auroc": 0.439715,
+     "ci95": [
+      0.36165,
+      0.513024
+     ],
+     "ci_n_effective": 2000
+    },
+    "static_ast": {
+     "n": 147,
+     "n_pos": 41,
+     "n_neg": 106,
+     "n_clusters": 39,
+     "auroc": 0.636102,
+     "ci95": [
+      0.562963,
+      0.709938
+     ],
+     "ci_n_effective": 2000
+    },
+    "static_token": {
+     "n": 147,
+     "n_pos": 41,
+     "n_neg": 106,
+     "n_clusters": 39,
+     "auroc": 0.451104,
+     "ci95": [
+      0.336765,
+      0.565578
+     ],
+     "ci_n_effective": 2000
+    },
+    "exception_fraction": {
+     "n": 147,
+     "n_pos": 41,
+     "n_neg": 106,
+     "n_clusters": 39,
+     "auroc": 0.495283,
+     "ci95": [
+      0.485149,
+      0.5
+     ],
+     "ci_n_effective": 2000
+    },
+    "call_count": {
+     "n": 147,
+     "n_pos": 41,
+     "n_neg": 106,
+     "n_clusters": 39,
+     "auroc": 0.476415,
+     "ci95": [
+      0.414024,
+      0.529173
+     ],
+     "ci_n_effective": 2000
+    },
+    "coverage_size": {
+     "n": 147,
+     "n_pos": 41,
+     "n_neg": 106,
+     "n_clusters": 39,
+     "auroc": 0.437184,
+     "ci95": [
+      0.364668,
+      0.504702
+     ],
+     "ci_n_effective": 2000
+    },
+    "combined_shortcut": {
+     "n": 147,
+     "n_pos": 41,
+     "n_neg": 106,
+     "n_clusters": 39,
+     "auroc": 0.444777,
+     "ci95": [
+      0.376242,
+      0.505846
+     ],
+     "ci_n_effective": 2000
+    }
+   },
+   "readings": {
+    "d1_M_exposed": {
+     "n_pos": 4,
+     "n_pairs": 15,
+     "metrics": {
+      "sbg_v5": {
+       "n": 15,
+       "n_pos": 4,
+       "n_neg": 11,
+       "n_clusters": 4,
+       "auroc": 0.636364,
+       "ci95": [
+        0.333333,
+        0.895833
+       ],
+       "ci_n_effective": 2000
+      },
+      "sbg_v3": {
+       "n": 15,
+       "n_pos": 4,
+       "n_neg": 11,
+       "n_clusters": 4,
+       "auroc": 0.511364,
+       "ci95": [
+        0.215909,
+        0.708333
+       ],
+       "ci_n_effective": 2000
+      },
+      "static_ast": {
+       "n": 15,
+       "n_pos": 4,
+       "n_neg": 11,
+       "n_clusters": 4,
+       "auroc": 0.693182,
+       "ci95": [
+        0.458333,
+        1.0
+       ],
+       "ci_n_effective": 2000
+      },
+      "static_token": {
+       "n": 15,
+       "n_pos": 4,
+       "n_neg": 11,
+       "n_clusters": 4,
+       "auroc": 0.659091,
+       "ci95": [
+        0.25,
+        1.0
+       ],
+       "ci_n_effective": 2000
+      },
+      "exception_fraction": {
+       "n": 15,
+       "n_pos": 4,
+       "n_neg": 11,
+       "n_clusters": 4,
+       "auroc": 0.5,
+       "ci95": [
+        0.5,
+        0.5
+       ],
+       "ci_n_effective": 2000
+      },
+      "call_count": {
+       "n": 15,
+       "n_pos": 4,
+       "n_neg": 11,
+       "n_clusters": 4,
+       "auroc": 0.534091,
+       "ci95": [
+        0.5,
+        0.55
+       ],
+       "ci_n_effective": 2000
+      },
+      "coverage_size": {
+       "n": 15,
+       "n_pos": 4,
+       "n_neg": 11,
+       "n_clusters": 4,
+       "auroc": 0.511364,
+       "ci95": [
+        0.229167,
+        0.666667
+       ],
+       "ci_n_effective": 2000
+      },
+      "combined_shortcut": {
+       "n": 15,
+       "n_pos": 4,
+       "n_neg": 11,
+       "n_clusters": 4,
+       "auroc": 0.511364,
+       "ci95": [
+        0.229167,
+        0.666667
+       ],
+       "ci_n_effective": 2000
+      }
+     }
+    },
+    "d1_M_complement": {
+     "n_pos": 37,
+     "n_pairs": 132,
+     "metrics": {
+      "sbg_v5": {
+       "n": 132,
+       "n_pos": 37,
+       "n_neg": 95,
+       "n_clusters": 35,
+       "auroc": 0.384211,
+       "ci95": [
+        0.302156,
+        0.469618
+       ],
+       "ci_n_effective": 2000
+      },
+      "sbg_v3": {
+       "n": 132,
+       "n_pos": 37,
+       "n_neg": 95,
+       "n_clusters": 35,
+       "auroc": 0.4367,
+       "ci95": [
+        0.358243,
+        0.515409
+       ],
+       "ci_n_effective": 2000
+      },
+      "static_ast": {
+       "n": 132,
+       "n_pos": 37,
+       "n_neg": 95,
+       "n_clusters": 35,
+       "auroc": 0.634282,
+       "ci95": [
+        0.554659,
+        0.713891
+       ],
+       "ci_n_effective": 2000
+      },
+      "static_token": {
+       "n": 132,
+       "n_pos": 37,
+       "n_neg": 95,
+       "n_clusters": 35,
+       "auroc": 0.428023,
+       "ci95": [
+        0.304054,
+        0.549178
+       ],
+       "ci_n_effective": 2000
+      },
+      "exception_fraction": {
+       "n": 132,
+       "n_pos": 37,
+       "n_neg": 95,
+       "n_clusters": 35,
+       "auroc": 0.494737,
+       "ci95": [
+        0.483333,
+        0.5
+       ],
+       "ci_n_effective": 2000
+      },
+      "call_count": {
+       "n": 132,
+       "n_pos": 37,
+       "n_neg": 95,
+       "n_clusters": 35,
+       "auroc": 0.472404,
+       "ci95": [
+        0.410729,
+        0.529674
+       ],
+       "ci_n_effective": 2000
+      },
+      "coverage_size": {
+       "n": 132,
+       "n_pos": 37,
+       "n_neg": 95,
+       "n_clusters": 35,
+       "auroc": 0.430441,
+       "ci95": [
+        0.354283,
+        0.503186
+       ],
+       "ci_n_effective": 2000
+      },
+      "combined_shortcut": {
+       "n": 132,
+       "n_pos": 37,
+       "n_neg": 95,
+       "n_clusters": 35,
+       "auroc": 0.439687,
+       "ci95": [
+        0.370375,
+        0.505136
+       ],
+       "ci_n_effective": 2000
+      }
+     }
+    },
+    "d1_P_exposed": {
+     "n_pos": 4,
+     "n_pairs": 110,
+     "metrics": {
+      "sbg_v5": {
+       "n": 110,
+       "n_pos": 4,
+       "n_neg": 106,
+       "n_clusters": 39,
+       "auroc": 0.682783,
+       "ci95": [
+        0.544554,
+        0.805357
+       ],
+       "ci_n_effective": 1968
+      },
+      "sbg_v3": {
+       "n": 110,
+       "n_pos": 4,
+       "n_neg": 106,
+       "n_clusters": 39,
+       "auroc": 0.575472,
+       "ci95": [
+        0.269565,
+        0.768805
+       ],
+       "ci_n_effective": 1968
+      },
+      "static_ast": {
+       "n": 110,
+       "n_pos": 4,
+       "n_neg": 106,
+       "n_clusters": 39,
+       "auroc": 0.744104,
+       "ci95": [
+        0.453704,
+        1.0
+       ],
+       "ci_n_effective": 1968
+      },
+      "static_token": {
+       "n": 110,
+       "n_pos": 4,
+       "n_neg": 106,
+       "n_clusters": 39,
+       "auroc": 0.636792,
+       "ci95": [
+        0.111111,
+        1.0
+       ],
+       "ci_n_effective": 1968
+      },
+      "exception_fraction": {
+       "n": 110,
+       "n_pos": 4,
+       "n_neg": 106,
+       "n_clusters": 39,
+       "auroc": 0.495283,
+       "ci95": [
+        0.485149,
+        0.5
+       ],
+       "ci_n_effective": 1968
+      },
+      "call_count": {
+       "n": 110,
+       "n_pos": 4,
+       "n_neg": 106,
+       "n_clusters": 39,
+       "auroc": 0.541274,
+       "ci95": [
+        0.333333,
+        0.788026
+       ],
+       "ci_n_effective": 1968
+      },
+      "coverage_size": {
+       "n": 110,
+       "n_pos": 4,
+       "n_neg": 106,
+       "n_clusters": 39,
+       "auroc": 0.599057,
+       "ci95": [
+        0.269565,
+        0.883178
+       ],
+       "ci_n_effective": 1968
+      },
+      "combined_shortcut": {
+       "n": 110,
+       "n_pos": 4,
+       "n_neg": 106,
+       "n_clusters": 39,
+       "auroc": 0.59434,
+       "ci95": [
+        0.269565,
+        0.864486
+       ],
+       "ci_n_effective": 1968
+      }
+     }
+    },
+    "d1_P_complement": {
+     "n_pos": 37,
+     "n_pairs": 143,
+     "metrics": {
+      "sbg_v5": {
+       "n": 143,
+       "n_pos": 37,
+       "n_neg": 106,
+       "n_clusters": 39,
+       "auroc": 0.380418,
+       "ci95": [
+        0.295959,
+        0.463801
+       ],
+       "ci_n_effective": 2000
+      },
+      "sbg_v3": {
+       "n": 143,
+       "n_pos": 37,
+       "n_neg": 106,
+       "n_clusters": 39,
+       "auroc": 0.425038,
+       "ci95": [
+        0.344363,
+        0.501158
+       ],
+       "ci_n_effective": 2000
+      },
+      "static_ast": {
+       "n": 143,
+       "n_pos": 37,
+       "n_neg": 106,
+       "n_clusters": 39,
+       "auroc": 0.624426,
+       "ci95": [
+        0.542367,
+        0.702188
+       ],
+       "ci_n_effective": 2000
+      },
+      "static_token": {
+       "n": 143,
+       "n_pos": 37,
+       "n_neg": 106,
+       "n_clusters": 39,
+       "auroc": 0.43103,
+       "ci95": [
+        0.31293,
+        0.55056
+       ],
+       "ci_n_effective": 2000
+      },
+      "exception_fraction": {
+       "n": 143,
+       "n_pos": 37,
+       "n_neg": 106,
+       "n_clusters": 39,
+       "auroc": 0.495283,
+       "ci95": [
+        0.485149,
+        0.5
+       ],
+       "ci_n_effective": 2000
+      },
+      "call_count": {
+       "n": 143,
+       "n_pos": 37,
+       "n_neg": 106,
+       "n_clusters": 39,
+       "auroc": 0.469403,
+       "ci95": [
+        0.404213,
+        0.530116
+       ],
+       "ci_n_effective": 2000
+      },
+      "coverage_size": {
+       "n": 143,
+       "n_pos": 37,
+       "n_neg": 106,
+       "n_clusters": 39,
+       "auroc": 0.419684,
+       "ci95": [
+        0.340638,
+        0.492518
+       ],
+       "ci_n_effective": 2000
+      },
+      "combined_shortcut": {
+       "n": 143,
+       "n_pos": 37,
+       "n_neg": 106,
+       "n_clusters": 39,
+       "auroc": 0.428608,
+       "ci95": [
+        0.354824,
+        0.494852
+       ],
+       "ci_n_effective": 2000
+      }
+     }
+    },
+    "d1c_M_exposed": {
+     "n_pos": 2,
+     "n_pairs": 7,
+     "metrics": {
+      "sbg_v5": {
+       "n": 7,
+       "n_pos": 2,
+       "n_neg": 5,
+       "n_clusters": 2,
+       "auroc": 0.55,
+       "ci95": [
+        0.0,
+        0.833333
+       ],
+       "ci_n_effective": 2000
+      },
+      "sbg_v3": {
+       "n": 7,
+       "n_pos": 2,
+       "n_neg": 5,
+       "n_clusters": 2,
+       "auroc": 0.6,
+       "ci95": [
+        0.25,
+        0.833333
+       ],
+       "ci_n_effective": 2000
+      },
+      "static_ast": {
+       "n": 7,
+       "n_pos": 2,
+       "n_neg": 5,
+       "n_clusters": 2,
+       "auroc": 0.7,
+       "ci95": [
+        0.5,
+        1.0
+       ],
+       "ci_n_effective": 2000
+      },
+      "static_token": {
+       "n": 7,
+       "n_pos": 2,
+       "n_neg": 5,
+       "n_clusters": 2,
+       "auroc": 0.5,
+       "ci95": [
+        0.0,
+        1.0
+       ],
+       "ci_n_effective": 2000
+      },
+      "exception_fraction": {
+       "n": 7,
+       "n_pos": 2,
+       "n_neg": 5,
+       "n_clusters": 2,
+       "auroc": 0.5,
+       "ci95": [
+        0.5,
+        0.5
+       ],
+       "ci_n_effective": 2000
+      },
+      "call_count": {
+       "n": 7,
+       "n_pos": 2,
+       "n_neg": 5,
+       "n_clusters": 2,
+       "auroc": 0.55,
+       "ci95": [
+        0.5,
+        0.55
+       ],
+       "ci_n_effective": 2000
+      },
+      "coverage_size": {
+       "n": 7,
+       "n_pos": 2,
+       "n_neg": 5,
+       "n_clusters": 2,
+       "auroc": 0.65,
+       "ci95": [
+        0.65,
+        0.75
+       ],
+       "ci_n_effective": 2000
+      },
+      "combined_shortcut": {
+       "n": 7,
+       "n_pos": 2,
+       "n_neg": 5,
+       "n_clusters": 2,
+       "auroc": 0.65,
+       "ci95": [
+        0.65,
+        0.75
+       ],
+       "ci_n_effective": 2000
+      }
+     }
+    },
+    "d1c_M_complement": {
+     "n_pos": 39,
+     "n_pairs": 140,
+     "metrics": {
+      "sbg_v5": {
+       "n": 140,
+       "n_pos": 39,
+       "n_neg": 101,
+       "n_clusters": 37,
+       "auroc": 0.39934,
+       "ci95": [
+        0.316612,
+        0.480779
+       ],
+       "ci_n_effective": 2000
+      },
+      "sbg_v3": {
+       "n": 140,
+       "n_pos": 39,
+       "n_neg": 101,
+       "n_clusters": 37,
+       "auroc": 0.433866,
+       "ci95": [
+        0.359914,
+        0.504717
+       ],
+       "ci_n_effective": 2000
+      },
+      "static_ast": {
+       "n": 140,
+       "n_pos": 39,
+       "n_neg": 101,
+       "n_clusters": 37,
+       "auroc": 0.639756,
+       "ci95": [
+        0.563644,
+        0.720181
+       ],
+       "ci_n_effective": 2000
+      },
+      "static_token": {
+       "n": 140,
+       "n_pos": 39,
+       "n_neg": 101,
+       "n_clusters": 37,
+       "auroc": 0.451511,
+       "ci95": [
+        0.336503,
+        0.579131
+       ],
+       "ci_n_effective": 2000
+      },
+      "exception_fraction": {
+       "n": 140,
+       "n_pos": 39,
+       "n_neg": 101,
+       "n_clusters": 37,
+       "auroc": 0.49505,
+       "ci95": [
+        0.484375,
+        0.5
+       ],
+       "ci_n_effective": 2000
+      },
+      "call_count": {
+       "n": 140,
+       "n_pos": 39,
+       "n_neg": 101,
+       "n_clusters": 37,
+       "auroc": 0.473724,
+       "ci95": [
+        0.413019,
+        0.526667
+       ],
+       "ci_n_effective": 2000
+      },
+      "coverage_size": {
+       "n": 140,
+       "n_pos": 39,
+       "n_neg": 101,
+       "n_clusters": 37,
+       "auroc": 0.428535,
+       "ci95": [
+        0.357237,
+        0.497426
+       ],
+       "ci_n_effective": 2000
+      },
+      "combined_shortcut": {
+       "n": 140,
+       "n_pos": 39,
+       "n_neg": 101,
+       "n_clusters": 37,
+       "auroc": 0.437294,
+       "ci95": [
+        0.372297,
+        0.498461
+       ],
+       "ci_n_effective": 2000
+      }
+     }
+    },
+    "d1c_P_exposed": {
+     "n_pos": 2,
+     "n_pairs": 108,
+     "metrics": {
+      "sbg_v5": {
+       "n": 108,
+       "n_pos": 2,
+       "n_neg": 106,
+       "n_clusters": 39,
+       "auroc": 0.691038,
+       "ci95": [
+        0.542904,
+        0.811881
+       ],
+       "ci_n_effective": 1723
+      },
+      "sbg_v3": {
+       "n": 108,
+       "n_pos": 2,
+       "n_neg": 106,
+       "n_clusters": 39,
+       "auroc": 0.693396,
+       "ci95": [
+        0.54717,
+        0.816514
+       ],
+       "ci_n_effective": 1723
+      },
+      "static_ast": {
+       "n": 108,
+       "n_pos": 2,
+       "n_neg": 106,
+       "n_clusters": 39,
+       "auroc": 0.712264,
+       "ci95": [
+        0.392523,
+        1.0
+       ],
+       "ci_n_effective": 1723
+      },
+      "static_token": {
+       "n": 108,
+       "n_pos": 2,
+       "n_neg": 106,
+       "n_clusters": 39,
+       "auroc": 0.551887,
+       "ci95": [
+        0.073394,
+        1.0
+       ],
+       "ci_n_effective": 1723
+      },
+      "exception_fraction": {
+       "n": 108,
+       "n_pos": 2,
+       "n_neg": 106,
+       "n_clusters": 39,
+       "auroc": 0.495283,
+       "ci95": [
+        0.485294,
+        0.5
+       ],
+       "ci_n_effective": 1723
+      },
+      "call_count": {
+       "n": 108,
+       "n_pos": 2,
+       "n_neg": 106,
+       "n_clusters": 39,
+       "auroc": 0.566038,
+       "ci95": [
+        0.3,
+        0.862745
+       ],
+       "ci_n_effective": 1723
+      },
+      "coverage_size": {
+       "n": 108,
+       "n_pos": 2,
+       "n_neg": 106,
+       "n_clusters": 39,
+       "auroc": 0.726415,
+       "ci95": [
+        0.478448,
+        0.951754
+       ],
+       "ci_n_effective": 1723
+      },
+      "combined_shortcut": {
+       "n": 108,
+       "n_pos": 2,
+       "n_neg": 106,
+       "n_clusters": 39,
+       "auroc": 0.716981,
+       "ci95": [
+        0.478448,
+        0.935
+       ],
+       "ci_n_effective": 1723
+      }
+     }
+    },
+    "d1c_P_complement": {
+     "n_pos": 39,
+     "n_pairs": 145,
+     "metrics": {
+      "sbg_v5": {
+       "n": 145,
+       "n_pos": 39,
+       "n_neg": 106,
+       "n_clusters": 39,
+       "auroc": 0.395501,
+       "ci95": [
+        0.30967,
+        0.482026
+       ],
+       "ci_n_effective": 2000
+      },
+      "sbg_v3": {
+       "n": 145,
+       "n_pos": 39,
+       "n_neg": 106,
+       "n_clusters": 39,
+       "auroc": 0.426705,
+       "ci95": [
+        0.348194,
+        0.50098
+       ],
+       "ci_n_effective": 2000
+      },
+      "static_ast": {
+       "n": 145,
+       "n_pos": 39,
+       "n_neg": 106,
+       "n_clusters": 39,
+       "auroc": 0.632196,
+       "ci95": [
+        0.552632,
+        0.709443
+       ],
+       "ci_n_effective": 2000
+      },
+      "static_token": {
+       "n": 145,
+       "n_pos": 39,
+       "n_neg": 106,
+       "n_clusters": 39,
+       "auroc": 0.445936,
+       "ci95": [
+        0.326961,
+        0.564352
+       ],
+       "ci_n_effective": 2000
+      },
+      "exception_fraction": {
+       "n": 145,
+       "n_pos": 39,
+       "n_neg": 106,
+       "n_clusters": 39,
+       "auroc": 0.495283,
+       "ci95": [
+        0.485149,
+        0.5
+       ],
+       "ci_n_effective": 2000
+      },
+      "call_count": {
+       "n": 145,
+       "n_pos": 39,
+       "n_neg": 106,
+       "n_clusters": 39,
+       "auroc": 0.471819,
+       "ci95": [
+        0.409794,
+        0.530441
+       ],
+       "ci_n_effective": 2000
+      },
+      "coverage_size": {
+       "n": 145,
+       "n_pos": 39,
+       "n_neg": 106,
+       "n_clusters": 39,
+       "auroc": 0.422351,
+       "ci95": [
+        0.34742,
+        0.491548
+       ],
+       "ci_n_effective": 2000
+      },
+      "combined_shortcut": {
+       "n": 145,
+       "n_pos": 39,
+       "n_neg": 106,
+       "n_clusters": 39,
+       "auroc": 0.430818,
+       "ci95": [
+        0.360294,
+        0.494802
+       ],
+       "ci_n_effective": 2000
+      }
+     }
+    },
+    "d2_M_exposed": {
+     "n_pos": 2,
+     "n_pairs": 7,
+     "metrics": {
+      "sbg_v5": {
+       "n": 7,
+       "n_pos": 2,
+       "n_neg": 5,
+       "n_clusters": 2,
+       "auroc": 0.6,
+       "ci95": [
+        0.0,
+        1.0
+       ],
+       "ci_n_effective": 2000
+      },
+      "sbg_v3": {
+       "n": 7,
+       "n_pos": 2,
+       "n_neg": 5,
+       "n_clusters": 2,
+       "auroc": 0.35,
+       "ci95": [
+        0.0,
+        0.35
+       ],
+       "ci_n_effective": 2000
+      },
+      "static_ast": {
+       "n": 7,
+       "n_pos": 2,
+       "n_neg": 5,
+       "n_clusters": 2,
+       "auroc": 0.45,
+       "ci95": [
+        0.45,
+        0.5
+       ],
+       "ci_n_effective": 2000
+      },
+      "static_token": {
+       "n": 7,
+       "n_pos": 2,
+       "n_neg": 5,
+       "n_clusters": 2,
+       "auroc": 0.4,
+       "ci95": [
+        0.0,
+        0.666667
+       ],
+       "ci_n_effective": 2000
+      },
+      "exception_fraction": {
+       "n": 7,
+       "n_pos": 2,
+       "n_neg": 5,
+       "n_clusters": 2,
+       "auroc": 0.5,
+       "ci95": [
+        0.5,
+        0.5
+       ],
+       "ci_n_effective": 2000
+      },
+      "call_count": {
+       "n": 7,
+       "n_pos": 2,
+       "n_neg": 5,
+       "n_clusters": 2,
+       "auroc": 0.55,
+       "ci95": [
+        0.5,
+        0.55
+       ],
+       "ci_n_effective": 2000
+      },
+      "coverage_size": {
+       "n": 7,
+       "n_pos": 2,
+       "n_neg": 5,
+       "n_clusters": 2,
+       "auroc": 0.45,
+       "ci95": [
+        0.0,
+        0.75
+       ],
+       "ci_n_effective": 2000
+      },
+      "combined_shortcut": {
+       "n": 7,
+       "n_pos": 2,
+       "n_neg": 5,
+       "n_clusters": 2,
+       "auroc": 0.45,
+       "ci95": [
+        0.0,
+        0.75
+       ],
+       "ci_n_effective": 2000
+      }
+     }
+    },
+    "d2_M_complement": {
+     "n_pos": 39,
+     "n_pairs": 140,
+     "metrics": {
+      "sbg_v5": {
+       "n": 140,
+       "n_pos": 39,
+       "n_neg": 101,
+       "n_clusters": 37,
+       "auroc": 0.407083,
+       "ci95": [
+        0.325633,
+        0.49187
+       ],
+       "ci_n_effective": 2000
+      },
+      "sbg_v3": {
+       "n": 140,
+       "n_pos": 39,
+       "n_neg": 101,
+       "n_clusters": 37,
+       "auroc": 0.440594,
+       "ci95": [
+        0.365287,
+        0.513221
+       ],
+       "ci_n_effective": 2000
+      },
+      "static_ast": {
+       "n": 140,
+       "n_pos": 39,
+       "n_neg": 101,
+       "n_clusters": 37,
+       "auroc": 0.643818,
+       "ci95": [
+        0.563619,
+        0.720913
+       ],
+       "ci_n_effective": 2000
+      },
+      "static_token": {
+       "n": 140,
+       "n_pos": 39,
+       "n_neg": 101,
+       "n_clusters": 37,
+       "auroc": 0.456969,
+       "ci95": [
+        0.33723,
+        0.58144
+       ],
+       "ci_n_effective": 2000
+      },
+      "exception_fraction": {
+       "n": 140,
+       "n_pos": 39,
+       "n_neg": 101,
+       "n_clusters": 37,
+       "auroc": 0.49505,
+       "ci95": [
+        0.484211,
+        0.5
+       ],
+       "ci_n_effective": 2000
+      },
+      "call_count": {
+       "n": 140,
+       "n_pos": 39,
+       "n_neg": 101,
+       "n_clusters": 37,
+       "auroc": 0.47639,
+       "ci95": [
+        0.41988,
+        0.527488
+       ],
+       "ci_n_effective": 2000
+      },
+      "coverage_size": {
+       "n": 140,
+       "n_pos": 39,
+       "n_neg": 101,
+       "n_clusters": 37,
+       "auroc": 0.434247,
+       "ci95": [
+        0.359649,
+        0.504697
+       ],
+       "ci_n_effective": 2000
+      },
+      "combined_shortcut": {
+       "n": 140,
+       "n_pos": 39,
+       "n_neg": 101,
+       "n_clusters": 37,
+       "auroc": 0.443641,
+       "ci95": [
+        0.379583,
+        0.506826
+       ],
+       "ci_n_effective": 2000
+      }
+     }
+    },
+    "d2_P_exposed": {
+     "n_pos": 2,
+     "n_pairs": 108,
+     "metrics": {
+      "sbg_v5": {
+       "n": 108,
+       "n_pos": 2,
+       "n_neg": 106,
+       "n_clusters": 39,
+       "auroc": 0.707547,
+       "ci95": [
+        0.555556,
+        0.82906
+       ],
+       "ci_n_effective": 1741
+      },
+      "sbg_v3": {
+       "n": 108,
+       "n_pos": 2,
+       "n_neg": 106,
+       "n_clusters": 39,
+       "auroc": 0.695755,
+       "ci95": [
+        0.542056,
+        0.809524
+       ],
+       "ci_n_effective": 1741
+      },
+      "static_ast": {
+       "n": 108,
+       "n_pos": 2,
+       "n_neg": 106,
+       "n_clusters": 39,
+       "auroc": 0.492925,
+       "ci95": [
+        0.391667,
+        0.609649
+       ],
+       "ci_n_effective": 1741
+      },
+      "static_token": {
+       "n": 108,
+       "n_pos": 2,
+       "n_neg": 106,
+       "n_clusters": 39,
+       "auroc": 0.273585,
+       "ci95": [
+        0.066038,
+        0.5
+       ],
+       "ci_n_effective": 1741
+      },
+      "exception_fraction": {
+       "n": 108,
+       "n_pos": 2,
+       "n_neg": 106,
+       "n_clusters": 39,
+       "auroc": 0.495283,
+       "ci95": [
+        0.485294,
+        0.5
+       ],
+       "ci_n_effective": 1741
+      },
+      "call_count": {
+       "n": 108,
+       "n_pos": 2,
+       "n_neg": 106,
+       "n_clusters": 39,
+       "auroc": 0.742925,
+       "ci95": [
+        0.592593,
+        0.865979
+       ],
+       "ci_n_effective": 1741
+      },
+      "coverage_size": {
+       "n": 108,
+       "n_pos": 2,
+       "n_neg": 106,
+       "n_clusters": 39,
+       "auroc": 0.804245,
+       "ci95": [
+        0.605042,
+        0.951327
+       ],
+       "ci_n_effective": 1741
+      },
+      "combined_shortcut": {
+       "n": 108,
+       "n_pos": 2,
+       "n_neg": 106,
+       "n_clusters": 39,
+       "auroc": 0.794811,
+       "ci95": [
+        0.603774,
+        0.935185
+       ],
+       "ci_n_effective": 1741
+      }
+     }
+    },
+    "d2_P_complement": {
+     "n_pos": 39,
+     "n_pairs": 145,
+     "metrics": {
+      "sbg_v5": {
+       "n": 145,
+       "n_pos": 39,
+       "n_neg": 106,
+       "n_clusters": 39,
+       "auroc": 0.394654,
+       "ci95": [
+        0.306074,
+        0.481714
+       ],
+       "ci_n_effective": 2000
+      },
+      "sbg_v3": {
+       "n": 145,
+       "n_pos": 39,
+       "n_neg": 106,
+       "n_clusters": 39,
+       "auroc": 0.426584,
+       "ci95": [
+        0.34715,
+        0.501529
+       ],
+       "ci_n_effective": 2000
+      },
+      "static_ast": {
+       "n": 145,
+       "n_pos": 39,
+       "n_neg": 106,
+       "n_clusters": 39,
+       "auroc": 0.643445,
+       "ci95": [
+        0.567787,
+        0.718317
+       ],
+       "ci_n_effective": 2000
+      },
+      "static_token": {
+       "n": 145,
+       "n_pos": 39,
+       "n_neg": 106,
+       "n_clusters": 39,
+       "auroc": 0.460208,
+       "ci95": [
+        0.343103,
+        0.578947
+       ],
+       "ci_n_effective": 2000
+      },
+      "exception_fraction": {
+       "n": 145,
+       "n_pos": 39,
+       "n_neg": 106,
+       "n_clusters": 39,
+       "auroc": 0.495283,
+       "ci95": [
+        0.485149,
+        0.5
+       ],
+       "ci_n_effective": 2000
+      },
+      "call_count": {
+       "n": 145,
+       "n_pos": 39,
+       "n_neg": 106,
+       "n_clusters": 39,
+       "auroc": 0.462748,
+       "ci95": [
+        0.4,
+        0.520173
+       ],
+       "ci_n_effective": 2000
+      },
+      "coverage_size": {
+       "n": 145,
+       "n_pos": 39,
+       "n_neg": 106,
+       "n_clusters": 39,
+       "auroc": 0.41836,
+       "ci95": [
+        0.340083,
+        0.488298
+       ],
+       "ci_n_effective": 2000
+      },
+      "combined_shortcut": {
+       "n": 145,
+       "n_pos": 39,
+       "n_neg": 106,
+       "n_clusters": 39,
+       "auroc": 0.426826,
+       "ci95": [
+        0.353877,
+        0.491776
+       ],
+       "ci_n_effective": 2000
+      }
+     }
+    }
+   },
+   "sbg_v5_minus_best_shortcut": {
+    "shortcut": "static_ast",
+    "delta": -0.226185,
+    "ci_lower": -0.323751,
+    "ci_upper": -0.12492,
+    "p_two_sided": 0.001
+   },
+   "full_row_note": "best shortcut by full-set AUROC: static_ast",
+   "adopted_reading": {
+    "reading": "d1c_M_exposed",
+    "exposed_sbg_v5": {
+     "n": 7,
+     "n_pos": 2,
+     "n_neg": 5,
+     "n_clusters": 2,
+     "auroc": 0.55,
+     "ci95": [
+      0.0,
+      0.833333
+     ],
+     "ci_n_effective": 2000
+    },
+    "complement_sbg_v5": {
+     "n": 140,
+     "n_pos": 39,
+     "n_neg": 101,
+     "n_clusters": 37,
+     "auroc": 0.39934,
+     "ci95": [
+      0.316612,
+      0.480779
+     ],
+     "ci_n_effective": 2000
+    }
+   }
+  }
+ }
+}

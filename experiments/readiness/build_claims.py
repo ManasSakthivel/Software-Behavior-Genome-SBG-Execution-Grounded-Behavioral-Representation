@@ -445,6 +445,32 @@ add("N5", "Published protocol, pooled SBG V5 AUROC over the 643 evaluated test p
     "0.auroc.sbg_v5.frozen", None, regen="experiments/readiness/p2_12_repro_auroc.py", note="No CI is stored with this recomputation; the older report quoted an interval that is not reproduced here.")
 add("N6", "output_free_v6 protocol, pooled SBG V5 AUROC over the 378 evaluated test pairs (frozen file): at chance", "artifacts/readiness/P2_12_repro_auroc.json", "NEGATIVE", "output_free_v6 test, 378 evaluated pairs", "AUROC (SBG V5)",
     "2.auroc.sbg_v5.frozen", None, regen="experiments/readiness/p2_12_repro_auroc.py")
+# Phase 5 (real-bug experiments, EXPLORATORY)
+P5R = "artifacts/readiness/P5_RERUN_COMPARE.json"
+P5S = "artifacts/readiness/P5_SUBSET.json"
+QK = "datasets.QuixBugs canonical v7 (headline)"
+BK = "datasets.BugsInPy v7 (headline)"
+add("P5a", "QuixBugs canonical v7 re-run on the Mac (CPython 3.13.5, loaded machine): SBG V5 AUROC on the re-run's own evaluated set (151 pairs, one fewer than the frozen 152 because of a load-dependent trace timeout); the frozen headline Q1 stays in the main tables", P5R, "EXPLORATORY", "QuixBugs canonical v7, Mac re-run", "AUROC (SBG V5)",
+    f"runs.mac_3.13.5.{QK}.rerun_own_set.auroc", None, regen="experiments/readiness/p5_rerun_compare.py",
+    supporting=[(P5R, f"runs.mac_3.13.5.{QK}.frozen_own_set.auroc"), (P5R, f"runs.mac_3.13.5.{QK}.frozen_common.auroc"), (P5R, f"runs.mac_3.13.5.{QK}.evaluated_rerun"), (P5R, f"runs.mac_3.13.5.{QK}.evaluated_frozen")],
+    note="Below 0.5 in every re-run variant; the evaluated set differs from the frozen set. Not a replacement for Q1.")
+add("P5b", "QuixBugs canonical v7 re-run in the arm64 container (CPython 3.13.18): SBG V5 AUROC on the re-run's own evaluated set", P5R, "EXPLORATORY", "QuixBugs canonical v7, container re-run", "AUROC (SBG V5)",
+    f"runs.container_3.13.18.{QK}.rerun_own_set.auroc", None, regen="experiments/readiness/p5_rerun_compare.py", supporting=[(P5R, f"runs.container_3.13.18.{QK}.evaluated_rerun")])
+add("P5c", "BugsInPy v7 re-run on the Mac (3.13.5) reproduces the frozen SBG V5 AUROC; the container re-run (3.13.18) gives the same value", P5R, "EXPLORATORY", "BugsInPy v7, 147 pairs, Mac re-run", "AUROC (SBG V5)",
+    f"runs.mac_3.13.5.{BK}.rerun_own_set.auroc", None, regen="experiments/readiness/p5_rerun_compare.py", supporting=[(P5R, f"runs.container_3.13.18.{BK}.rerun_own_set.auroc"), (P5R, f"runs.mac_3.13.5.{BK}.frozen_own_set.auroc")])
+add("P5d", "QuixBugs, subset of buggy/fixed pairs on which the protocol inputs expose an output difference (8 buggy programs): SBG V5 AUROC; EXPLORATORY, adopted reading is the least favourable to SBG, very small subset", P5S, "EXPLORATORY", "QuixBugs, exposed subset (8 positive pairs) against all negatives", "AUROC (SBG V5)",
+    "datasets.quixbugs.adopted_reading.exposed_sbg_v5.auroc", "datasets.quixbugs.adopted_reading.exposed_sbg_v5.ci95", regen="experiments/readiness/p5_subset.py",
+    supporting=[(P5S, "datasets.quixbugs.adopted_reading.exposed_sbg_v5.n_pos"), (P5S, "datasets.quixbugs.adopted_reading.complement_sbg_v5.auroc")],
+    note="Harness-change disclosure: this partitions frozen pairs by an execution-based exposure definition chosen before any subset AUROC was computed; exposure is related to trace differences, so this is not an estimate of performance on all bugs and must not be read as bug detection. The complement is below 0.5.")
+add("P5e", "BugsInPy, subset exposed by the protocol inputs (2 positive pairs): SBG V5 AUROC; EXPLORATORY, uninformative interval", P5S, "EXPLORATORY", "BugsInPy, exposed subset (2 positive pairs)", "AUROC (SBG V5)",
+    "datasets.bugsinpy.adopted_reading.exposed_sbg_v5.auroc", "datasets.bugsinpy.adopted_reading.exposed_sbg_v5.ci95", regen="experiments/readiness/p5_subset.py",
+    supporting=[(P5S, "datasets.bugsinpy.adopted_reading.exposed_sbg_v5.n_pos"), (P5S, "datasets.bugsinpy.adopted_reading.complement_sbg_v5.auroc")])
+add("P5f", "QuixBugs: SBG V5 minus the best shortcut baseline (call count): negative", P5S, "EXPLORATORY", "QuixBugs canonical (152 pairs)", "paired AUROC difference",
+    "datasets.quixbugs.sbg_v5_minus_best_shortcut.delta", None, regen="experiments/readiness/p5_subset.py", ci_paths=("datasets.quixbugs.sbg_v5_minus_best_shortcut.ci_lower", "datasets.quixbugs.sbg_v5_minus_best_shortcut.ci_upper"),
+    supporting=[(P5S, "datasets.quixbugs.full.call_count.auroc")])
+add("P5g", "BugsInPy: SBG V5 minus the best shortcut baseline (static AST edit distance): negative", P5S, "EXPLORATORY", "BugsInPy (147 pairs)", "paired AUROC difference",
+    "datasets.bugsinpy.sbg_v5_minus_best_shortcut.delta", None, regen="experiments/readiness/p5_subset.py", ci_paths=("datasets.bugsinpy.sbg_v5_minus_best_shortcut.ci_lower", "datasets.bugsinpy.sbg_v5_minus_best_shortcut.ci_upper"),
+    supporting=[(P5S, "datasets.bugsinpy.full.static_ast.auroc")])
 P215 = "artifacts/readiness/P2_15_gap_runs.json"
 add("AL2", "Published-protocol reproduction does NOT match the frozen pair file on any tested interpreter, seed or host: 113 of 643 evaluated pairs differ in SBG V5 score even on CPython 3.13.15 (the frozen run's interpreter); cause only partly found. Gate 0 closed as PASS WITH DISCLOSED DEVIATION (tolerance chosen after seeing the data)",
     P215, "FROZEN-CODE-LIMITATION", "published test, 643 evaluated pairs, container re-run CPython 3.13.15", "SBG V5 pooled AUROC, re-run (frozen value is in the supporting values)",

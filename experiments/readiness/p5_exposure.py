@@ -6,7 +6,8 @@ Two exposure definitions (both existing frozen execution code, imported, not re-
       per input 'ret:<repr>' / 'exc:<Type>' / 'timeout' (1 s thread limit).  Exposed iff any input's string differs.
   D2  benchmark/scripts/generate_v10_independent.oracle : structural entry (entry_policy.select_entry_structural), 11 inputs,
       (status, value|exc type, post-call args, stdout), 2 s SIGALRM.  Exposed iff any input's tuple differs.
-D2 is SECONDARY (not the v7 battery's entry policy); D2 strings get the same 0x-address normalisation as D1.  Runs with PYTHONHASHSEED=0.
+D1c = D1 after stripping repr artefacts that differ per FILE rather than per behaviour (module-name tokens _bugsinpy_ref_N, temp-file paths,
+generator-object names, the fn_ prefix SP-2 adds); regexes in _CLEAN.  D2 is SECONDARY (not the v7 battery's entry policy); D2 strings get the same 0x-address normalisation as D1.  Runs with PYTHONHASHSEED=0.
 Unknown (None) when either side's execution is unusable (entry/ load failure).
 Each file runs in its own subprocess (isolates non-terminating programs).  Pairs = every evaluated row of the frozen pair files
 (QuixBugs canonical v7, BugsInPy v7), positives and negatives (negatives are a sanity check: SP variants should not differ).
@@ -58,6 +59,15 @@ import re as _re
 _ADDR = _re.compile(r"0x[0-9a-fA-F]+")
 def _norm(x):                                       # D2 only: same 0x-address normalisation D1 applies (_ADDRESS in external_bugsinpy)
     return [_ADDR.sub("0x?", i) if isinstance(i, str) else i for i in x] if isinstance(x, (list, tuple)) else x
+_CLEAN = [(_re.compile(r"_bugsinpy_ref_\d+"), "M"), (_re.compile(r"/(?:var/folders|tmp|private)[^'\"]*"), "PATH"),
+          (_re.compile(r"<generator object \w+"), "<generator object"), (_re.compile(r"\bfn_(?=\w)"), "")]
+def _clean(x):                                     # D1c only: strips per-file module names, temp paths, generator names (repr artefacts, not behaviour)
+    if not isinstance(x, str): return x
+    for rx, t in _CLEAN: x = rx.sub(t, x)
+    return x
+def differs_clean(a, b):
+    if a is None or b is None or len(a) != len(b): return None
+    return any(_clean(x) != _clean(y) for x, y in zip(a, b))
 def differs(a, b):
     if a is None or b is None or len(a) != len(b): return None
     return any(_norm(x) != _norm(y) for x, y in zip(a, b))
@@ -80,6 +90,7 @@ def main():
         out["pairs"][k] = [{"pair_id": r["pair_id"], "base_id": r.get("base_id") or r.get("bug_id"), "cluster": r.get("base_id") or r.get("bug_id"),
                             "label": r["label"], "base_path": r["base_path"], "variant_path": r["variant_path"],
                             "d1_exposed": differs(res[r["base_path"]]["d1"], res[r["variant_path"]]["d1"]),
+                            "d1c_exposed": differs_clean(res[r["base_path"]]["d1"], res[r["variant_path"]]["d1"]),
                             "d2_exposed": differs(res[r["base_path"]]["d2"], res[r["variant_path"]]["d2"]),
                             "d1_n_inputs": len(res[r["base_path"]]["d1"] or []),
                             "d2_n_inputs": len(res[r["base_path"]]["d2"] or []),
@@ -91,7 +102,7 @@ def main():
     out["per_file_raw"] = res
     (R / "artifacts/readiness/P5_exposure.json").write_text(json.dumps(out, indent=1) + "\n")
     for k, ps in out["pairs"].items():
-        for d in ("d1", "d2"):
+        for d in ("d1", "d1c", "d2"):
             pos = [p for p in ps if p["label"] == 1]; neg = [p for p in ps if p["label"] == 0]
             print(k, d, "pos exposed", sum(p[d+"_exposed"] is True for p in pos), "/", len(pos), "unknown", sum(p[d+"_exposed"] is None for p in pos),
                   "| neg exposed", sum(p[d+"_exposed"] is True for p in neg), "/", len(neg), "unknown", sum(p[d+"_exposed"] is None for p in neg))
