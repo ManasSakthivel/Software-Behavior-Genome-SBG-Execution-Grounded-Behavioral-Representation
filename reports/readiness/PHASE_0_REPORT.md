@@ -18,13 +18,17 @@ Date: 2026-12-12. Branch ieee-access-readiness (tag pre-readiness-audit at start
 | consistency_check.py | s390x container (before C8 fix) | 8/10, C8 and C10 failed; both fixed, now 11/11 locally |
 | make reproduce-fast | s390x container | ran (hard-negative and regression outputs written) |
 | reproduce-v5 (published protocol) | s390x VM | NOT COMPLETED: pair 112 does not finish on 1 CPU |
-| reproduce-v5 and reproduce-output-free | Mac 14 cores, CPython 3.13.5, scratch copy | IN PROGRESS at time of writing |
+| reproduce-output-free | Mac, scratch copy | Pre-fix code (dc09fe40) matches the frozen file on all 378 evaluated pairs; post-fix code differs on 45 pairs (input-aliasing defect). Output-free half CLOSED. |
+| reproduce-v5 (published protocol) | Mac, scratch copy | COMPLETED, does NOT match: 130 of 643 evaluated pairs differ in SBG V5 score (max abs diff 0.0097 post-fix, 0.0095 pre-fix). Same pairs differ under pre-fix and post-fix code. |
+| pytest tests/ | Mac, CPython 3.13.5 | aborts (rc 134) in test_tracer_isolation recursion-error test; identical with all readiness changes stashed, so pre-existing and Mac-specific. The 40 claims tests pass. |
 
 ## Open criterion (why Gate 0 is OPEN)
-The published-protocol reproduction has not completed and been compared with the frozen artifacts. Pair test__ds_hash_table__sp-1_s0 is outcome (B) in PAIR112_PROVENANCE.md: the frozen run scored it with no timeout or skip, yet re-extraction takes minutes per program on a 14-core Mac (pairs 101-125 took about 743 s) against about 25 s per variant implied by docs/current/REPRODUCTION.md. The cause of the gap is UNEXPLAINED. sbg/v5/temporal_genome_v5.py lines 374-382 are O(U^2 * L^2) and unchanged since the frozen commit.
+The published-protocol re-run finished and does not match the frozen artifact. Differences are confined to ds_hash_table (11 pairs) and res_object_pool (48 pairs) by event count (59 pairs); sort_heapsort matches. Pre-fix and post-fix code give the same differing pairs, so the input-aliasing defect does not explain this half. The cause is UNEXPLAINED. A state-dependent cause (cold import of random changes the call stack) is a suspicion only and has not been tested.
+Effect size (experiments/readiness/p2_12_repro_auroc.py, artifacts/readiness/P2_12_repro_auroc.json): pooled AUROC on the 643 pairs moves by at most 0.0006 for any of the four scores (SBG V5: frozen 0.5457, pre-fix re-run 0.5458). This is a diagnostic; it does not close the gate. Ledger entries AL1, AL1b, AL2.
+Pair 112 (PAIR112_PROVENANCE.md) completed on the Mac and the frozen run's no-timeout record stands.
 
 ## What closes Gate 0
-Under (B): the Mac reproduction of reproduce-v5 and reproduce-output-free finishes and matches the frozen artifacts (per-pair score diffs, max absolute difference reported), and the discrepancy is disclosed in the threats section. If any Mac score differs from frozen, stop and ask the lead.
+Under (B): the published re-run must match the frozen artifacts, or the lead accepts the documented, measured gap (AL2) and its disclosure in the threats section. Mac scores differ from frozen, so this is a lead decision.
 Also pending: the container-based reproduction on the Mac (REPRODUCE.md).
 
 ## Findings that need a human
