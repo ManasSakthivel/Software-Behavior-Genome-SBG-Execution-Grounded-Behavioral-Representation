@@ -1,0 +1,52 @@
+{
+ "date": "2026-12-13",
+ "builder_python": "3.13.5",
+ "oracle_image": "localhost/sbg-repro:local",
+ "oracle_image_id": "9c453e006918f3d8669fa5b609775543068f214d96edced6fb321415c1339365",
+ "oracle_image_python": "Python 3.13.18",
+ "limits": {
+  "per_call_s": 2.0,
+  "per_file_s": 90,
+  "memory": "3g",
+  "network": "none",
+  "root_fs": "read-only",
+  "rlimit_as": "2GiB",
+  "pids": 512,
+  "cap_drop": "all"
+ },
+ "batches": [
+  {
+   "event": "oracle_batch",
+   "n_files": 60,
+   "det": false,
+   "image": "localhost/sbg-repro:local",
+   "podman_cmd": "podman run --rm --network none --read-only --tmpfs /tmp:rw,size=128m --memory 3g --cpus 4 --pids-limit 512 --cap-drop all --security-opt no-new-privileges --userns keep-id -v /Users/manassakthivel/Desktop/SBGFINAL/sbg:/repo:ro -v /private/tmp/claude-501/-Users-manassakthivel-Desktop-SBGFINAL/0a93c06e-acc7-4df7-acfd-1104ba38d927/scratchpad/stage_build/orc_base/files:/stage/files:ro -v /private/tmp/claude-501/-Users-manassakthivel-Desktop-SBGFINAL/0a93c06e-acc7-4df7-acfd-1104ba38d927/scratchpad/stage_build/orc_base/out:/out:rw -e PYTHONDONTWRITEBYTECODE=1 localhost/sbg-repro:local",
+   "name": "base"
+  },
+  {
+   "event": "oracle_batch",
+   "n_files": 893,
+   "det": false,
+   "image": "localhost/sbg-repro:local",
+   "podman_cmd": "podman run --rm --network none --read-only --tmpfs /tmp:rw,size=128m --memory 3g --cpus 4 --pids-limit 512 --cap-drop all --security-opt no-new-privileges --userns keep-id -v /Users/manassakthivel/Desktop/SBGFINAL/sbg:/repo:ro -v /private/tmp/claude-501/-Users-manassakthivel-Desktop-SBGFINAL/0a93c06e-acc7-4df7-acfd-1104ba38d927/scratchpad/stage_build/orc_pass1/files:/stage/files:ro -v /private/tmp/claude-501/-Users-manassakthivel-Desktop-SBGFINAL/0a93c06e-acc7-4df7-acfd-1104ba38d927/scratchpad/stage_build/orc_pass1/out:/out:rw -e PYTHONDONTWRITEBYTECODE=1 localhost/sbg-repro:local",
+   "name": "pass1"
+  },
+  {
+   "event": "oracle_batch",
+   "n_files": 816,
+   "det": false,
+   "image": "localhost/sbg-repro:local",
+   "podman_cmd": "podman run --rm --network none --read-only --tmpfs /tmp:rw,size=128m --memory 3g --cpus 4 --pids-limit 512 --cap-drop all --security-opt no-new-privileges --userns keep-id -v /Users/manassakthivel/Desktop/SBGFINAL/sbg:/repo:ro -v /private/tmp/claude-501/-Users-manassakthivel-Desktop-SBGFINAL/0a93c06e-acc7-4df7-acfd-1104ba38d927/scratchpad/stage_build/orc_pass2_ch/files:/stage/files:ro -v /private/tmp/claude-501/-Users-manassakthivel-Desktop-SBGFINAL/0a93c06e-acc7-4df7-acfd-1104ba38d927/scratchpad/stage_build/orc_pass2_ch/out:/out:rw -e PYTHONDONTWRITEBYTECODE=1 localhost/sbg-repro:local",
+   "name": "pass2_ch"
+  }
+ ],
+ "n_programs_with_live_base": 59,
+ "n_programs_base_unusable": 1,
+ "label_counts": {
+  "S1:CHANGED": 280,
+  "S1:EQUIVALENT": 280,
+  "S2:CHANGED": 46,
+  "S2:EQUIVALENT": 52
+ },
+ "elapsed_s": 29280.4
+}

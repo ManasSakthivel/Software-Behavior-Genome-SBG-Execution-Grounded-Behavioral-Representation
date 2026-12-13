@@ -1,0 +1,138 @@
+{
+ "artifact": "P4_MDE",
+ "status": "DESIGN-ONLY APPROXIMATION (no score on the independent set used)",
+ "n_programs_with_matched_sets": 56,
+ "n_matched_sets": 280,
+ "v10_n_programs": 19,
+ "scale_factor_sqrt_19_over_K": 0.5825,
+ "source_artifact": "artifacts/paper_evidence/V10_INDEPENDENT_EVALUATION.json",
+ "h1_note": "H1 MDE is the distance above 0.5; V10 observed sbg_v5 AUROC and its CI are used only to obtain the bootstrap SE",
+ "results": {
+  "H1_sbg_v5_auroc": {
+   "se_v10": 0.01496,
+   "se_new_scaled": 0.00871,
+   "se_new_if_no_scaling_benefit_x1.0": 0.01496,
+   "alpha_0.05": {
+    "mde_power80": 0.0217,
+    "mde_power90": 0.0255
+   },
+   "alpha_0.05_no_scaling": {
+    "mde_power80": 0.0372,
+    "mde_power90": 0.0438
+   },
+   "alpha_0.05/6_holm_worst_case": {
+    "mde_power80": 0.0282,
+    "mde_power90": 0.032
+   },
+   "alpha_0.05/6_holm_worst_case_no_scaling": {
+    "mde_power80": 0.0484,
+    "mde_power90": 0.055
+   }
+  },
+  "H2_E+V5_minus_E": {
+   "se_v10": 0.01718,
+   "se_new_scaled": 0.01001,
+   "se_new_if_no_scaling_benefit_x1.0": 0.01718,
+   "alpha_0.05": {
+    "mde_power80": 0.028,
+    "mde_power90": 0.0324
+   },
+   "alpha_0.05_no_scaling": {
+    "mde_power80": 0.0481,
+    "mde_power90": 0.0557
+   },
+   "alpha_0.05/6_holm_worst_case": {
+    "mde_power80": 0.0348,
+    "mde_power90": 0.0392
+   },
+   "alpha_0.05/6_holm_worst_case_no_scaling": {
+    "mde_power80": 0.0598,
+    "mde_power90": 0.0673
+   }
+  },
+  "H3_V5_minus_edit_forward": {
+   "se_v10": 0.01648,
+   "se_new_scaled": 0.0096,
+   "se_new_if_no_scaling_benefit_x1.0": 0.01648,
+   "alpha_0.05": {
+    "mde_power80": 0.0269,
+    "mde_power90": 0.0311
+   },
+   "alpha_0.05_no_scaling": {
+    "mde_power80": 0.0462,
+    "mde_power90": 0.0534
+   },
+   "alpha_0.05/6_holm_worst_case": {
+    "mde_power80": 0.0334,
+    "mde_power90": 0.0376
+   },
+   "alpha_0.05/6_holm_worst_case_no_scaling": {
+    "mde_power80": 0.0574,
+    "mde_power90": 0.0646
+   }
+  },
+  "H4_EX+V5_minus_EX": {
+   "se_v10": 0.03495,
+   "se_new_scaled": 0.02036,
+   "se_new_if_no_scaling_benefit_x1.0": 0.03495,
+   "alpha_0.05": {
+    "mde_power80": 0.057,
+    "mde_power90": 0.066
+   },
+   "alpha_0.05_no_scaling": {
+    "mde_power80": 0.0979,
+    "mde_power90": 0.1133
+   },
+   "alpha_0.05/6_holm_worst_case": {
+    "mde_power80": 0.0709,
+    "mde_power90": 0.0798
+   },
+   "alpha_0.05/6_holm_worst_case_no_scaling": {
+    "mde_power80": 0.1216,
+    "mde_power90": 0.137
+   }
+  },
+  "H5_V6_minus_V5": {
+   "se_v10": 0.00145,
+   "se_new_scaled": 0.00085,
+   "se_new_if_no_scaling_benefit_x1.0": 0.00145,
+   "alpha_0.05": {
+    "mde_power80": 0.0024,
+    "mde_power90": 0.0027
+   },
+   "alpha_0.05_no_scaling": {
+    "mde_power80": 0.0041,
+    "mde_power90": 0.0047
+   },
+   "alpha_0.05/6_holm_worst_case": {
+    "mde_power80": 0.0029,
+    "mde_power90": 0.0033
+   },
+   "alpha_0.05/6_holm_worst_case_no_scaling": {
+    "mde_power80": 0.0051,
+    "mde_power90": 0.0057
+   }
+  },
+  "H6_EX+V6_minus_EX": {
+   "se_v10": 0.03465,
+   "se_new_scaled": 0.02019,
+   "se_new_if_no_scaling_benefit_x1.0": 0.03465,
+   "alpha_0.05": {
+    "mde_power80": 0.0566,
+    "mde_power90": 0.0654
+   },
+   "alpha_0.05_no_scaling": {
+    "mde_power80": 0.0971,
+    "mde_power90": 0.1123
+   },
+   "alpha_0.05/6_holm_worst_case": {
+    "mde_power80": 0.0702,
+    "mde_power90": 0.0791
+   },
+   "alpha_0.05/6_holm_worst_case_no_scaling": {
+    "mde_power80": 0.1206,
+    "mde_power90": 0.1358
+   }
+  }
+ }
+}

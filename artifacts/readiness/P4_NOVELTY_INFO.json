@@ -1,0 +1,249 @@
+{
+ "artifact": "P4_NOVELTY_INFO",
+ "status": "INFORMATIONAL (not a selection rule)",
+ "tokenizer": "benchmark/scripts/validate_fresh_program._tokenize",
+ "n_programs": 58,
+ "summary": {
+  "n": 58,
+  "min": 0.0241,
+  "q25": 0.0556,
+  "median": 0.0676,
+  "q75": 0.0909,
+  "max": 0.2642
+ },
+ "n_above_0.10": 10,
+ "per_program": {
+  "keon__algorithms_array_max_ones_index": {
+   "max_jaccard": 0.0556,
+   "against": "fresh_programs/str_min_window_substr.py"
+  },
+  "keon__algorithms_backtracking_generate_abbreviations": {
+   "max_jaccard": 0.0476,
+   "against": "fresh_programs/ds_sparse_table.py"
+  },
+  "keon__algorithms_bit_manipulation_add_bitwise_operator": {
+   "max_jaccard": 0.0678,
+   "against": "fresh_programs/ds_two_sum.py"
+  },
+  "keon__algorithms_bit_manipulation_single_number3": {
+   "max_jaccard": 0.0938,
+   "against": "fresh_programs/ds_two_sum.py"
+  },
+  "keon__algorithms_compression_lzw_compression": {
+   "max_jaccard": 0.0719,
+   "against": "base_programs/str_run_length_encode.py"
+  },
+  "keon__algorithms_data_structures_kd_tree": {
+   "max_jaccard": 0.0603,
+   "against": "base_programs/graph_dijkstra.py"
+  },
+  "keon__algorithms_dynamic_programming_egg_drop": {
+   "max_jaccard": 0.0645,
+   "against": "fresh_programs/graph_mst_kruskal.py"
+  },
+  "keon__algorithms_graph_cycle_detection": {
+   "max_jaccard": 0.1642,
+   "against": "fresh_programs/graph_cycle_detection_dfs.py"
+  },
+  "keon__algorithms_graph_shortest_distance_from_all_buildings": {
+   "max_jaccard": 0.0796,
+   "against": "base_programs/graph_bfs_shortest_path.py"
+  },
+  "keon__algorithms_heap_sliding_window_max": {
+   "max_jaccard": 0.1875,
+   "against": "fresh_programs/ds_deque_ops.py"
+  },
+  "keon__algorithms_map_is_isomorphic": {
+   "max_jaccard": 0.0652,
+   "against": "fresh_programs/str_interleave_check.py"
+  },
+  "keon__algorithms_map_longest_common_substring": {
+   "max_jaccard": 0.1333,
+   "against": "fresh_programs/str_longest_no_repeat.py"
+  },
+  "keon__algorithms_math_cosine_similarity": {
+   "max_jaccard": 0.0519,
+   "against": "fresh_programs/str_group_anagrams.py"
+  },
+  "keon__algorithms_math_euler_totient": {
+   "max_jaccard": 0.0909,
+   "against": "fresh_programs/math_perfect_numbers.py"
+  },
+  "keon__algorithms_matrix_count_paths": {
+   "max_jaccard": 0.1915,
+   "against": "fresh_programs/math_unique_paths.py"
+  },
+  "keon__algorithms_matrix_sum_sub_squares": {
+   "max_jaccard": 0.0909,
+   "against": "fresh_programs/math_matrix_determinant.py"
+  },
+  "keon__algorithms_queue_max_sliding_window": {
+   "max_jaccard": 0.2642,
+   "against": "fresh_programs/ds_deque_ops.py"
+  },
+  "keon__algorithms_searching_exponential_search": {
+   "max_jaccard": 0.0899,
+   "against": "base_programs/sort_binary_search.py"
+  },
+  "keon__algorithms_sorting_bead_sort": {
+   "max_jaccard": 0.1528,
+   "against": "fresh_programs/sort_gravity_bead.py"
+  },
+  "keon__algorithms_sorting_bitonic_sort": {
+   "max_jaccard": 0.1304,
+   "against": "fresh_programs/sort_bitonic_sort.py"
+  },
+  "keon__algorithms_stack_is_sorted": {
+   "max_jaccard": 0.0494,
+   "against": "base_programs/sort_quicksort.py"
+  },
+  "keon__algorithms_stack_longest_abs_path": {
+   "max_jaccard": 0.0658,
+   "against": "fresh_programs/str_kmp_search.py"
+  },
+  "keon__algorithms_streaming_misra_gries": {
+   "max_jaccard": 0.0781,
+   "against": "fresh_programs/ds_frequency_sort.py"
+  },
+  "keon__algorithms_string_add_binary": {
+   "max_jaccard": 0.0769,
+   "against": "fresh_programs/str_decode_ways.py"
+  },
+  "keon__algorithms_string_alphabet_board_path": {
+   "max_jaccard": 0.098,
+   "against": "fresh_programs/graph_min_cost_path.py"
+  },
+  "talg__bit_manipulation_bitwise_addition_recursive": {
+   "max_jaccard": 0.075,
+   "against": "fresh_programs/math_power_of_two_list.py"
+  },
+  "talg__bit_manipulation_count_1s_brian_kernighan_method": {
+   "max_jaccard": 0.1569,
+   "against": "fresh_programs/math_count_set_bits.py"
+  },
+  "talg__boolean_algebra_nor_gate": {
+   "max_jaccard": 0.0341,
+   "against": "base_programs/err_result_type.py"
+  },
+  "talg__cellular_automata_elementary_cellular_automaton": {
+   "max_jaccard": 0.0541,
+   "against": "fresh_programs/ds_rle_encode.py"
+  },
+  "talg__ciphers_caesar_cipher": {
+   "max_jaccard": 0.0648,
+   "against": "base_programs/str_word_frequency.py"
+  },
+  "talg__ciphers_decrypt_caesar_with_chi_squared": {
+   "max_jaccard": 0.0622,
+   "against": "fresh_programs/str_caesar_cipher.py"
+  },
+  "talg__conversions_base64_to_binary": {
+   "max_jaccard": 0.04,
+   "against": "base_programs/str_run_length_encode.py"
+  },
+  "talg__conversions_convert_number_to_words": {
+   "max_jaccard": 0.0559,
+   "against": "base_programs/sort_radix_sort.py"
+  },
+  "talg__data_compression_burrows_wheeler": {
+   "max_jaccard": 0.057,
+   "against": "base_programs/str_run_length_encode.py"
+  },
+  "talg__data_structures_arrays_merge_sorted": {
+   "max_jaccard": 0.102,
+   "against": "fresh_programs/math_median_two_sorted.py"
+  },
+  "talg__divide_and_conquer_inversions": {
+   "max_jaccard": 0.0909,
+   "against": "base_programs/sort_heapsort.py"
+  },
+  "talg__divide_and_conquer_max_difference_pair": {
+   "max_jaccard": 0.0877,
+   "against": "fresh_programs/math_extended_gcd.py"
+  },
+  "talg__dynamic_programming_abbreviation": {
+   "max_jaccard": 0.0392,
+   "against": "fresh_programs/str_vowel_count.py"
+  },
+  "talg__financial_expected_shortfall": {
+   "max_jaccard": 0.0546,
+   "against": "base_programs/math_statistics.py"
+  },
+  "talg__geodesy_radar_target_calculation": {
+   "max_jaccard": 0.0241,
+   "against": "base_programs/math_statistics.py"
+  },
+  "talg__graphics_butterfly_pattern": {
+   "max_jaccard": 0.0645,
+   "against": "fresh_programs/str_wildcard_match.py"
+  },
+  "talg__graphs_bidirectional_search": {
+   "max_jaccard": 0.1176,
+   "against": "base_programs/graph_bfs_shortest_path.py"
+  },
+  "talg__greedy_methods_best_time_to_buy_and_sell_stock": {
+   "max_jaccard": 0.0462,
+   "against": "fresh_programs/str_compress_spaces.py"
+  },
+  "talg__hashes_fletcher16": {
+   "max_jaccard": 0.067,
+   "against": "base_programs/str_word_frequency.py"
+  },
+  "talg__maths_addition_without_arithmetic": {
+   "max_jaccard": 0.0702,
+   "against": "fresh_programs/sort_cycle_sort.py"
+  },
+  "talg__matrix_nth_fibonacci_using_matrix_exponentiation": {
+   "max_jaccard": 0.0678,
+   "against": "fresh_programs/math_fib_matrix.py"
+  },
+  "talg__other_alternative_list_arrange": {
+   "max_jaccard": 0.0588,
+   "against": "fresh_programs/math_median_two_sorted.py"
+  },
+  "talg__other_h_index": {
+   "max_jaccard": 0.0676,
+   "against": "fresh_programs/math_max_subarray.py"
+  },
+  "talg__physics_faraday_lenz_law": {
+   "max_jaccard": 0.0462,
+   "against": "base_programs/str_run_length_encode.py"
+  },
+  "talg__project_euler_problem_007_sol1": {
+   "max_jaccard": 0.0952,
+   "against": "base_programs/math_prime_sieve.py"
+  },
+  "talg__project_euler_problem_009_sol4": {
+   "max_jaccard": 0.0588,
+   "against": "fresh_programs/math_perfect_numbers.py"
+  },
+  "talg__scheduling_first_come_first_served": {
+   "max_jaccard": 0.0397,
+   "against": "base_programs/sort_topk_select.py"
+  },
+  "talg__scheduling_round_robin": {
+   "max_jaccard": 0.0388,
+   "against": "base_programs/sort_topk_select.py"
+  },
+  "talg__searches_double_linear_search": {
+   "max_jaccard": 0.0488,
+   "against": "fresh_programs/graph_bellman_ford.py"
+  },
+  "talg__searches_exponential_search": {
+   "max_jaccard": 0.0822,
+   "against": "base_programs/sort_binary_search.py"
+  },
+  "talg__sorts_adaptive_merge_sort": {
+   "max_jaccard": 0.0667,
+   "against": "fresh_programs/math_median_two_sorted.py"
+  },
+  "talg__sorts_bead_sort": {
+   "max_jaccard": 0.0732,
+   "against": "fresh_programs/sort_cycle_sort.py"
+  },
+  "talg__strings_alternative_string_arrange": {
+   "max_jaccard": 0.0645,
+   "against": "fresh_programs/str_interleave_check.py"
+  }
+ }
+}
