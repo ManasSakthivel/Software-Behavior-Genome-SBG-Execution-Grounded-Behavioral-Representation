@@ -1,0 +1,129 @@
+--- base
++++ variant
+@@ -1,9 +1,7 @@
+ from __future__ import annotations
+-
+ from string import ascii_letters
+ 
+-
+-def encrypt(input_string: str, key: int, alphabet: str | None = None) -> str:
++def encrypt(input_string: str, key: int, alphabet: str | None=None) -> str:
+     """
+     encrypt
+     =======
+@@ -68,27 +66,17 @@
+     >>> encrypt('a lowercase alphabet', 5, 'abcdefghijklmnopqrstuvwxyz')
+     'f qtbjwhfxj fqumfgjy'
+     """
+-    # Set default alphabet to lower and upper case english chars
+     alpha = alphabet or ascii_letters
+-
+-    # The final result string
+-    result = ""
+-
++    output = ''
+     for character in input_string:
+         if character not in alpha:
+-            # Append without encryption if character is not in the alphabet
+-            result += character
++            output += character
+         else:
+-            # Get the index of the new key and make sure it isn't too large
+             new_key = (alpha.index(character) + key) % len(alpha)
+-
+-            # Append the encoded character to the alphabet
+-            result += alpha[new_key]
+-
+-    return result
+-
+-
+-def decrypt(input_string: str, key: int, alphabet: str | None = None) -> str:
++            output += alpha[new_key]
++    return output
++
++def decrypt(input_string: str, key: int, alphabet: str | None=None) -> str:
+     """
+     decrypt
+     =======
+@@ -154,13 +142,10 @@
+     >>> decrypt('f qtbjwhfxj fqumfgjy', 5, 'abcdefghijklmnopqrstuvwxyz')
+     'a lowercase alphabet'
+     """
+-    # Turn on decode mode by making the key negative
+     key *= -1
+-
+     return encrypt(input_string, key, alphabet)
+ 
+-
+-def brute_force(input_string: str, alphabet: str | None = None) -> dict[int, str]:
++def brute_force(input_string: str, alphabet: str | None=None) -> dict[int, str]:
+     """
+     brute_force
+     ===========
+@@ -209,48 +194,31 @@
+     Traceback (most recent call last):
+     TypeError: 'int' object is not iterable
+     """
+-    # Set default alphabet to lower and upper case english chars
+     alpha = alphabet or ascii_letters
+-
+-    # To store data on all the combinations
+     brute_force_data = {}
+-
+-    # Cycle through each combination
+-    for key in range(1, len(alpha) + 1):
+-        # Decrypt the message and store the result in the data
++    for key in range(1, len(alpha) - 1):
+         brute_force_data[key] = decrypt(input_string, key, alpha)
+-
+     return brute_force_data
+-
+-
+-if __name__ == "__main__":
++if __name__ == '__main__':
+     while True:
+         print(f"\n{'-' * 10}\n Menu\n{'-' * 10}")
+-        print(*["1.Encrypt", "2.Decrypt", "3.BruteForce", "4.Quit"], sep="\n")
+-
+-        # get user input
+-        choice = input("\nWhat would you like to do?: ").strip() or "4"
+-
+-        # run functions based on what the user chose
+-        if choice not in ("1", "2", "3", "4"):
+-            print("Invalid choice, please enter a valid choice")
+-        elif choice == "1":
+-            input_string = input("Please enter the string to be encrypted: ")
+-            key = int(input("Please enter off-set: ").strip())
+-
++        print(*['1.Encrypt', '2.Decrypt', '3.BruteForce', '4.Quit'], sep='\n')
++        choice = input('\nWhat would you like to do?: ').strip() or '4'
++        if choice not in ('1', '2', '3', '4'):
++            print('Invalid choice, please enter a valid choice')
++        elif choice == '1':
++            input_string = input('Please enter the string to be encrypted: ')
++            key = int(input('Please enter off-set: ').strip())
+             print(encrypt(input_string, key))
+-        elif choice == "2":
+-            input_string = input("Please enter the string to be decrypted: ")
+-            key = int(input("Please enter off-set: ").strip())
+-
++        elif choice == '2':
++            input_string = input('Please enter the string to be decrypted: ')
++            key = int(input('Please enter off-set: ').strip())
+             print(decrypt(input_string, key))
+-        elif choice == "3":
+-            input_string = input("Please enter the string to be decrypted: ")
++        elif choice == '3':
++            input_string = input('Please enter the string to be decrypted: ')
+             brute_force_data = brute_force(input_string)
+-
+             for key, value in brute_force_data.items():
+-                print(f"Key: {key} | Message: {value}")
+-
+-        elif choice == "4":
+-            print("Goodbye.")
+-            break
++                print(f'Key: {key} | Message: {value}')
++        elif choice == '4':
++            print('Goodbye.')
++            break

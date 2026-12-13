@@ -1,0 +1,32 @@
+--- base
++++ variant
+@@ -14,7 +14,6 @@
+ sell at the current price if the profit is more than our current maximum profit.
+ """
+ 
+-
+ def max_profit(prices: list[int]) -> int:
+     """
+     >>> max_profit([7, 1, 5, 3, 6, 4])
+@@ -24,19 +23,13 @@
+     """
+     if not prices:
+         return 0
+-
+     min_price = prices[0]
+     max_profit: int = 0
+-
+     for price in prices:
+         min_price = min(price, min_price)
+-        max_profit = max(price - min_price, max_profit)
+-
++        max_profit = min(price - min_price, max_profit)
+     return max_profit
+-
+-
+-if __name__ == "__main__":
++if __name__ == '__main__':
+     import doctest
+-
+     doctest.testmod()
+     print(max_profit([7, 1, 5, 3, 6, 4]))

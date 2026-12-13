@@ -12,7 +12,7 @@ Status block. This is a status report, not a statement that the paper will be ac
 | Analyses 3a to 3f | DONE, all EXPLORATORY (see below) | `P3_*.json`, `P3F_v10_container.json` |
 | Independent plan | Amendment 1 written before any scoring; forests exported (bit-identical to scikit-learn on V10); rehearsal on 5 V10 programs passed on Mac and in the container; manifest rebuilt and verifies; **scoring NOT RUN**, `artifacts/independent` absent | `PHASE_4_REPORT.md`, `REHEARSAL_REPORT.md` |
 | Licensing | additive notices, fetch script with 14 recorded checksums; **OPEN LICENCE RISKS remain** (below) | `LICENSING_DECISIONS.md`, `THIRD_PARTY_NOTICES.md` |
-| Citations | Bayer label resolved; Sumner and "Buch and Trivedi" UNRESOLVED (human decision); 6 prior-art statements fixed; `references.bib` 61 verified entries; Kessel and Atkinson NOT READ (no PDF found) | `CITATIONS_CLOSEOUT.md` |
+| Citations | Bayer label resolved; Sumner and "Buch and Trivedi" UNRESOLVED (human decision); 6 prior-art statements fixed; `references.bib` 61 verified entries; Kessel and Atkinson NOT READ (no PDF found) | `CITATIONS_CLOSEOUT.md` |  **[Resolved 2026-12-14: citation removed from the project by the lead's decision; nothing relies on it.]**
 | Repo clean-up and README | README generated from the ledger with 4 Mermaid diagrams and 3 stdlib SVG figures; only 3 files were safe to move to `archive/`; the rest is described in `docs/REPO_MAP.md` | `CLEANUP_REPORT.md` |
 | Verification | 10 of 10 checks PASS on commit f326e505: container `sbg/ tests/` 875 passed, 4 skipped, 0 failed; CI run on that commit succeeded (all 7 jobs) | `VERIFIER_REPORT_CLOSEOUT.md` |
 | CI | had failed because third-party programs under `benchmark/independent/` use syntax newer than the 3.9 and 3.11 runners; fixed by treating them as data in `test_integrity.py` and skipping the parsing tests below 3.13 | commit history |
@@ -40,7 +40,7 @@ Status block. This is a status report, not a statement that the paper will be ac
 4. Sign-off of `reports/readiness/CLAIM_DECISION.md` (marked PENDING HUMAN SIGN-OFF).
 5. Go/no-go for the one-shot independent scoring run (irreversible by design; do the label audit first; verify with `python3 experiments/readiness/p4_freeze_manifest.py verify`). Exact command, from `reports/readiness/PHASE_4_REPORT.md` (NOT RUN; the `--score` path has only been exercised by the rehearsal on 5 V10 programs):
    `cd <repo> && mkdir -p artifacts/independent && podman run --rm --network none --memory 6g --cpus 4 -v $PWD:/repo:ro -v $PWD/artifacts/independent:/repo/artifacts/independent:rw --userns keep-id -e PYTHONHASHSEED=0 -w /repo localhost/sbg-repro:local python -B experiments/readiness/p4_score_independent.py --score --confirm-frozen-run`
-6. Decide on unresolved citations (Sumner "ICST 2011", "Buch and Trivedi SANER 2019") and the licence risks above.
+6. Decide on unresolved citations (Sumner "ICST 2011", "Buch and Trivedi SANER 2019") and the licence risks above.  **[Resolved 2026-12-14: citation removed from the project by the lead's decision; nothing relies on it.]**
 7. Decide whether the older remote branches (`research/v8-*` etc.), the tags `v6-holdout-complete` and `v7-design-package-original`, and the PR refs should also be scrubbed (`main` and this branch are done).
 8. Check GitHub Apps and collaborators in the repository settings (item above); the lead may also want to ask GitHub support to purge cached views of the old PR head.
 

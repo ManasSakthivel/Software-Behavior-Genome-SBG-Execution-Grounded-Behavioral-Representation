@@ -1,0 +1,31 @@
+--- base
++++ variant
+@@ -11,9 +11,7 @@
+     Time:  O(n)
+     Space: O(d) where d is the maximum depth
+ """
+-
+ from __future__ import annotations
+-
+ 
+ def length_longest_path(input_str: str) -> int:
+     """Find the length of the longest absolute path to a file.
+@@ -32,13 +30,13 @@
+     current_length = 0
+     max_length = 0
+     stack: list[int] = []
+-    for segment in input_str.split("\n"):
+-        depth = segment.count("\t")
++    for segment in input_str.split('\n'):
++        depth = segment.count('\t')
+         while len(stack) > depth:
+             current_length -= stack.pop()
+-        name_length = len(segment.strip("\t")) + 1
++        name_length = len(segment.strip('\t')) + 1
+         stack.append(name_length)
+         current_length += stack[-1]
+-        if "." in segment:
+-            max_length = max(max_length, current_length - 1)
++        if '.' in segment:
++            max_length = min(max_length, current_length - 1)
+     return max_length

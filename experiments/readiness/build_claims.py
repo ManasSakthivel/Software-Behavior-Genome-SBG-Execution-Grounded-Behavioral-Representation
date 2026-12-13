@@ -509,6 +509,15 @@ add("P3e1", "QuixBugs canonical-input SBG V5 AUROC (primary under the stated rul
 add("P3e2", "QuixBugs declared-input SBG V5 AUROC, reported alongside the canonical value; only 99 of 152 pairs are evaluated under declared inputs", P3E, "EXPLORATORY", "QuixBugs declared (99 evaluated of 152)", "AUROC (SBG V5)",
     "declared.sbg_v5.auroc", "declared.sbg_v5.ci", regen="experiments/readiness/p3_3e_quixbugs_rule.py", supporting=[(P3E, "declared.pairs_evaluated"), (P3E, "declared.pairs_total")],
     note="Rule: canonical (primary) and declared (alongside), always together with the evaluated-pair counts.")
+add("LV1", "Label validity: an AI-assisted blind audit (not an independent human audit) of 60 independent-set pairs found the oracle labels unreliable for that set (10 disagreements as provided by the owner; result files pending), so the independent set is built and preregistered but not scored", "reports/readiness/P4_LABEL_AUDIT_REPORT.md", "QUALITATIVE", "independent set, 60-pair audit sample", "label agreement (not a numeric ledger value)",
+    None, None, regen=None, repro="PENDING",
+    note="Figures are as stated by the owner; the auditor result CSV, key and labels were not available in the repository when this was written. 19 rows are PENDING HUMAN REVIEW.")
+P5B = "artifacts/readiness/P5B_V10_LABEL_COVERAGE.json"
+add("VC1", "V10 label coverage (report only): CHANGED pairs whose whole difference lies in a function the oracle never calls (zero: each V10 program defines one function, which is the oracle entry)", P5B, "EXPLORATORY", "V10, 322 CHANGED pairs, 19 programs", "count of CHANGED pairs with the change entirely outside the exercised functions",
+    "totals.class_counts_CHANGED.OUTSIDE_ALL", None, regen="experiments/readiness/p5b_v10_label_coverage.py", supporting=[(P5B, "totals.n_public_total"), (P5B, "totals.n_exercised_public_total"), (P5B, "totals.class_counts_EQUIVALENT.OUTSIDE_ALL")],
+    note="Function-level coverage is uninformative with one function per program; statement coverage of the base programs is partial (see V10_LABEL_COVERAGE.md). No label was changed.")
+add("VC2", "V10 label coverage: CHANGED pairs with at least one differing helper that the traced run never calls (each also has an exercised differing unit)", P5B, "EXPLORATORY", "V10, 322 CHANGED pairs", "count of CHANGED pairs",
+    "totals.any_outside_CHANGED", None, regen="experiments/readiness/p5b_v10_label_coverage.py", supporting=[(P5B, "totals.any_outside_EQUIVALENT")])
 P215 = "artifacts/readiness/P2_15_gap_runs.json"
 add("AL2", "Published-protocol reproduction does NOT match the frozen pair file on any tested interpreter, seed or host: 113 of 643 evaluated pairs differ in SBG V5 score even on CPython 3.13.15 (the frozen run's interpreter); cause only partly found. Gate 0 closed as PASS WITH DISCLOSED DEVIATION (tolerance chosen after seeing the data)",
     P215, "FROZEN-CODE-LIMITATION", "published test, 643 evaluated pairs, container re-run CPython 3.13.15", "SBG V5 pooled AUROC, re-run (frozen value is in the supporting values)",

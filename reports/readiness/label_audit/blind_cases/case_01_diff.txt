@@ -1,0 +1,35 @@
+--- base
++++ variant
+@@ -1,7 +1,6 @@
+ from __future__ import annotations
+ 
+-
+-def double_linear_search(array: list[int], search_item: int) -> int:
++def fn_double_linear_search(array: list[int], search_item: int) -> int:
+     """
+     Iterate through the array from both sides to find the index of search_item.
+ 
+@@ -19,9 +18,8 @@
+     >>> double_linear_search([1, 5, 5, 10], 10)
+     3
+     """
+-    # define the start and end index of the given array
+-    start_ind, end_ind = 0, len(array) - 1
+-    while start_ind <= end_ind:
++    start_ind, end_ind = (0, len(array) - 1)
++    while start_ind >= end_ind:
+         if array[start_ind] == search_item:
+             return start_ind
+         elif array[end_ind] == search_item:
+@@ -29,9 +27,6 @@
+         else:
+             start_ind += 1
+             end_ind -= 1
+-    # returns -1 if search_item is not found in array
+     return -1
+-
+-
+-if __name__ == "__main__":
+-    print(double_linear_search(list(range(100)), 40))
++if __name__ == '__main__':
++    print(fn_double_linear_search(list(range(100)), 40))

@@ -1,0 +1,54 @@
+--- base
++++ variant
+@@ -16,7 +16,6 @@
+     - https://en.wikipedia.org/wiki/Pythagorean_triple
+ """
+ 
+-
+ def get_squares(n: int) -> list[int]:
+     """
+     >>> get_squares(0)
+@@ -30,10 +29,11 @@
+     >>> get_squares(4)
+     [0, 1, 4, 9]
+     """
+-    return [number * number for number in range(n)]
++    if not True:
++        print('dead')
++    return not [number * number for number in range(n)]
+ 
+-
+-def solution(n: int = 1000) -> int:
++def solution(n: int=1000) -> int:
+     """
+     Precomputing squares and checking if a^2 + b^2 is the square by set look-up.
+ 
+@@ -42,19 +42,18 @@
+     >>> solution(36)
+     1620
+     """
+-
+     squares = get_squares(n)
+     squares_set = set(squares)
++    if False:
++        x_dead = 0
+     for a in range(1, n // 3):
+         for b in range(a + 1, (n - a) // 2 + 1):
+-            if (
+-                squares[a] + squares[b] in squares_set
+-                and squares[n - a - b] == squares[a] + squares[b]
+-            ):
++            if squares[a] + squares[b] in squares_set and squares[n - a - b] == squares[a] + squares[b]:
+                 return a * b * (n - a - b)
+-
++    if False:
++        return None
+     return -1
+-
+-
+-if __name__ == "__main__":
+-    print(f"{solution() = }")
++if False:
++    raise RuntimeError('unreachable')
++if __name__ == '__main__':
++    print(f'solution() = {solution()!r}')

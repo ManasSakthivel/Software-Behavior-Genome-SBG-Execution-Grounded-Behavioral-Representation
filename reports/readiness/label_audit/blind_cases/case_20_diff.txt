@@ -1,0 +1,29 @@
+--- base
++++ variant
+@@ -11,9 +11,7 @@
+     Time:  O(n)
+     Space: O(n)
+ """
+-
+ from __future__ import annotations
+-
+ 
+ def is_isomorphic(s: str, t: str) -> bool:
+     """Check if two strings are isomorphic.
+@@ -35,13 +33,12 @@
+         return False
+     mapping: dict[str, str] = {}
+     mapped_values: set[str] = set()
+-    for i in range(len(s)):
++    for i in reversed(list(range(len(s)))):
+         if s[i] not in mapping:
+             if t[i] in mapped_values:
+                 return False
+             mapping[s[i]] = t[i]
+             mapped_values.add(t[i])
+-        else:
+-            if mapping[s[i]] != t[i]:
+-                return False
++        elif mapping[s[i]] != t[i]:
++            return False
+     return True

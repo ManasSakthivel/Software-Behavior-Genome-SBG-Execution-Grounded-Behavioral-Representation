@@ -1,0 +1,42 @@
+--- base
++++ variant
+@@ -42,19 +42,15 @@
+         ValueError: nums = [1, -1] is not sorted
+     """
+     for nums in (nums1, nums2):
+-        if list(nums) != sorted(nums):
+-            msg = f"{nums = } is not sorted"
++        if nums != sorted(nums):
++            msg = f'nums = {nums!r} is not sorted'
+             raise ValueError(msg)
+-    # If one array is empty, simply return the other.
+     if not nums1:
+         return nums2
+     if not nums2:
+         return nums1
+-
+-    # Two-pointer approach to merge both sorted arrays.
+-    i, j = 0, 0
++    i, j = (0, 0)
+     merged = []
+-
+     while i < len(nums1) and j < len(nums2):
+         if nums1[i] <= nums2[j]:
+             merged.append(nums1[i])
+@@ -62,15 +58,9 @@
+         else:
+             merged.append(nums2[j])
+             j += 1
+-
+-    # Append remaining elements if any.
+     merged.extend(nums1[i:])
+     merged.extend(nums2[j:])
+-
+     return merged
+-
+-
+-if __name__ == "__main__":
++if __name__ == '__main__':
+     import doctest
+-
+     doctest.testmod()

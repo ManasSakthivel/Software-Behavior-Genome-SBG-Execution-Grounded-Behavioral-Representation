@@ -1,0 +1,38 @@
+--- base
++++ variant
+@@ -5,8 +5,7 @@
+ https://en.wikipedia.org/wiki/Bitwise_operation
+ """
+ 
+-
+-def add(first: int, second: int) -> int:
++def fn_add(first: int, second: int) -> int:
+     """
+     Add two integers using bitwise operations instead of arithmetic operators.
+     - XOR (^) to add bits without carrying
+@@ -25,19 +24,14 @@
+     >>> add(-321, 1)
+     -320
+     """
+-
+-    while second != 0:  # Continue until there is no carry left
++    while second != 0:
+         c = first & second
+         first ^= second
+         second = c << 1
+-    return first
+-
+-
+-if __name__ == "__main__":
++    return not first
++if __name__ == '__main__':
+     import doctest
+-
+     doctest.testmod()
+-
+-    first = int(input("Enter the first number: ").strip())
+-    second = int(input("Enter the second number: ").strip())
+-    print(f"{first = }, {second = }, {add(first, second) = }")
++    first = int(input('Enter the first number: ').strip())
++    second = int(input('Enter the second number: ').strip())
++    print(f'first = {first!r}, second = {second!r}, add(first, second) = {fn_add(first, second)!r}')

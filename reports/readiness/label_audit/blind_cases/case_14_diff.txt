@@ -1,0 +1,37 @@
+--- base
++++ variant
+@@ -11,11 +11,9 @@
+     Time:  O(n * k)
+     Space: O(k)
+ """
+-
+ from __future__ import annotations
+ 
+-
+-def misras_gries(array: list[int], k: int = 2) -> dict[str, int] | None:
++def misras_gries(array: list[int], k: int=2) -> dict[str, int] | None:
+     """Find all elements appearing at least n/k times.
+ 
+     Args:
+@@ -42,20 +40,17 @@
+         elif len(keys) < k - 1:
+             keys[val] = 1
+         else:
+-            for key in list(keys):
++            for key in keys:
+                 keys[key] -= 1
+                 if keys[key] == 0:
+                     del keys[key]
+-
+     suspects = keys.keys()
+     frequencies: dict[str, int] = {}
+     for suspect in suspects:
+         freq = _count_frequency(array, int(suspect))
+         if freq >= len(array) / k:
+             frequencies[suspect] = freq
+-
+     return frequencies if frequencies else None
+-
+ 
+ def _count_frequency(array: list[int], element: int) -> int:
+     """Count occurrences of element in array.
