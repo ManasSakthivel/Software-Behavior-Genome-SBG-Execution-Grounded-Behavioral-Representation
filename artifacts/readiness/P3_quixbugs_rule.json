@@ -1,0 +1,114 @@
+{
+ "label": "primary QuixBugs result (canonical) + secondary declared; frozen files, no tuning",
+ "rule": "The canonical-input AUROC (0.388) is the primary QuixBugs result; the declared-input AUROC (0.7022) is always reported alongside it, with its evaluated-pair count (99 of 152).",
+ "canonical": {
+  "file": "artifacts/final/pairs_quixbugs_canonical_output_free_v7.jsonl",
+  "pairs_total": 152,
+  "pairs_evaluated": 152,
+  "pairs_not_evaluated": 0,
+  "not_evaluated_by_kind": {},
+  "n_changed_evaluated": 40,
+  "n_equivalent_evaluated": 112,
+  "n_programs_evaluated": 40,
+  "sbg_v5": {
+   "auroc": 0.387723,
+   "ci": [
+    0.284659,
+    0.503378
+   ]
+  },
+  "call_count": {
+   "auroc": 0.55,
+   "ci": [
+    0.5125,
+    0.6
+   ]
+  },
+  "exception_fraction": {
+   "auroc": 0.516518,
+   "ci": [
+    0.481982,
+    0.554891
+   ]
+  },
+  "coverage_size": {
+   "auroc": 0.422433,
+   "ci": [
+    0.362385,
+    0.489886
+   ]
+  },
+  "static_ast": {
+   "auroc": 0.49029,
+   "ci": [
+    0.427928,
+    0.548996
+   ]
+  },
+  "static_token": {
+   "auroc": 0.209487,
+   "ci": [
+    0.150558,
+    0.268519
+   ]
+  }
+ },
+ "declared": {
+  "file": "artifacts/final/pairs_quixbugs_declared_output_free_v7.jsonl",
+  "pairs_total": 152,
+  "pairs_evaluated": 99,
+  "pairs_not_evaluated": 53,
+  "not_evaluated_by_kind": {
+   "real_bug": 16,
+   "sp_negative:SP-1": 11,
+   "sp_negative:SP-2": 13,
+   "sp_negative:SP-3": 10,
+   "sp_negative:SP-6": 3
+  },
+  "n_changed_evaluated": 24,
+  "n_equivalent_evaluated": 75,
+  "n_programs_evaluated": 28,
+  "sbg_v5": {
+   "auroc": 0.702222,
+   "ci": [
+    0.583636,
+    0.816576
+   ]
+  },
+  "call_count": {
+   "auroc": 0.645,
+   "ci": [
+    0.56162,
+    0.735467
+   ]
+  },
+  "exception_fraction": {
+   "auroc": 0.577778,
+   "ci": [
+    0.508636,
+    0.666667
+   ]
+  },
+  "coverage_size": {
+   "auroc": 0.396389,
+   "ci": [
+    0.328882,
+    0.465556
+   ]
+  },
+  "static_ast": {
+   "auroc": 0.462222,
+   "ci": [
+    0.391234,
+    0.530909
+   ]
+  },
+  "static_token": {
+   "auroc": 0.181944,
+   "ci": [
+    0.106216,
+    0.260845
+   ]
+  }
+ }
+}

@@ -1,6 +1,6 @@
 # Licences and provenance of third-party assets (Phase 7 draft)
 
-Status: DRAFT for the lead. Written from files in the repository only. Where the repository does not contain a licence text or a provenance record, the entry is UNKNOWN. UNKNOWN is a finding, not a gap to be filled by memory. No licence below was looked up on the web; entries marked "(per repo README)" repeat a claim made inside the repository and were not independently re-verified by this document.
+Status: DRAFT for the lead; a post-close-out status table (section 4) was added 2026-12-14, see `LICENSING_DECISIONS.md`. Written from files in the repository only. Where the repository does not contain a licence text or a provenance record, the entry is UNKNOWN. UNKNOWN is a finding, not a gap to be filled by memory. No licence below was looked up on the web; entries marked "(per repo README)" repeat a claim made inside the repository and were not independently re-verified by this document.
 
 Repo-level licence: MIT, "Copyright (c) 2025 Manas Sakthivel" (`LICENSE`); `CITATION.cff` declares `license: MIT` (consistent).
 
@@ -47,3 +47,30 @@ Repo-level licence: MIT, "Copyright (c) 2025 Manas Sakthivel" (`LICENSE`); `CITA
 | T7 | Decide to exclude Bugs.jar and Codeflaws reports from any release, or establish unit provenance and licences and rewrite the wording | Provenance unknown; forbidden wording |
 | T8 | Review image-layer licences before publishing any container image | UNKNOWN in repo |
 | T9 | Update the `CITATION.cff` message (stale archived-report pointer) | Lead owns the file decision |
+
+## 4. Status per asset after the licensing close-out (2026-12-14)
+
+Decisions and open items: `reports/readiness/LICENSING_DECISIONS.md` (L = decision, R = OPEN LICENCE RISK). Notices: `THIRD_PARTY_NOTICES.md`, `NOTICE.md`, `external/bugsinpy/NOTICE.md`. Upstream licence texts and checksums: `external/licenses/`.
+
+| # | Status now | Remaining |
+|---|---|---|
+| 1 | MIT text kept; listed in THIRD_PARTY_NOTICES section 2. RESOLVED | none |
+| 2 | Same. RESOLVED | none |
+| 3 | UNCHANGED, listed as repo-authored pending confirmation (THIRD_PARTY_NOTICES section 4) | OPEN R4 (T4) |
+| 4 | PARTLY RESOLVED: 49 non-GPL units now have upstream licence texts in `external/licenses/` and a NOTICE; matplotlib and tqdm texts read (L4). 6 ansible units: GPL-3.0 text and NOTICE added, labelled third-party aggregate, but still inside the MIT tree | OPEN R1 (GPL placement), R2 (headers frozen) |
+| 5 | UNCHANGED (catalogue not vendored; cite by URL and commit) | T3 catalogue licence unread |
+| 6 | UNCHANGED, treated as repo-authored pending author confirmation | OPEN R3 (T5) |
+| 7 | UNCHANGED (self-declared headers) | none beyond THREATS T-1 |
+| 8 | UNCHANGED, UNKNOWN provenance, cannot be removed (frozen references) | OPEN R3 (T5) |
+| 9 | UNCHANGED (self-declared synthetic) | none |
+| 10 | Derivatives; notices for QuixBugs and BugsInPy derivatives covered in THIRD_PARTY_NOTICES | none |
+| 11 | UNCHANGED (no data in repo) | OPEN R6 (T6) |
+| 12 | UNCHANGED (no units in repo) | OPEN R6 (T7) |
+| 13 | UNCHANGED (not redistributed) | none |
+| 14 | UNCHANGED, repo MIT | OPEN R4 (T4) |
+| 15 | UNCHANGED (not vendored) | none |
+| 16 | UNCHANGED (not published) | T8 |
+| 17 | UNCHANGED | none |
+| new | `benchmark/independent/base/` (60 files) from TheAlgorithms/Python (34, MIT) and keon/algorithms (26, MIT), recorded in `benchmark/independent/PROVENANCE.csv`: MIT texts in `external/licenses/independent_*`, notice in THIRD_PARTY_NOTICES section 3 | OPEN R5 (no in-tree notice possible under freeze) |
+
+To-do status: T1 done (texts supplied, headers not edited); T2 partly done (labelled, not moved: R1); T3 matplotlib and tqdm done, catalogue open; T4, T5, T6, T7, T8 open; T9 done (`CITATION.cff` message updated; author unchanged; no DOI).

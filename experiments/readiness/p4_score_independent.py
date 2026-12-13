@@ -8,11 +8,18 @@ THE FROZEN SCORING RUN IS SINGLE-USE AND IS NOT TO BE RUN BY ANYONE EXCEPT THE L
                          evaluation code path is executed on the already-frozen V10 scores and compared with
                          artifacts/paper_evidence/V10_INDEPENDENT_EVALUATION.json.  Writes artifacts/readiness/P4_harness_dryrun_v10.json.
   --verify-manifest      verify benchmark/independent/FREEZE_MANIFEST.json (exit 1 on mismatch).
+  --rehearsal            runs the FULL --score pipeline (same code path: tracing workers, scoring, evaluation, extras, run record) on a fixture of 5 V10
+                         programs (benchmark/independent/REHEARSAL_FIXTURE.json), writing ONLY into a separate directory
+                         (default artifacts/readiness/rehearsal/run).  It cannot write into artifacts/independent (every write is guarded).
+                         The numbers it produces are NOT results (V10 is same-author data already analysed).
+  --write-fixture        one-off: writes REHEARSAL_FIXTURE.json from the stated rule (refuses to overwrite).
   --score --confirm-frozen-run
                          verify the manifest (REFUSES on any mismatch), then trace/score every pair of benchmark/independent/pairs.jsonl with the
                          frozen extraction (output_free_v8 protocol, V5 + experimental V6 arms on the same traces, as score_v6_experimental.py),
                          write artifacts/independent/pairs_independent_v6exp.jsonl and artifacts/independent/INDEPENDENT_EVALUATION.json
-                         (same output schema as evaluate_v10.py plus the pre-registered additions), then RUN_RECORD.json.  Refuses to overwrite.
+                         (same output schema as evaluate_v10.py plus the pre-registered additions and the Amendment-1 comparators), then RUN_RECORD.json.  Refuses to overwrite.
+                         CRASH RULE: if it fails before any file is written into artifacts/independent, fix and rerun is allowed and must be logged; if any
+                         file was written, no rerun is allowed and the partial output is reported as is (RUN_ERROR.json is then written next to it).
                          Programs are executed by the tracer, therefore the run must happen inside the container (--allow-host to override).
 
 Single command for the frozen run (see reports/readiness/PHASE_4_REPORT.md):
@@ -33,6 +40,7 @@ import random
 import re
 import subprocess
 import sys
+import traceback
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
@@ -44,12 +52,16 @@ from edit_size_analysis import _edit_size                                       
 from static_baselines import token_multiset, ast_multiset, multiset_distance              # noqa: E402
 from sbg.statistics import auroc, cluster_permutation_p, holm_bonferroni                  # noqa: E402
 import p4_freeze_manifest as fm                                                           # noqa: E402
+import p4_forest_predict as fp                                                            # noqa: E402
 
 IND = REPO / "benchmark" / "independent"
 OUTDIR = REPO / "artifacts" / "independent"
-SCORED = OUTDIR / "pairs_independent_v6exp.jsonl"
-EVAL_OUT = OUTDIR / "INDEPENDENT_EVALUATION.json"
-RUN_RECORD = OUTDIR / "RUN_RECORD.json"
+FROZEN_OUTDIR = OUTDIR                              # the only directory the frozen run may write; rehearsal must never touch it
+FOREST = IND / "FOREST_RF.json"
+FIXTURE = IND / "REHEARSAL_FIXTURE.json"
+REHEARSAL_DEFAULT = REPO / "artifacts" / "readiness" / "rehearsal" / "run"
+V10_POSTHOC = REPO / "artifacts" / "paper_evidence" / "V10_POSTHOC_SUPPLEMENT.json"
+P21 = REPO / "artifacts" / "readiness" / "P2_1_baselines.json"
 MODELS = REPO / "artifacts" / "final" / "V10_MODELS_FROZEN.json"
 V10_META = REPO / "benchmark" / "datasets" / "v10_independent" / "pairs_test.jsonl"
 V10_SCORED = REPO / "artifacts" / "final" / "pairs_v10_test_v6exp.jsonl"
@@ -97,7 +109,11 @@ def tie_report(pop, pred):
 # ---------------------------------------------------------------------------------------------------------------------
 # evaluation (evaluate_v10.stage_run logic, parameterised by population)
 # ---------------------------------------------------------------------------------------------------------------------
-def build_rows(meta, scored):
+def load_forest():
+    return json.loads(FOREST.read_text())
+
+
+def build_rows(meta, scored, forest=None):
     rows, cache = [], {}
     for pid, m in meta.items():
         r = scored.get(pid)
@@ -113,6 +129,13 @@ def build_rows(meta, scored):
                 cache[pth] = (token_multiset(src), ast_multiset(src))
         sc["static_token"] = multiset_distance(cache[m["base_path"]][0], cache[m["variant_path"]][0])
         sc["static_ast"] = multiset_distance(cache[m["base_path"]][1], cache[m["variant_path"]][1])
+        if forest is not None:                                 # Amendment 1 (c): pure-Python tuned random forests (development-only fit)
+            for n, fo in forest["forests"].items():
+                sc[n] = fp.forest_p1(fo, [sc[k] for k in fo["feature_order_csv"].split(",")])
+        th = r.get("trace_hash")                               # Amendment 1 (b): trace-hash inequality (binary)
+        if th is not None:
+            sc["trace_hash_differs"] = float(th["base"]["raw"] != th["variant"]["raw"])
+            sc["trace_hash_alpha_differs"] = float(th["base"]["alpha"] != th["variant"]["alpha"])
         rows.append({"pair_id": pid, "evaluated": True, "base_id": m["base_id"], "label": int(m["semantic_relation"] == "CHANGED"),
                      "group": m["pair_id"] if m["semantic_relation"] == "EQUIVALENT" else (m.get("matched_pair_id") or m["pair_id"]),
                      "transformation_type": m["transformation_type"], "stratum": m.get("stratum", "S1"), "_edit": int(sc["edit"]), "scores": sc})
@@ -134,13 +157,43 @@ def attach(pop, models):
             r["scores"][f"M_{n}"] = e.lin_score(m, m["features"], r["scores"])
 
 
+def conc_delta(pop, a, b):
+    """Paired matched-set concordance difference conc(a) - conc(b); program-cluster bootstrap (seed 42, 2000), percentile indices as posthoc_v10_supplement.py."""
+    sets = collections.defaultdict(dict)
+    for r in pop:
+        sets[r["group"]][r["label"]] = r
+    def conc(p, s_):
+        return 1.0 if s_[1]["scores"][p] > s_[0]["scores"][p] else .5 if s_[1]["scores"][p] == s_[0]["scores"][p] else 0.0
+    by = collections.defaultdict(list)
+    for s_ in sets.values():
+        if 0 in s_ and 1 in s_:
+            by[s_[1]["base_id"]].append(conc(a, s_) - conc(b, s_))
+    ks, rng, vals = sorted(by), random.Random(SEED), []
+    for _ in range(NBOOT):
+        x = [c for k in (rng.choice(ks) for _ in ks) for c in by[k]]
+        vals.append(sum(x) / len(x))
+    vals.sort()
+    allv = [c for v in by.values() for c in v]
+    return {"delta": round(sum(allv) / len(allv), 6), "ci95": [round(vals[int(.025 * NBOOT)], 6), round(vals[int(.975 * NBOOT) - 1], 6)], "n_matched_sets": len(allv)}
+
+
+def amendment1_block(pop, new):
+    """Amendment 1 (EVALUATION_PLAN_INDEPENDENT.md): co-primary matched-set concordance, trace-hash and tuned-forest comparators. No new Holm test."""
+    cp = ["sbg_v5", "sbg_v6", "edit", "exception_fraction", "M_EX"] + list(new)
+    out = {"co_primary_matched_concordance": {p: e.matched_concordance(pop, p) for p in cp},
+           "paired_concordance_deltas": {"edit_minus_sbg_v5": conc_delta(pop, "edit", "sbg_v5"), **{f"sbg_v5_minus_{k}": conc_delta(pop, "sbg_v5", k) for k in new}},
+           "pooled_auroc_deltas_not_in_holm_family": {f"V5_minus_{k}": e.delta(e.vec(pop, "sbg_v5"), e.vec(pop, k)) for k in new}}
+    return out
+
+
 def evaluate_primary(rows, mf, status, freeze_sha=None, extra_tie_preds=("sbg_v5", "sbg_v6", "edit", "exception_fraction")):
     """Exact re-implementation of experiments/final/evaluate_v10.py stage_run on the matched-complete population."""
     models, thr = mf["models"], mf["thresholds_youden_train"]
     pop = matched_population(rows)
     attach(pop, models)
     y = [r["label"] for r in pop]
-    preds = d4.SINGLE + ["edit_reversed"] + [f"M_{n}" for n in models]
+    new = [k for k in ("RF_X", "RF_EX", "trace_hash_differs", "trace_hash_alpha_differs") if pop and all(k in r["scores"] for r in pop)]
+    preds = d4.SINGLE + ["edit_reversed"] + [f"M_{n}" for n in models] + new
     res = {"artifact": "INDEPENDENT_EVALUATION", "status": status, "freeze_sha256": freeze_sha, "n_pairs_in_dataset": len(rows),
            "n_unevaluated": sum(1 for r in rows if not r["evaluated"]), "n_pairs": len(pop), "n_matched_sets": len(pop) // 2,
            "n_programs": len({r["base_id"] for r in pop}), "n_changed": sum(y), "n_equivalent": len(y) - sum(y),
@@ -170,6 +223,7 @@ def evaluate_primary(rows, mf, status, freeze_sha=None, extra_tie_preds=("sbg_v5
         "EX+V6_minus_EX+V5": ("M_EX+V6", "M_EX+V5")}.items()}
     res["edit_size_exact_stratified"] = {p: dict(zip(("auroc", "n_cross_label_comparisons"), e.strat(pop, p))) for p in ("sbg_v5", "sbg_v6", "edit")}
     res["matched_set_concordance"] = {p: e.matched_concordance(pop, p) for p in ("sbg_v5", "sbg_v6", "edit", "exception_fraction")}
+    res["amendment1_pre_stated"] = amendment1_block(pop, new)
     per = {}
     for p in sorted({r["base_id"] for r in pop}):
         ps_ = [r for r in pop if r["base_id"] == p]
@@ -189,7 +243,7 @@ def evaluate_primary(rows, mf, status, freeze_sha=None, extra_tie_preds=("sbg_v5
     res["equivalent_zero_rate_by_sp_family"] = {k: {"n": len(v), "sbg_v5": round(sum(1 for r in v if r["scores"]["sbg_v5"] == 0) / len(v), 4),
                                                     "median_sbg_v5": sorted(r["scores"]["sbg_v5"] for r in v)[len(v) // 2]} for k, v in sorted(eq.items())}
     # ---- pre-registered additions (EVALUATION_PLAN_INDEPENDENT.md section 8); these do not alter any number above ------------------
-    res["ties_and_exact_zeros"] = {p: tie_report(pop, p) for p in extra_tie_preds}
+    res["ties_and_exact_zeros"] = {p: tie_report(pop, p) for p in tuple(extra_tie_preds) + tuple(new)}
     return res, pop
 
 

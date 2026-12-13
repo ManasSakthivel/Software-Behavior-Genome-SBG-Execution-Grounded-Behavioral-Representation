@@ -1,0 +1,89 @@
+{
+ "label": "EXPLORATORY (bounds, not estimates)",
+ "n_rows": 644,
+ "n_changed_rows": 322,
+ "n_evaluated": 641,
+ "n_headline_population": 638,
+ "dropped": [
+  {
+   "pair_id": "test__math_fib_matrix__sc4+sp2_s0",
+   "base_id": "math_fib_matrix",
+   "relation": "CHANGED",
+   "failure": "nonterminating",
+   "matched_equivalent_partner": "test__math_fib_matrix__sp2_s0",
+   "partner_evaluated": true,
+   "partner_in_headline_population": false,
+   "partner_sbg_v5": 0.019735444
+  },
+  {
+   "pair_id": "test__math_fib_matrix__sc5+sp2_s1",
+   "base_id": "math_fib_matrix",
+   "relation": "CHANGED",
+   "failure": "nonterminating",
+   "matched_equivalent_partner": "test__math_fib_matrix__sp2_s1",
+   "partner_evaluated": true,
+   "partner_in_headline_population": false,
+   "partner_sbg_v5": 0.019735444
+  },
+  {
+   "pair_id": "test__sort_stooge_sort__sc3+sp1_s2",
+   "base_id": "sort_stooge_sort",
+   "relation": "CHANGED",
+   "failure": "nonterminating",
+   "matched_equivalent_partner": "test__sort_stooge_sort__sp1_s2",
+   "partner_evaluated": true,
+   "partner_in_headline_population": false,
+   "partner_sbg_v5": 0.0
+  }
+ ],
+ "min_score_in_population": 0.0,
+ "max_score_in_population": 0.855419277,
+ "headline_638": {
+  "auroc": 0.896768,
+  "ci": [
+   0.862918,
+   0.921553
+  ]
+ },
+ "worst_case_below_all": {
+  "assigned_score_to_3_dropped_CHANGED": -1.0,
+  "n_pairs": 644,
+  "n_changed": 322,
+  "auroc": 0.888691,
+  "ci": [
+   0.856293,
+   0.913757
+  ]
+ },
+ "worst_case_tie_at_0": {
+  "assigned_score_to_3_dropped_CHANGED": 0.0,
+  "n_pairs": 644,
+  "n_changed": 322,
+  "auroc": 0.891642,
+  "ci": [
+   0.85958,
+   0.915366
+  ]
+ },
+ "best_case_above_all": {
+  "assigned_score_to_3_dropped_CHANGED": 2.0,
+  "n_pairs": 644,
+  "n_changed": 322,
+  "auroc": 0.898007,
+  "ci": [
+   0.863835,
+   0.922823
+  ]
+ },
+ "best_case_tie_at_1": {
+  "assigned_score_to_3_dropped_CHANGED": 1.0,
+  "n_pairs": 644,
+  "n_changed": 322,
+  "auroc": 0.898007,
+  "ci": [
+   0.863835,
+   0.922823
+  ]
+ },
+ "note": "All 3 dropped rows are CHANGED (nonterminating variants), so 'dropped EQUIVALENT gets highest score' is vacuous; restoring a dropped CHANGED row also restores its matched EQUIVALENT partner (frozen score used). Worst-case lower CI bound is the figure to quote."
+}
