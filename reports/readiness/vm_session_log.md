@@ -1,6 +1,6 @@
 
 ## Phase 0.5 (container) VM commands
-Host root@<VM-HOST-REDACTED>, key auth (BatchMode). Work dir /root/sbg_work/.
+VM: IBM Z (s390x) Linux VM, 1 vCPU, 1.7 GB RAM, 232 GB disk, Red Hat Enterprise Linux 9.9, Podman 5.8.2; key-based SSH (BatchMode). Work dir /root/sbg_work/.
 | # | Command (abridged) | Exit |
 |---|---|---|
 | 1 | `uname -m; free -m; podman pull --arch s390x docker.io/library/python:3.13-slim` | 0 (s390x, 1731 MB total) |
