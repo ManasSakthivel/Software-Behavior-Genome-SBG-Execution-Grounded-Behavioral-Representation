@@ -54,3 +54,6 @@ timestamps. It is not a claim of an externally verifiable hold-out; see `current
 null or below-chance result, kept in the main tables; EXPLORATORY = analysis run after the frozen result was seen.
 
 **NOT RUN**: the independent-software evaluation is prepared and preregistered but has not been scored; no result exists.
+
+## History note (2026-12-14)
+`main` and `ieee-access-readiness` were rewritten to remove AI-tool trailer lines from commit messages. Commit hashes cited in older documents refer to the pre-rewrite history; `reports/readiness/COMMIT_MAP_MAIN_SCRUB.csv` maps old to new. File contents are unchanged.
