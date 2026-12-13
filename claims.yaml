@@ -2966,6 +2966,229 @@
    "note": ""
   },
   {
+   "id": "P5a",
+   "text": "QuixBugs canonical v7 re-run on the Mac (CPython 3.13.5, loaded machine): SBG V5 AUROC on the re-run's own evaluated set (151 pairs, one fewer than the frozen 152 because of a load-dependent trace timeout); the frozen headline Q1 stays in the main tables",
+   "value": 0.384615,
+   "ci": null,
+   "dataset": "QuixBugs canonical v7, Mac re-run",
+   "metric": "AUROC (SBG V5)",
+   "status": "EXPLORATORY",
+   "source": "artifacts/readiness/P5_RERUN_COMPARE.json",
+   "json_path": "runs.mac_3.13.5.datasets.QuixBugs canonical v7 (headline).rerun_own_set.auroc",
+   "ci_json_path": null,
+   "sha256": "42162257169dcbfed61c30f90be1cc69207385f964d5b1ecb9d30e98d5e75fa0",
+   "regen_script": "experiments/readiness/p5_rerun_compare.py",
+   "reproduction_status": "NOT_REPRODUCED",
+   "audit_file": null,
+   "note": "Below 0.5 in every re-run variant; the evaluated set differs from the frozen set. Not a replacement for Q1.",
+   "supporting": [
+    {
+     "source": "artifacts/readiness/P5_RERUN_COMPARE.json",
+     "json_path": "runs.mac_3.13.5.datasets.QuixBugs canonical v7 (headline).frozen_own_set.auroc",
+     "value": 0.387723,
+     "sha256": "42162257169dcbfed61c30f90be1cc69207385f964d5b1ecb9d30e98d5e75fa0"
+    },
+    {
+     "source": "artifacts/readiness/P5_RERUN_COMPARE.json",
+     "json_path": "runs.mac_3.13.5.datasets.QuixBugs canonical v7 (headline).frozen_common.auroc",
+     "value": 0.372024,
+     "sha256": "42162257169dcbfed61c30f90be1cc69207385f964d5b1ecb9d30e98d5e75fa0"
+    },
+    {
+     "source": "artifacts/readiness/P5_RERUN_COMPARE.json",
+     "json_path": "runs.mac_3.13.5.datasets.QuixBugs canonical v7 (headline).evaluated_rerun",
+     "value": 151,
+     "sha256": "42162257169dcbfed61c30f90be1cc69207385f964d5b1ecb9d30e98d5e75fa0"
+    },
+    {
+     "source": "artifacts/readiness/P5_RERUN_COMPARE.json",
+     "json_path": "runs.mac_3.13.5.datasets.QuixBugs canonical v7 (headline).evaluated_frozen",
+     "value": 152,
+     "sha256": "42162257169dcbfed61c30f90be1cc69207385f964d5b1ecb9d30e98d5e75fa0"
+    }
+   ]
+  },
+  {
+   "id": "P5b",
+   "text": "QuixBugs canonical v7 re-run in the arm64 container (CPython 3.13.18): SBG V5 AUROC on the re-run's own evaluated set",
+   "value": 0.380952,
+   "ci": null,
+   "dataset": "QuixBugs canonical v7, container re-run",
+   "metric": "AUROC (SBG V5)",
+   "status": "EXPLORATORY",
+   "source": "artifacts/readiness/P5_RERUN_COMPARE.json",
+   "json_path": "runs.container_3.13.18.datasets.QuixBugs canonical v7 (headline).rerun_own_set.auroc",
+   "ci_json_path": null,
+   "sha256": "42162257169dcbfed61c30f90be1cc69207385f964d5b1ecb9d30e98d5e75fa0",
+   "regen_script": "experiments/readiness/p5_rerun_compare.py",
+   "reproduction_status": "NOT_REPRODUCED",
+   "audit_file": null,
+   "note": "",
+   "supporting": [
+    {
+     "source": "artifacts/readiness/P5_RERUN_COMPARE.json",
+     "json_path": "runs.container_3.13.18.datasets.QuixBugs canonical v7 (headline).evaluated_rerun",
+     "value": 151,
+     "sha256": "42162257169dcbfed61c30f90be1cc69207385f964d5b1ecb9d30e98d5e75fa0"
+    }
+   ]
+  },
+  {
+   "id": "P5c",
+   "text": "BugsInPy v7 re-run on the Mac (3.13.5) reproduces the frozen SBG V5 AUROC; the container re-run (3.13.18) gives the same value",
+   "value": 0.409917,
+   "ci": null,
+   "dataset": "BugsInPy v7, 147 pairs, Mac re-run",
+   "metric": "AUROC (SBG V5)",
+   "status": "EXPLORATORY",
+   "source": "artifacts/readiness/P5_RERUN_COMPARE.json",
+   "json_path": "runs.mac_3.13.5.datasets.BugsInPy v7 (headline).rerun_own_set.auroc",
+   "ci_json_path": null,
+   "sha256": "42162257169dcbfed61c30f90be1cc69207385f964d5b1ecb9d30e98d5e75fa0",
+   "regen_script": "experiments/readiness/p5_rerun_compare.py",
+   "reproduction_status": "NOT_REPRODUCED",
+   "audit_file": null,
+   "note": "",
+   "supporting": [
+    {
+     "source": "artifacts/readiness/P5_RERUN_COMPARE.json",
+     "json_path": "runs.container_3.13.18.datasets.BugsInPy v7 (headline).rerun_own_set.auroc",
+     "value": 0.409917,
+     "sha256": "42162257169dcbfed61c30f90be1cc69207385f964d5b1ecb9d30e98d5e75fa0"
+    },
+    {
+     "source": "artifacts/readiness/P5_RERUN_COMPARE.json",
+     "json_path": "runs.mac_3.13.5.datasets.BugsInPy v7 (headline).frozen_own_set.auroc",
+     "value": 0.409917,
+     "sha256": "42162257169dcbfed61c30f90be1cc69207385f964d5b1ecb9d30e98d5e75fa0"
+    }
+   ]
+  },
+  {
+   "id": "P5d",
+   "text": "QuixBugs, subset of buggy/fixed pairs on which the protocol inputs expose an output difference (8 buggy programs): SBG V5 AUROC; EXPLORATORY, adopted reading is the least favourable to SBG, very small subset",
+   "value": 0.862165,
+   "ci": [
+    0.649123,
+    1.0
+   ],
+   "dataset": "QuixBugs, exposed subset (8 positive pairs) against all negatives",
+   "metric": "AUROC (SBG V5)",
+   "status": "EXPLORATORY",
+   "source": "artifacts/readiness/P5_SUBSET.json",
+   "json_path": "datasets.quixbugs.adopted_reading.exposed_sbg_v5.auroc",
+   "ci_json_path": "datasets.quixbugs.adopted_reading.exposed_sbg_v5.ci95",
+   "sha256": "286b00ff84d1783bc4e8803d24fe7ff7c129a57f84340997907cf77ae95f0eee",
+   "regen_script": "experiments/readiness/p5_subset.py",
+   "reproduction_status": "NOT_REPRODUCED",
+   "audit_file": null,
+   "note": "Harness-change disclosure: this partitions frozen pairs by an execution-based exposure definition chosen before any subset AUROC was computed; exposure is related to trace differences, so this is not an estimate of performance on all bugs and must not be read as bug detection. The complement is below 0.5.",
+   "supporting": [
+    {
+     "source": "artifacts/readiness/P5_SUBSET.json",
+     "json_path": "datasets.quixbugs.adopted_reading.exposed_sbg_v5.n_pos",
+     "value": 8,
+     "sha256": "286b00ff84d1783bc4e8803d24fe7ff7c129a57f84340997907cf77ae95f0eee"
+    },
+    {
+     "source": "artifacts/readiness/P5_SUBSET.json",
+     "json_path": "datasets.quixbugs.adopted_reading.complement_sbg_v5.auroc",
+     "value": 0.269113,
+     "sha256": "286b00ff84d1783bc4e8803d24fe7ff7c129a57f84340997907cf77ae95f0eee"
+    }
+   ]
+  },
+  {
+   "id": "P5e",
+   "text": "BugsInPy, subset exposed by the protocol inputs (2 positive pairs): SBG V5 AUROC; EXPLORATORY, uninformative interval",
+   "value": 0.55,
+   "ci": [
+    0.0,
+    0.833333
+   ],
+   "dataset": "BugsInPy, exposed subset (2 positive pairs)",
+   "metric": "AUROC (SBG V5)",
+   "status": "EXPLORATORY",
+   "source": "artifacts/readiness/P5_SUBSET.json",
+   "json_path": "datasets.bugsinpy.adopted_reading.exposed_sbg_v5.auroc",
+   "ci_json_path": "datasets.bugsinpy.adopted_reading.exposed_sbg_v5.ci95",
+   "sha256": "286b00ff84d1783bc4e8803d24fe7ff7c129a57f84340997907cf77ae95f0eee",
+   "regen_script": "experiments/readiness/p5_subset.py",
+   "reproduction_status": "NOT_REPRODUCED",
+   "audit_file": null,
+   "note": "",
+   "supporting": [
+    {
+     "source": "artifacts/readiness/P5_SUBSET.json",
+     "json_path": "datasets.bugsinpy.adopted_reading.exposed_sbg_v5.n_pos",
+     "value": 2,
+     "sha256": "286b00ff84d1783bc4e8803d24fe7ff7c129a57f84340997907cf77ae95f0eee"
+    },
+    {
+     "source": "artifacts/readiness/P5_SUBSET.json",
+     "json_path": "datasets.bugsinpy.adopted_reading.complement_sbg_v5.auroc",
+     "value": 0.39934,
+     "sha256": "286b00ff84d1783bc4e8803d24fe7ff7c129a57f84340997907cf77ae95f0eee"
+    }
+   ]
+  },
+  {
+   "id": "P5f",
+   "text": "QuixBugs: SBG V5 minus the best shortcut baseline (call count): negative",
+   "value": -0.162277,
+   "ci": [
+    -0.243634,
+    -0.074668
+   ],
+   "dataset": "QuixBugs canonical (152 pairs)",
+   "metric": "paired AUROC difference",
+   "status": "EXPLORATORY",
+   "source": "artifacts/readiness/P5_SUBSET.json",
+   "json_path": "datasets.quixbugs.sbg_v5_minus_best_shortcut.delta",
+   "ci_json_path": null,
+   "sha256": "286b00ff84d1783bc4e8803d24fe7ff7c129a57f84340997907cf77ae95f0eee",
+   "regen_script": "experiments/readiness/p5_subset.py",
+   "reproduction_status": "NOT_REPRODUCED",
+   "audit_file": null,
+   "note": "",
+   "supporting": [
+    {
+     "source": "artifacts/readiness/P5_SUBSET.json",
+     "json_path": "datasets.quixbugs.full.call_count.auroc",
+     "value": 0.55,
+     "sha256": "286b00ff84d1783bc4e8803d24fe7ff7c129a57f84340997907cf77ae95f0eee"
+    }
+   ]
+  },
+  {
+   "id": "P5g",
+   "text": "BugsInPy: SBG V5 minus the best shortcut baseline (static AST edit distance): negative",
+   "value": -0.226185,
+   "ci": [
+    -0.323751,
+    -0.12492
+   ],
+   "dataset": "BugsInPy (147 pairs)",
+   "metric": "paired AUROC difference",
+   "status": "EXPLORATORY",
+   "source": "artifacts/readiness/P5_SUBSET.json",
+   "json_path": "datasets.bugsinpy.sbg_v5_minus_best_shortcut.delta",
+   "ci_json_path": null,
+   "sha256": "286b00ff84d1783bc4e8803d24fe7ff7c129a57f84340997907cf77ae95f0eee",
+   "regen_script": "experiments/readiness/p5_subset.py",
+   "reproduction_status": "NOT_REPRODUCED",
+   "audit_file": null,
+   "note": "",
+   "supporting": [
+    {
+     "source": "artifacts/readiness/P5_SUBSET.json",
+     "json_path": "datasets.bugsinpy.full.static_ast.auroc",
+     "value": 0.636102,
+     "sha256": "286b00ff84d1783bc4e8803d24fe7ff7c129a57f84340997907cf77ae95f0eee"
+    }
+   ]
+  },
+  {
    "id": "AL2",
    "text": "Published-protocol reproduction does NOT match the frozen pair file on any tested interpreter, seed or host: 113 of 643 evaluated pairs differ in SBG V5 score even on CPython 3.13.15 (the frozen run's interpreter); cause only partly found. Gate 0 closed as PASS WITH DISCLOSED DEVIATION (tolerance chosen after seeing the data)",
    "value": 0.5457524248349563,

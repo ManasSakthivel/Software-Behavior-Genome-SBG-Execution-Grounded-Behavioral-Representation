@@ -1,21 +1,42 @@
 {
  "label": "P5(a): unloaded re-runs of original harnesses; EXPLORATORY diagnostics of reproducibility (headline numbers unchanged)",
  "runs": {
-  "mac": {
+  "mac_3.13.5": {
    "meta": {
-    "interpreter": "Mac pyenv CPython 3.13.5 (main, Jul 28 2026, 11:59:44) [Clang 17.0.0 (clang-1700.0.13.5)]",
-    "git_head": "f9a0b2ff27b88a4af4fac2e9231831f6c23a558a",
-    "PYTHONHASHSEED": "0",
-    "host": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
-    "host_cores": 14,
-    "start_epoch": 1797136183,
-    "end_epoch": 1797154779,
-    "wall_s": 18596,
-    "load_1min_samples": 34,
-    "load_1min_min": 3.65,
-    "load_1min_max": 10.51,
-    "load_1min_mean": 5.4,
-    "loaded_note": "other agents' jobs ran concurrently; not an idle machine"
+    "mac_qb": {
+     "interpreter": "Mac pyenv CPython 3.13.5 (main, Jul 28 2026, 11:59:44) [Clang 17.0.0 (clang-1700.0.13.5)]",
+     "git_head": "f9a0b2ff27b88a4af4fac2e9231831f6c23a558a",
+     "PYTHONHASHSEED": "0",
+     "host": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+     "host_cores": 14,
+     "start_epoch": 1797136183,
+     "end_epoch": 1797154779,
+     "wall_s": 18596,
+     "load_1min_samples": 34,
+     "load_1min_min": 3.65,
+     "load_1min_max": 10.51,
+     "load_1min_mean": 5.4,
+     "load_sampler_first_epoch": 1797136387,
+     "load_sampler_last_epoch": 1797167744,
+     "loaded_note": "other agents' jobs ran concurrently; not an idle machine"
+    },
+    "mac_bip": {
+     "interpreter": "Mac pyenv CPython 3.13.5 (main, Jul 28 2026, 11:59:44) [Clang 17.0.0 (clang-1700.0.13.5)]",
+     "git_head": "f9a0b2ff27b88a4af4fac2e9231831f6c23a558a",
+     "PYTHONHASHSEED": "0",
+     "host": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+     "host_cores": 14,
+     "start_epoch": 1797136183,
+     "end_epoch": 1797154779,
+     "wall_s": 18596,
+     "load_1min_samples": 34,
+     "load_1min_min": 3.65,
+     "load_1min_max": 10.51,
+     "load_1min_mean": 5.4,
+     "load_sampler_first_epoch": 1797136387,
+     "load_sampler_last_epoch": 1797167744,
+     "loaded_note": "other agents' jobs ran concurrently; not an idle machine"
+    }
    },
    "datasets": {
     "QuixBugs canonical v7 (headline)": {
@@ -234,6 +255,374 @@
      },
      "evaluated_flag_or_failure_kind_changed": [
       "quixbugs__gcd__bug__declared",
+      "quixbugs__knapsack__sp-3_s0__declared",
+      "quixbugs__mergesort__bug__declared",
+      "quixbugs__mergesort__sp-1_s0__declared",
+      "quixbugs__mergesort__sp-2_s0__declared",
+      "quixbugs__mergesort__sp-6_s0__declared"
+     ]
+    },
+    "BugsInPy v7 (headline)": {
+     "n_pairs_frozen_file": 200,
+     "n_pairs_rerun_file": 200,
+     "pair_ids_equal": true,
+     "evaluated_frozen": 147,
+     "evaluated_rerun": 147,
+     "only_in_frozen": [],
+     "only_in_rerun": [],
+     "common": 147,
+     "frozen_own_set": {
+      "n": 147,
+      "n_pos": 41,
+      "auroc": 0.409917,
+      "ci95": [
+       0.326232,
+       0.493946
+      ],
+      "n_clusters": 39
+     },
+     "rerun_own_set": {
+      "n": 147,
+      "n_pos": 41,
+      "auroc": 0.409917,
+      "ci95": [
+       0.326232,
+       0.493946
+      ],
+      "n_clusters": 39
+     },
+     "frozen_common": {
+      "n": 147,
+      "n_pos": 41,
+      "auroc": 0.409917,
+      "ci95": [
+       0.326232,
+       0.493946
+      ],
+      "n_clusters": 39
+     },
+     "rerun_common": {
+      "n": 147,
+      "n_pos": 41,
+      "auroc": 0.409917,
+      "ci95": [
+       0.326232,
+       0.493946
+      ],
+      "n_clusters": 39
+     },
+     "per_key": {
+      "sbg_v5": {
+       "n_pairs_changed": 0,
+       "max_abs_diff": 0.0,
+       "changed": []
+      },
+      "sbg_v3": {
+       "n_pairs_changed": 0,
+       "max_abs_diff": 0.0,
+       "changed": null
+      },
+      "sbg_state": {
+       "n_pairs_changed": 0,
+       "max_abs_diff": 0.0,
+       "changed": null
+      },
+      "sbg_temporal": {
+       "n_pairs_changed": 0,
+       "max_abs_diff": 0.0,
+       "changed": null
+      },
+      "exception_fraction": {
+       "n_pairs_changed": 0,
+       "max_abs_diff": 0.0,
+       "changed": null
+      },
+      "call_count": {
+       "n_pairs_changed": 0,
+       "max_abs_diff": 0.0,
+       "changed": null
+      },
+      "coverage_size": {
+       "n_pairs_changed": 0,
+       "max_abs_diff": 0.0,
+       "changed": null
+      },
+      "static_ast": {
+       "n_pairs_changed": 0,
+       "max_abs_diff": 0.0,
+       "changed": null
+      },
+      "static_token": {
+       "n_pairs_changed": 0,
+       "max_abs_diff": 0.0,
+       "changed": null
+      }
+     },
+     "evaluated_flag_or_failure_kind_changed": []
+    }
+   }
+  },
+  "container_3.13.18": {
+   "meta": {
+    "ctr_qb": {
+     "interpreter": "container CPython 3.13.18",
+     "git_head": "f9a0b2ff27b88a4af4fac2e9231831f6c23a558a",
+     "PYTHONHASHSEED": "0",
+     "host": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+     "host_cores": 14,
+     "start_epoch": 1797154779,
+     "end_epoch": 1797167642,
+     "wall_s": 12863,
+     "load_1min_samples": 34,
+     "load_1min_min": 1.43,
+     "load_1min_max": 21.59,
+     "load_1min_mean": 4.26,
+     "load_sampler_first_epoch": 1797136387,
+     "load_sampler_last_epoch": 1797167744,
+     "loaded_note": "other agents' jobs ran concurrently; not an idle machine",
+     "image_id": "9c453e006918f3d8669fa5b609775543068f214d96edced6fb321415c1339365",
+     "image_digest": "sha256:0810388095f40e58c3d5a04012d7aa660e0be263e1b7fcfdb43fb26504535cfc",
+     "python_version_string": "3.13.18 (main, Nov 24 2026, 06:03:00) [GCC 14.2.0] aarch64, podman container localhost/sbg-repro:local, VM 2 vCPU"
+    },
+    "ctr_bip": {
+     "interpreter": "container CPython 3.13.18",
+     "git_head": "f9a0b2ff27b88a4af4fac2e9231831f6c23a558a",
+     "PYTHONHASHSEED": "0",
+     "host": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+     "host_cores": 14,
+     "start_epoch": 1797167642,
+     "end_epoch": 1797167740,
+     "wall_s": 98,
+     "load_1min_samples": 3,
+     "load_1min_min": 1.39,
+     "load_1min_max": 1.76,
+     "load_1min_mean": 1.56,
+     "load_sampler_first_epoch": 1797136387,
+     "load_sampler_last_epoch": 1797167744,
+     "loaded_note": "other agents' jobs ran concurrently; not an idle machine",
+     "image_id": "9c453e006918f3d8669fa5b609775543068f214d96edced6fb321415c1339365",
+     "image_digest": "sha256:0810388095f40e58c3d5a04012d7aa660e0be263e1b7fcfdb43fb26504535cfc",
+     "python_version_string": "3.13.18 (main, Nov 24 2026, 06:03:00) [GCC 14.2.0] aarch64, podman container localhost/sbg-repro:local, VM 2 vCPU"
+    }
+   },
+   "datasets": {
+    "QuixBugs canonical v7 (headline)": {
+     "n_pairs_frozen_file": 152,
+     "n_pairs_rerun_file": 152,
+     "pair_ids_equal": true,
+     "evaluated_frozen": 152,
+     "evaluated_rerun": 151,
+     "only_in_frozen": [
+      "quixbugs__mergesort__bug__canonical"
+     ],
+     "only_in_rerun": [],
+     "common": 151,
+     "frozen_own_set": {
+      "n": 152,
+      "n_pos": 40,
+      "auroc": 0.387723,
+      "ci95": [
+       0.284659,
+       0.503378
+      ],
+      "n_clusters": 40
+     },
+     "rerun_own_set": {
+      "n": 151,
+      "n_pos": 39,
+      "auroc": 0.380952,
+      "ci95": [
+       0.28125,
+       0.490043
+      ],
+      "n_clusters": 40
+     },
+     "frozen_common": {
+      "n": 151,
+      "n_pos": 39,
+      "auroc": 0.372024,
+      "ci95": [
+       0.274306,
+       0.479933
+      ],
+      "n_clusters": 40
+     },
+     "rerun_common": {
+      "n": 151,
+      "n_pos": 39,
+      "auroc": 0.380952,
+      "ci95": [
+       0.28125,
+       0.490043
+      ],
+      "n_clusters": 40
+     },
+     "per_key": {
+      "sbg_v5": {
+       "n_pairs_changed": 6,
+       "max_abs_diff": 0.026080348,
+       "changed": [
+        "quixbugs__next_palindrome__sp-2_s0__canonical",
+        "quixbugs__next_palindrome__sp-3_s0__canonical",
+        "quixbugs__powerset__bug__canonical",
+        "quixbugs__powerset__sp-1_s0__canonical",
+        "quixbugs__powerset__sp-2_s0__canonical",
+        "quixbugs__powerset__sp-3_s0__canonical"
+       ]
+      },
+      "sbg_v3": {
+       "n_pairs_changed": 5,
+       "max_abs_diff": 0.05302935,
+       "changed": null
+      },
+      "sbg_state": {
+       "n_pairs_changed": 6,
+       "max_abs_diff": 0.06779661,
+       "changed": null
+      },
+      "sbg_temporal": {
+       "n_pairs_changed": 0,
+       "max_abs_diff": 0.0,
+       "changed": null
+      },
+      "exception_fraction": {
+       "n_pairs_changed": 1,
+       "max_abs_diff": 0.035087719,
+       "changed": null
+      },
+      "call_count": {
+       "n_pairs_changed": 0,
+       "max_abs_diff": 0.0,
+       "changed": null
+      },
+      "coverage_size": {
+       "n_pairs_changed": 0,
+       "max_abs_diff": 0.0,
+       "changed": null
+      },
+      "static_ast": {
+       "n_pairs_changed": 0,
+       "max_abs_diff": 0.0,
+       "changed": null
+      },
+      "static_token": {
+       "n_pairs_changed": 0,
+       "max_abs_diff": 0.0,
+       "changed": null
+      }
+     },
+     "evaluated_flag_or_failure_kind_changed": [
+      "quixbugs__mergesort__bug__canonical"
+     ]
+    },
+    "QuixBugs declared v7": {
+     "n_pairs_frozen_file": 152,
+     "n_pairs_rerun_file": 152,
+     "pair_ids_equal": true,
+     "evaluated_frozen": 99,
+     "evaluated_rerun": 100,
+     "only_in_frozen": [
+      "quixbugs__gcd__bug__declared",
+      "quixbugs__knapsack__sp-3_s0__declared"
+     ],
+     "only_in_rerun": [
+      "quixbugs__mergesort__sp-1_s0__declared",
+      "quixbugs__mergesort__sp-2_s0__declared",
+      "quixbugs__mergesort__sp-6_s0__declared"
+     ],
+     "common": 97,
+     "frozen_own_set": {
+      "n": 99,
+      "n_pos": 24,
+      "auroc": 0.702222,
+      "ci95": [
+       0.583636,
+       0.816576
+      ],
+      "n_clusters": 28
+     },
+     "rerun_own_set": {
+      "n": 100,
+      "n_pos": 23,
+      "auroc": 0.700734,
+      "ci95": [
+       0.581665,
+       0.816181
+      ],
+      "n_clusters": 28
+     },
+     "frozen_common": {
+      "n": 97,
+      "n_pos": 23,
+      "auroc": 0.695652,
+      "ci95": [
+       0.567352,
+       0.819953
+      ],
+      "n_clusters": 27
+     },
+     "rerun_common": {
+      "n": 97,
+      "n_pos": 23,
+      "auroc": 0.695652,
+      "ci95": [
+       0.567352,
+       0.819953
+      ],
+      "n_clusters": 27
+     },
+     "per_key": {
+      "sbg_v5": {
+       "n_pairs_changed": 0,
+       "max_abs_diff": 0.0,
+       "changed": []
+      },
+      "sbg_v3": {
+       "n_pairs_changed": 0,
+       "max_abs_diff": 0.0,
+       "changed": null
+      },
+      "sbg_state": {
+       "n_pairs_changed": 0,
+       "max_abs_diff": 0.0,
+       "changed": null
+      },
+      "sbg_temporal": {
+       "n_pairs_changed": 0,
+       "max_abs_diff": 0.0,
+       "changed": null
+      },
+      "exception_fraction": {
+       "n_pairs_changed": 0,
+       "max_abs_diff": 0.0,
+       "changed": null
+      },
+      "call_count": {
+       "n_pairs_changed": 0,
+       "max_abs_diff": 0.0,
+       "changed": null
+      },
+      "coverage_size": {
+       "n_pairs_changed": 0,
+       "max_abs_diff": 0.0,
+       "changed": null
+      },
+      "static_ast": {
+       "n_pairs_changed": 0,
+       "max_abs_diff": 0.0,
+       "changed": null
+      },
+      "static_token": {
+       "n_pairs_changed": 0,
+       "max_abs_diff": 0.0,
+       "changed": null
+      }
+     },
+     "evaluated_flag_or_failure_kind_changed": [
+      "quixbugs__gcd__bug__declared",
+      "quixbugs__knapsack__bug__declared",
+      "quixbugs__knapsack__sp-1_s0__declared",
+      "quixbugs__knapsack__sp-2_s0__declared",
       "quixbugs__knapsack__sp-3_s0__declared",
       "quixbugs__mergesort__bug__declared",
       "quixbugs__mergesort__sp-1_s0__declared",
