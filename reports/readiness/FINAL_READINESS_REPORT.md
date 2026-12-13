@@ -1,4 +1,52 @@
-# Final readiness report (unattended run, 2026-12-12 to 2026-12-13)
+# Final readiness report (close-out update, 2026-12-14)
+
+Status block. This is a status report, not a statement that the paper will be accepted. The earlier report (2026-12-12/13) follows below unchanged except for the heading.
+
+## Close-out status
+| Item | Result | Evidence |
+|---|---|---|
+| Safety baseline | bundle `../ieee-access-readiness-backup.bundle` (outside the repo, not pushed); 18 of 18 frozen hashes | `hashes_close_start.json` |
+| PR base check | PASS: `main` is an ancestor of the branch; all `remediation/*` tips and `research/v6-evaluation-correction` are in `main`; FREEZE_V10 and the V10 scored pairs are on `main` | `DECISIONS_LOG.md` |
+| Attribution and VM scrub | DONE on this branch: 20 branch-only commits rewritten with `git filter-branch` (not filter-repo, which would have dropped GitHub's PGP signatures from `main`'s merge commits and so diverged from `main`); `main` untouched; force-push of this branch only; zero hits for VM fragments and attribution strings in tree, history, messages and PR body (VERIFIER_REPORT_CLOSEOUT.md check 5) | `VERIFIER_REPORT_CLOSEOUT.md` |
+| Claim text and ledger | DONE: matched-set sentence, output-silent class, tie/zero/binary sensitivity beside the headline; vocabulary REGENERATED_IDENTICAL / REGENERATED_WITH_DEVIATION / NOT_REGENERATED; PENDING_GATE0 retired; S1 to S3 WITHDRAWN; 191 ledger entries (script, artifact, key each) | `claims.yaml`, `CLAIMS.md` |
+| Analyses 3a to 3f | DONE, all EXPLORATORY (see below) | `P3_*.json`, `P3F_v10_container.json` |
+| Independent plan | Amendment 1 written before any scoring; forests exported (bit-identical to scikit-learn on V10); rehearsal on 5 V10 programs passed on Mac and in the container; manifest rebuilt and verifies; **scoring NOT RUN**, `artifacts/independent` absent | `PHASE_4_REPORT.md`, `REHEARSAL_REPORT.md` |
+| Licensing | additive notices, fetch script with 14 recorded checksums; **OPEN LICENCE RISKS remain** (below) | `LICENSING_DECISIONS.md`, `THIRD_PARTY_NOTICES.md` |
+| Citations | Bayer label resolved; Sumner and "Buch and Trivedi" UNRESOLVED (human decision); 6 prior-art statements fixed; `references.bib` 61 verified entries; Kessel and Atkinson NOT READ (no PDF found) | `CITATIONS_CLOSEOUT.md` |
+| Repo clean-up and README | README generated from the ledger with 4 Mermaid diagrams and 3 stdlib SVG figures; only 3 files were safe to move to `archive/`; the rest is described in `docs/REPO_MAP.md` | `CLEANUP_REPORT.md` |
+| Verification | 10 of 10 checks PASS on commit f326e505: container `sbg/ tests/` 875 passed, 4 skipped, 0 failed; CI run on that commit succeeded (all 7 jobs) | `VERIFIER_REPORT_CLOSEOUT.md` |
+| CI | had failed because third-party programs under `benchmark/independent/` use syntax newer than the 3.9 and 3.11 runners; fixed by treating them as data in `test_integrity.py` and skipping the parsing tests below 3.13 | commit history |
+
+## Analyses added in the close-out (EXPLORATORY; ledger IDs in brackets)
+- Trace-hash inequality baseline: 0.741 on V10 and 0.697 on V9c-val, below SBG V5 and below the binary nonzero indicator (P3a1, P3a2).
+- V9c-val: 67 of 216 CHANGED pairs are output-silent (P3b1); without them SBG V5 is 0.844, pooled 0.751 adopted as the less favourable reading (P3b2).
+- Three dropped non-terminating V10 pairs move the headline by under 0.01 either way (worst case 0.889) (P3c1).
+- **Cluster bootstrap is anticonservative** with this score structure: simulated null Type I error 0.075 at 19 clusters and 0.093 at 11 (nominal 0.05), coverage 0.926 and 0.907 (P3d1, P3d2). Reported intervals and p-values are somewhat too narrow; added to the threats.
+- QuixBugs reported under one rule: canonical 0.388 primary, declared-input 0.702 (99 of 152 evaluated) alongside (P3e1, P3e2).
+- V10 re-extracted in the 3.13.18 container: 0 differences in any score field; pooled AUROC identical (P3F).
+
+## STOP conditions and remaining open items
+- No frozen hash changed; V10 and the container re-extraction did not move; the PR base holds the frozen evidence; `sbg/` was not edited.
+- The published-protocol deviation (AL2) is unchanged and disclosed (Gate 0: PASS WITH DISCLOSED DEVIATION).
+- **OPEN LICENCE RISKS** (details in `LICENSING_DECISIONS.md`): six GPL-3.0 `ansible__*` units inside `external/bugsinpy/units/` (frozen manifests and tests depend on the path; kept as a labelled third-party aggregate); BugsInPy unit headers lack copyright lines; several corpora of unknown provenance referenced by frozen manifests (`benchmark/corpus/base_programs/`, `benchmark/v5/corpus/base_programs/`, `benchmark/cross_language/`, `benchmark/v5/java_programs/`, `phase5/cross_language/corpus/`) kept pending author confirmation; `benchmark/independent/` has attribution only in the root notices; Bugs.jar, Codeflaws, SeqCoBench items open; BugsInPy catalogue and container image licences open.
+- **Attribution that this branch could not remove:** `main` still contains 3 commits whose messages carry AI-tool trailers, and older remote branches (for example `research/v8-linux-validation`, `research/v8-mac-hardening`, `research/v8-implementation`, `research/v7b-final-validation`) contain many more; the VM domain appears in 2 commits on `research/v8-linux-validation`. These were reported, not changed (rewriting `main` or other branches was not authorised). GitHub may keep serving the pre-rewrite commits of this branch by hash for a while (the old PR head was bc7d5864); only GitHub support can purge cached views.
+- GitHub attribution check: collaborators and contributors lists show only the lead's account; installed GitHub Apps could not be listed with this token, so check Settings, Integrations, GitHub Apps and Collaborators by hand; the contributor graph updates after the history rewrite.
+- The red-team review's concerns R6 (confirmatory chronology) and R10 (methodology contribution not demonstrated) remain UNADDRESSED.
+
+## Human actions left
+1. Blind label audit by a second person: fill `human_label` and `notes` in `reports/readiness/P4_label_audit_sample.csv` (60 pairs, seed 42; all rows empty).
+2. Kessel and Atkinson PDF: open madoc.bib.uni-mannheim.de/53324 in a browser, place the PDF outside the repository, and say where it is (never commit it).
+3. Zenodo DOI and a timestamped preregistration (the plan is timestamped only by git commits and the annotated tag `independent-freeze-v2`; an external registry would add independent ordering evidence).
+4. Sign-off of `reports/readiness/CLAIM_DECISION.md` (marked PENDING HUMAN SIGN-OFF).
+5. Go/no-go for the one-shot independent scoring run (irreversible by design; do the label audit first; verify with `python3 experiments/readiness/p4_freeze_manifest.py verify`). Exact command, from `reports/readiness/PHASE_4_REPORT.md` (NOT RUN; the `--score` path has only been exercised by the rehearsal on 5 V10 programs):
+   `cd <repo> && mkdir -p artifacts/independent && podman run --rm --network none --memory 6g --cpus 4 -v $PWD:/repo:ro -v $PWD/artifacts/independent:/repo/artifacts/independent:rw --userns keep-id -e PYTHONHASHSEED=0 -w /repo localhost/sbg-repro:local python -B experiments/readiness/p4_score_independent.py --score --confirm-frozen-run`
+6. Decide on unresolved citations (Sumner "ICST 2011", "Buch and Trivedi SANER 2019") and the licence risks above.
+7. Decide whether `main` and the older remote branches should be scrubbed of AI-tool trailers (requires rewriting them; not done).
+8. Check GitHub Apps and collaborators in the repository settings (item above); the lead may also want to ask GitHub support to purge cached views of the old PR head.
+
+---
+
+# Earlier report (2026-12-12/13)
 
 Branch `ieee-access-readiness`. This is a status report, not a statement that the paper will be accepted.
 
