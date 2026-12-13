@@ -24,3 +24,6 @@ Items the lead must obtain or decide. Nothing below was read; any statement abou
 - Replace `references.bib` key `just2014defects4j` (currently the mutants paper) or add the Defects4J tool paper 10.1145/2610384.2628055; both are in `references_verified.bib` as `just2014mutants` and `just2014defects4j`.
 - Decide whether to run a Monte Carlo coverage check for the percentile cluster bootstrap with 11 and 19 clusters (NOTES B11). Not done here (frozen harness rules).
 - Decide whether to rewrite CG-1..CG-7 and the "still novel" paragraphs neutrally (NOTES B10).
+
+## Close-out update (2026-12-14)
+Superseded by `reports/readiness/HUMAN_ACTIONS_CLOSEOUT.md` and `reports/readiness/CITATIONS_CLOSEOUT.md` for the Sumner, Bayer/TTAnalyze, Buch-Trivedi, Piech and `just2014defects4j` items. Correction: TTAnalyze is an EICAR 2006 paper (ref [14] of the Bayer NDSS 2009 PDF), not DIMVA 2006. The Kessel and Atkinson SCAM 2019 item remains open.
