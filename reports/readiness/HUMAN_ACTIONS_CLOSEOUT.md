@@ -13,7 +13,7 @@
 - Nearest real record, read in full: Sumner, Bao, Zhang, "Selecting peers for execution comparison", ISSTA 2011, 10.1145/2001420.2001458. It does not match the repo's description (lossless hash-based regression detection, 6 C programs, heap state).
 - Decide: (a) ISSTA 2011 is the intended work and the matrix entry stays as corrected, or (b) another Sumner/Zhang paper was meant (candidates not read: "Comparative causality", ICSE 2013, 10.1109/icse.2013.6606573). Say which, with the source of the original claim.
 
-## 3. "Buch and Trivedi, SANER 2019" (decision) - UNRESOLVED
+## 3. "Buch and Trivedi, SANER 2019" (decision) - UNRESOLVED  **[Resolved 2026-12-14: citation removed from the project by the lead's decision; nothing relies on it.]**
 - Does not exist as cited. Candidate A: Siow et al., SANER 2022, 10.1109/saner53432.2022.00073 (title match). Candidate B: Buch and Andrzejak, SANER 2019, 10.1109/saner.2019.8668039 (author/venue/year match; AST aggregation for clone detection). Supply the author's intent and the claim it was meant to support.
 
 ## 4. TTAnalyze (decision, minor)

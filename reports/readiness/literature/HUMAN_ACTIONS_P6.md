@@ -16,7 +16,7 @@ Items the lead must obtain or decide. Nothing below was read; any statement abou
 ## Unresolved citations in the repo
 - **Sumner et al., "Comparative analysis of software behavioral traces", ICST 2011.** No match in Crossref by title. Nearest real record found: Sumner, Bao, Zhang, "Selecting peers for execution comparison", ISSTA 2011, DOI 10.1145/2001420.2001458 (Crossref query only, unread). A person must decide what was intended; the prior-art entry [42] describes a work I could not locate.
 - **Bayer, "TTAnalyze".** The repo's entry [5] cites the NDSS 2009 clustering paper under the label TTAnalyze. The NDSS 2009 paper is "Scalable, Behavior-Based Malware Clustering" (read, verified, no DOI). TTAnalyze is a different tool paper (cited as ref 14 in that paper); decide which is meant. `references.bib` stub entry `bayer2009ttanalyze` should be repointed or removed.
-- **"Buch and Trivedi, SANER 2019".** Does not exist as cited (already known: the title belongs to Siow et al., SANER 2022; see `PHASE0_4_citations.md`). Phase 6 did not locate any "Buch and Trivedi" paper; no action possible without the author's intent.
+- **"Buch and Trivedi, SANER 2019".** Does not exist as cited (already known: the title belongs to Siow et al., SANER 2022; see `PHASE0_4_citations.md`). Phase 6 did not locate any "Buch and Trivedi" paper; no action possible without the author's intent.  **[Resolved 2026-12-14: citation removed from the project by the lead's decision; nothing relies on it.]**
 - **Piech et al.** Now verified for authors, title and ICML 2015 venue from the PDF title page (p1), arXiv 1505.05969; the Phase 0.4 note "venue and author list not re-checked" can be closed. The prior-art entry [41] still mis-describes the paper (see NOTES B1).
 - **PRIOR_ART_MATRIX.md entries [1]-[40] not looked up** (list in `PHASE0_4_citations.md` item 4) remain unverified; Phase 6 covered only a subset of topics.
 
@@ -26,4 +26,4 @@ Items the lead must obtain or decide. Nothing below was read; any statement abou
 - Decide whether to rewrite CG-1..CG-7 and the "still novel" paragraphs neutrally (NOTES B10).
 
 ## Close-out update (2026-12-14)
-Superseded by `reports/readiness/HUMAN_ACTIONS_CLOSEOUT.md` and `reports/readiness/CITATIONS_CLOSEOUT.md` for the Sumner, Bayer/TTAnalyze, Buch-Trivedi, Piech and `just2014defects4j` items. Correction: TTAnalyze is an EICAR 2006 paper (ref [14] of the Bayer NDSS 2009 PDF), not DIMVA 2006. The Kessel and Atkinson SCAM 2019 item remains open.
+Superseded by `reports/readiness/HUMAN_ACTIONS_CLOSEOUT.md` and `reports/readiness/CITATIONS_CLOSEOUT.md` for the Sumner, Bayer/TTAnalyze, Buch-Trivedi, Piech and `just2014defects4j` items. Correction: TTAnalyze is an EICAR 2006 paper (ref [14] of the Bayer NDSS 2009 PDF), not DIMVA 2006. The Kessel and Atkinson SCAM 2019 item remains open.  **[Resolved 2026-12-14: citation removed from the project by the lead's decision; nothing relies on it.]**

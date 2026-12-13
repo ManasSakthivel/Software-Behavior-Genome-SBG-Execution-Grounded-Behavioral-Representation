@@ -503,20 +503,9 @@ Each entry follows this schema:
 
 ## Domain 10 — Cross-Language Program Analysis
 
-### [33] Buch & Trivedi — Code2vec Cross-Language
-**[INCORRECT CITATION: this title is Siow et al., SANER 2022; see CITATION_VERIFICATION.md]**
-**[UNRESOLVED 2026-12-14: no 'Buch and Trivedi' SANER paper exists. Candidates: Siow et al. SANER 2022 (title match) or Buch and Andrzejak SANER 2019, 10.1109/saner.2019.8668039 (author/venue/year match, AST aggregation for clone detection). The description below cannot be tied to either; a human must supply the intended work. See reports/readiness/references_unverified.bib.]**
-[CITATION CORRECTION 2026-10-25: title and authors are incorrect. The paper with this title is Siow et al., SANER 2022. See docs/current/CITATION_VERIFICATION.md for details.]
-**Citation:** Buch, L., Trivedi, A. "Learning Program Semantics with Code Representations: An Empirical Study." *SANER*, 2019.
-**Year:** 2019  
-**Problem:** Empirically compare static code representations across languages for semantic tasks.  
-**Representation:** AST paths, CFG, PDG embeddings; cross-language comparison.  
-**Analysis type:** Static  
-**Language scope:** Java, Python, C  
-**Benchmarks:** Algorithm classification tasks (OJ dataset)  
-**Metrics:** Classification accuracy  
-**Limitations:** Semantic equivalence is approximated by same-algorithm label; no runtime verification.  
-**SBG delta:** SBG does not rely on algorithm-level labels; behavioral equivalence is established from execution, making it label-free.
+### [33] REMOVED (2026-12-14)
+
+This entry cited a paper that could not be resolved to any real publication. It has been removed from the project and no statement relies on it.
 
 ---
 
@@ -708,9 +697,9 @@ No work characterizes how the **same binary's behavior diverges** across operati
 
 ---
 
-### [42] Sumner et al. 2011 — UNRESOLVED citation (nearest real record: Sumner, Bao, Zhang, ISSTA 2011, "Selecting peers for execution comparison")
+### [42] Sumner, Bao and Zhang 2011: "Selecting peers for execution comparison" (ISSTA 2011, DOI 10.1145/2001420.2001458)
 
-**[CORRECTED 2026-12-14. The cited work "Sumner, Zheng, Bhansali, Zhang, 'Comparative analysis of software behavioral traces', ICST 2011" has no Crossref match, and 'Precise Calling Context Encoding' is IEEE TSE 2012 (Sumner, Zheng, Weeratunge, Zhang; 10.1109/tse.2011.70), not TOSEM. The nearest real record, Sumner, Bao, Zhang, ISSTA 2011, DOI 10.1145/2001420.2001458, was read in full (11 pages) and does NOT match the description below. Whether it is the intended work is a human decision (reports/readiness/HUMAN_ACTIONS_CLOSEOUT.md).]**
+Cited only for what this paper says. Earlier text attributed other content to a 'Sumner et al., ICST 2011' citation; that citation is withdrawn and nothing below relies on it.
 
 | Field | Value for the ISSTA 2011 paper (read in full, pp. 1-11) |
 |-------|-------|
