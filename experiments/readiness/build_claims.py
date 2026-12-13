@@ -481,6 +481,11 @@ add("P216c", "V10: mean over programs of the within-program SBG V5 AUROC (19 pro
     "V10.mean_within_program_auroc.value", None, regen=S216)
 add("P216d", "V9c-val: mean over programs of the within-program SBG V5 AUROC (11 programs with both classes)", P216, "EXPLORATORY", "V9c-val", "mean within-program AUROC",
     "V9c_val.mean_within_program_auroc.value", None, regen=S216)
+P3F = "artifacts/readiness/P3F_v10_container.json"
+add("P3F", "V10 re-extracted in the arm64 container (CPython 3.13.18, PYTHONHASHSEED=0, the interpreter planned for the independent run) with unchanged frozen code: maximum absolute difference of any score field against the frozen pair file (zero: all fields identical on every evaluated pair)", P3F, "EXPLORATORY",
+    "V10 test, 641 evaluated pairs, container re-run", "max abs per-pair score difference", "max_abs_diff_any_score", None, regen="experiments/readiness/p3f_v10_container_compare.py",
+    supporting=[(P3F, "pooled_auroc_sbg_v5.frozen"), (P3F, "pooled_auroc_sbg_v5.container"), (P3F, "n_both_evaluated")],
+    note="Re-run output kept in artifacts/readiness/v10_container/; nothing under artifacts/final was overwritten.")
 P215 = "artifacts/readiness/P2_15_gap_runs.json"
 add("AL2", "Published-protocol reproduction does NOT match the frozen pair file on any tested interpreter, seed or host: 113 of 643 evaluated pairs differ in SBG V5 score even on CPython 3.13.15 (the frozen run's interpreter); cause only partly found. Gate 0 closed as PASS WITH DISCLOSED DEVIATION (tolerance chosen after seeing the data)",
     P215, "FROZEN-CODE-LIMITATION", "published test, 643 evaluated pairs, container re-run CPython 3.13.15", "SBG V5 pooled AUROC, re-run (frozen value is in the supporting values)",
