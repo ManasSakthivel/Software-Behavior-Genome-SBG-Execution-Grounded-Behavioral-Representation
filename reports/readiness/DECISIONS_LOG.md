@@ -11,3 +11,6 @@ The lead was away; where a question would have been asked, a pre-made decision (
 | D6-D9 | Applied as stated in each phase report. Ambiguities: both readings reported, the less favourable to SBG adopted. | - | - |
 
 Further entries are appended below as decisions arise.
+
+## Entry: interpreter used by the frozen runs (found by the Phase 7 documentation agent)
+`requirements-lock.txt` says the published artifacts came from CPython 3.13.15; `FREEZE_V8.json` and `FREEZE_V10.json` record 3.13.5. D1's premise "the frozen run used 3.13.5" is therefore true for the V8/V10 freezes and (per the lockfile) not for the September published-protocol artifacts. Both 3.13.5 and 3.13.15 were tested for the published protocol; neither reproduces it, so D1's "cause not found" branch stands. V10 reproduces exactly on 3.13.5 (ALIASING_IMPACT.json).
