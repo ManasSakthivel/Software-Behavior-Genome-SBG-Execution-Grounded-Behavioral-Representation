@@ -1,0 +1,75 @@
+{
+ "python": "3.13.5",
+ "in_container": false,
+ "fixture_base_ids": [
+  "ds_min_heap_array",
+  "ds_ranked_set",
+  "ds_union_find",
+  "graph_alien_dict",
+  "graph_cycle_detection_dfs"
+ ],
+ "n_fixture_pairs": 148,
+ "n_evaluated": 148,
+ "evaluated_flag_mismatches_vs_frozen_v10": 0,
+ "scores_vs_frozen_v10_scored_file": {
+  "sbg_v5": {
+   "n_compared": 148,
+   "n_equal": 148,
+   "max_abs_diff": 0.0
+  },
+  "sbg_v6": {
+   "n_compared": 148,
+   "n_equal": 148,
+   "max_abs_diff": 0.0
+  },
+  "exception_fraction": {
+   "n_compared": 148,
+   "n_equal": 148,
+   "max_abs_diff": 0.0
+  },
+  "call_count": {
+   "n_compared": 148,
+   "n_equal": 148,
+   "max_abs_diff": 0.0
+  },
+  "coverage_size": {
+   "n_compared": 148,
+   "n_equal": 148,
+   "max_abs_diff": 0.0
+  }
+ },
+ "trace_hash_missing_on_evaluated_rows": 0,
+ "trace_hash_differs_fraction": 0.7365,
+ "manifest_verify_mismatches": 9,
+ "artifacts_independent_exists_after": false,
+ "n_matched_sets": 74,
+ "n_programs": 5,
+ "has_amendment1_block": true,
+ "predictors_present": [
+  "M_E",
+  "M_E+V5",
+  "M_E+V6",
+  "M_EST",
+  "M_EX",
+  "M_EX+V5",
+  "M_EX+V5+V6",
+  "M_EX+V6",
+  "M_ST",
+  "M_X",
+  "RF_EX",
+  "RF_X",
+  "call_count",
+  "coverage_size",
+  "edit",
+  "edit_reversed",
+  "exception_fraction",
+  "sbg_state",
+  "sbg_state_v6",
+  "sbg_v5",
+  "sbg_v6",
+  "static_ast",
+  "static_token",
+  "trace_hash_alpha_differs",
+  "trace_hash_differs"
+ ]
+}

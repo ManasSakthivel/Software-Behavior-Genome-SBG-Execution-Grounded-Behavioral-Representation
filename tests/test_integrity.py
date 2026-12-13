@@ -252,7 +252,11 @@ class TestSourceCompiles:
     # benchmark/datasets/ (counted by the validity audit) and one V2-era leftover
     # at benchmark/regression/controls/ctrl_reg_018_SP3.py, which no current
     # experiment reads.
-    DATA_MARKERS = ("datasets/variants", "benchmark/regression/controls")
+    # benchmark/independent holds third-party programs (MIT, see THIRD_PARTY_NOTICES.md) and
+    # their generated variants for the independent evaluation. They target CPython 3.13 (some use
+    # syntax newer than 3.11) and are parsed by tests/test_p4_*.py in the 3.13 container, so they are
+    # data here, not first-party source for the 3.9/3.11 CI interpreters.
+    DATA_MARKERS = ("datasets/variants", "benchmark/regression/controls", "benchmark/independent/")
 
     def _source_files(self):
         for path in sorted(REPO_ROOT.rglob("*.py")):

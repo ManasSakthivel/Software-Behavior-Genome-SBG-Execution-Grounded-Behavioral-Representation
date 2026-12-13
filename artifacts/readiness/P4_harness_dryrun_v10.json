@@ -329,6 +329,34 @@
       "exact_zero_rate": 0.0,
       "exact_zero_rate_changed": 0.0,
       "exact_zero_rate_equivalent": 0.0
+    },
+    "RF_X": {
+      "auroc": 0.909209,
+      "ci95_cluster_bootstrap": [
+        0.87106,
+        0.939802
+      ],
+      "pr_auc": 0.928222,
+      "train_threshold": null,
+      "sensitivity": null,
+      "specificity": null,
+      "exact_zero_rate": 0.0,
+      "exact_zero_rate_changed": 0.0,
+      "exact_zero_rate_equivalent": 0.0
+    },
+    "RF_EX": {
+      "auroc": 0.947249,
+      "ci95_cluster_bootstrap": [
+        0.921045,
+        0.967787
+      ],
+      "pr_auc": 0.948952,
+      "train_threshold": null,
+      "sensitivity": null,
+      "specificity": null,
+      "exact_zero_rate": 0.0,
+      "exact_zero_rate_changed": 0.0,
+      "exact_zero_rate_equivalent": 0.0
     }
   },
   "pre_declared_tests": {
@@ -518,6 +546,108 @@
         0.633648,
         0.768987
       ]
+    }
+  },
+  "amendment1_pre_stated": {
+    "co_primary_matched_concordance": {
+      "sbg_v5": {
+        "concordance": 0.931034,
+        "n_matched_sets": 319,
+        "ci95_cluster_bootstrap": [
+          0.897213,
+          0.957295
+        ]
+      },
+      "sbg_v6": {
+        "concordance": 0.940439,
+        "n_matched_sets": 319,
+        "ci95_cluster_bootstrap": [
+          0.912979,
+          0.962838
+        ]
+      },
+      "edit": {
+        "concordance": 0.954545,
+        "n_matched_sets": 319,
+        "ci95_cluster_bootstrap": [
+          0.933993,
+          0.972222
+        ]
+      },
+      "exception_fraction": {
+        "concordance": 0.700627,
+        "n_matched_sets": 319,
+        "ci95_cluster_bootstrap": [
+          0.633648,
+          0.768987
+        ]
+      },
+      "M_EX": {
+        "concordance": 0.854232,
+        "n_matched_sets": 319,
+        "ci95_cluster_bootstrap": [
+          0.748276,
+          0.938111
+        ]
+      },
+      "RF_X": {
+        "concordance": 0.905956,
+        "n_matched_sets": 319,
+        "ci95_cluster_bootstrap": [
+          0.871473,
+          0.935484
+        ]
+      },
+      "RF_EX": {
+        "concordance": 0.937304,
+        "n_matched_sets": 319,
+        "ci95_cluster_bootstrap": [
+          0.903114,
+          0.967213
+        ]
+      }
+    },
+    "paired_concordance_deltas": {
+      "edit_minus_sbg_v5": {
+        "delta": 0.023511,
+        "ci95": [
+          -0.010526,
+          0.062139
+        ],
+        "n_matched_sets": 319
+      },
+      "sbg_v5_minus_RF_X": {
+        "delta": 0.025078,
+        "ci95": [
+          -0.008721,
+          0.065878
+        ],
+        "n_matched_sets": 319
+      },
+      "sbg_v5_minus_RF_EX": {
+        "delta": -0.00627,
+        "ci95": [
+          -0.05287,
+          0.037994
+        ],
+        "n_matched_sets": 319
+      }
+    },
+    "pooled_auroc_deltas_not_in_holm_family": {
+      "V5_minus_RF_X": {
+        "delta": -0.012441,
+        "ci_lower": -0.042786,
+        "ci_upper": 0.024945,
+        "p_two_sided": 0.452774,
+        "n_effective": 2000
+      },
+      "V5_minus_RF_EX": {
+        "delta": -0.050481,
+        "ci_lower": -0.083637,
+        "ci_upper": -0.016989,
+        "p_two_sided": 0.005997,
+        "n_effective": 2000
+      }
     }
   },
   "per_program_auroc": {
@@ -822,6 +952,44 @@
         "note": "one class empty after exclusion"
       },
       "n_excluded_exact_zero": 510
+    },
+    "RF_X": {
+      "pessimistic": 0.881487,
+      "average": 0.909209,
+      "optimistic": 0.936931,
+      "n_cross_label_pairs_tied": 5642,
+      "excluding_exact_zero_scores": {
+        "n": 638,
+        "n_changed": 319,
+        "n_equivalent": 319,
+        "auroc_average": 0.909209,
+        "ci95_cluster_bootstrap": [
+          0.87106,
+          0.939802
+        ],
+        "pessimistic": 0.881487,
+        "optimistic": 0.936931
+      },
+      "n_excluded_exact_zero": 0
+    },
+    "RF_EX": {
+      "pessimistic": 0.943004,
+      "average": 0.947249,
+      "optimistic": 0.951494,
+      "n_cross_label_pairs_tied": 864,
+      "excluding_exact_zero_scores": {
+        "n": 638,
+        "n_changed": 319,
+        "n_equivalent": 319,
+        "auroc_average": 0.947249,
+        "ci95_cluster_bootstrap": [
+          0.921045,
+          0.967787
+        ],
+        "pessimistic": 0.943004,
+        "optimistic": 0.951494
+      },
+      "n_excluded_exact_zero": 0
     }
   },
   "dry_run_check": {

@@ -300,7 +300,7 @@ def dry_run_v10():
     mf = json.loads(MODELS.read_text())
     meta = {m["pair_id"]: m for m in jl(V10_META)}
     scored = {r["pair_id"]: r for r in jl(V10_SCORED)}
-    rows = build_rows(meta, scored)
+    rows = build_rows(meta, scored, load_forest())
     res, pop = evaluate_primary(rows, mf, "DRY RUN on frozen V10 data (reproduction check of the harness; not a result on the independent set)")
     frozen = json.loads(V10_FROZEN_EVAL.read_text())
     res = json.loads(json.dumps(res, default=str))          # normalise tuples/lists exactly as the frozen artifact was serialised
@@ -316,6 +316,18 @@ def dry_run_v10():
         for kk in ("delta", "ci_lower", "ci_upper", "p_two_sided"):
             if res["pre_declared_tests"]["deltas"][k][kk] != v[kk]:
                 mism.append(f"delta {k}.{kk}")
+    # Amendment-1 reproduction checks on frozen V10 numbers (forest AUROC vs P2_1; concordance vs the frozen V10 evaluation and the post-hoc supplement)
+    p21 = json.loads(P21.read_text())["datasets"]["V10"]["methods"]
+    for k, key in (("RF_X", "RF_X_tuned"), ("RF_EX", "RF_EX_tuned")):
+        if res["predictors"][k]["auroc"] != p21[key]["auroc"]:
+            mism.append(f"{k} auroc {res['predictors'][k]['auroc']} vs P2_1 {p21[key]['auroc']}")
+    for p, b in frozen["matched_set_concordance"].items():
+        if res["matched_set_concordance"][p] != b:
+            mism.append(f"matched_set_concordance {p}")
+    ph = json.loads(V10_POSTHOC.read_text())["matched_concordance_edit_minus_sbg_v5"]
+    got = res["amendment1_pre_stated"]["paired_concordance_deltas"]["edit_minus_sbg_v5"]
+    if got["delta"] != ph["delta"] or got["ci95"] != ph["ci95"]:
+        mism.append(f"edit_minus_sbg_v5 concordance delta {got} vs {ph}")
     res["dry_run_check"] = {"compared_with": str(V10_FROZEN_EVAL.relative_to(REPO)), "mismatches": mism,
                             "sbg_v5_auroc_rounded_4dp": round(res["predictors"]["sbg_v5"]["auroc"], 4), "frozen_value_in_artifact": frozen["predictors"]["sbg_v5"]["auroc"],
                             "reproduces_frozen_0.897_at_3dp": round(res["predictors"]["sbg_v5"]["auroc"], 3) == 0.897 and not mism,
@@ -328,36 +340,66 @@ def dry_run_v10():
 
 
 # ---------------------------------------------------------------------------------------------------------------------
+# trace hash (Amendment 1 (b)): sha256 over the flattened event sequence the frozen extraction hands to extract_temporal (all runs, all inputs, in order).
+# raw   = (event_type, function_name, depth) per event;  alpha = same with function names replaced by the index of first appearance.
+# Captured by wrapping extraction.extract_temporal in the worker process (no frozen file is edited).
+# ---------------------------------------------------------------------------------------------------------------------
+def event_hashes(events):
+    raw, alpha, names = hashlib.sha256(), hashlib.sha256(), {}
+    for ev in events:
+        n = str(ev["function_name"])
+        raw.update(f'{ev["event_type"]}|{n}|{ev["depth"]}\n'.encode())
+        alpha.update(f'{ev["event_type"]}|{names.setdefault(n, len(names))}|{ev["depth"]}\n'.encode())
+    return {"raw": raw.hexdigest(), "alpha": alpha.hexdigest(), "n_events": len(events)}
+
+
+# ---------------------------------------------------------------------------------------------------------------------
 # frozen scoring run (copied from experiments/final/score_v6_experimental.py; the frozen extraction is imported unchanged)
 # ---------------------------------------------------------------------------------------------------------------------
-def _worker(prog, only=None):
+def _worker(prog, only=None, pairs_file=None):
     from experiments.final import extraction as ex
     from score_v6_experimental import DualGenome
     ex._state_genome = DualGenome()
-    pairs = [p for p in jl(IND / "pairs.jsonl") if p["base_id"] == prog and (only is None or p["pair_id"] == only)]
+    cap, hashes = {}, {}
+    orig_temporal = ex.extract_temporal
+
+    def wrapped(events, *a, **k):
+        cap["h"] = event_hashes(events)
+        return orig_temporal(events, *a, **k)
+    ex.extract_temporal = wrapped
+
+    def record(path, cache):
+        cap.clear()
+        rec = ex.extract_program(str(REPO / path), cache, "output_free_v8")
+        if "h" in cap:
+            hashes[path] = cap["h"]
+        return rec
+    pairs = [p for p in jl(pairs_file or IND / "pairs.jsonl") if p["base_id"] == prog and (only is None or p["pair_id"] == only)]
     cache, rows = {}, []
     for p in pairs:
         re.purge()
-        A = ex.extract_program(str(REPO / p["base_path"]), cache, "output_free_v8")
-        B = ex.extract_program(str(REPO / p["variant_path"]), cache, "output_free_v8")
+        A = record(p["base_path"], cache)
+        B = record(p["variant_path"], cache)
         row = {"pair_id": p["pair_id"], "base_id": p["base_id"], "split": "test", "evaluated": False}
         sc = ex.score_pair(A, B)
         if sc is not None:
             d6 = ex._state_genome.b.distance(A.state.g6, B.state.g6)
             d3, dt = sc["sbg_v3"], sc["sbg_temporal"]
-            row.update(evaluated=True, scores=sc, sbg_state_v6=round(d6, 9), sbg_v6=round(min(1.0, max(0.0, W_V3 * d3 + W_T * dt + W_S * d6)), 9))
+            row.update(evaluated=True, scores=sc, sbg_state_v6=round(d6, 9), sbg_v6=round(min(1.0, max(0.0, W_V3 * d3 + W_T * dt + W_S * d6)), 9),
+                       trace_hash={"base": hashes.get(p["base_path"]) or {"raw": None, "alpha": None}, "variant": hashes.get(p["variant_path"]) or {"raw": None, "alpha": None}})
         else:
             row["failure"] = (A.failure_kind or B.failure_kind)
         rows.append(row)
     print("@@" + json.dumps(rows))
 
 
-def _score_all(workers):
-    progs = sorted({p["base_id"] for p in jl(IND / "pairs.jsonl")})
+def _score_all(workers, pairs_file, scored_path):
+    allp = jl(pairs_file)
+    progs = sorted({p["base_id"] for p in allp})
     env = dict(os.environ, PYTHONHASHSEED="0", P4_FROZEN_WORKER="1")
 
     def attempt(pr, only, timeout):
-        cmd = [sys.executable, "-B", __file__, "--worker", pr] + (["--only", only] if only else [])
+        cmd = [sys.executable, "-B", __file__, "--worker", pr, "--pairs", str(pairs_file)] + (["--only", only] if only else [])
         try:
             o = subprocess.run(cmd, cwd=REPO, env=env, capture_output=True, text=True, timeout=timeout)
         except subprocess.TimeoutExpired:
@@ -370,7 +412,7 @@ def _score_all(workers):
         if got is not None:
             return pr, got
         got = []                                         # mechanical fallback, score-independent (as score_v6_experimental.py)
-        for p in [q for q in jl(IND / "pairs.jsonl") if q["base_id"] == pr]:
+        for p in [q for q in allp if q["base_id"] == pr]:
             r = attempt(pr, p["pair_id"], 120)
             got += r if r else [{"pair_id": p["pair_id"], "base_id": pr, "split": "test", "evaluated": False, "failure": "harness_timeout"}]
         return pr, got
@@ -380,8 +422,65 @@ def _score_all(workers):
             print(pr, len(got), flush=True)
             for r in got:
                 rows[r["pair_id"]] = r
-    order = [p["pair_id"] for p in jl(IND / "pairs.jsonl")]
-    SCORED.write_text("".join(json.dumps(rows[i]) + "\n" for i in order if i in rows))
+    order = [p["pair_id"] for p in allp]
+    guarded_write(scored_path, "".join(json.dumps(rows[i]) + "\n" for i in order if i in rows))
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# write guard: the frozen run may write only inside FROZEN_OUTDIR; a rehearsal may write anywhere EXCEPT inside (or at) FROZEN_OUTDIR
+# ---------------------------------------------------------------------------------------------------------------------
+_MODE = {"rehearsal": False}
+
+
+def inside(path, root):
+    path, root = pathlib.Path(path).resolve(), pathlib.Path(root).resolve()
+    return path == root or root in path.parents
+
+
+def check_writable(path, rehearsal):
+    """Raise SystemExit when `path` is not an allowed write target for the current mode."""
+    if rehearsal and inside(path, FROZEN_OUTDIR):
+        raise SystemExit(f"REFUSED: the rehearsal may never write into artifacts/independent ({path})")
+    if not rehearsal and not inside(path, FROZEN_OUTDIR):
+        raise SystemExit(f"REFUSED: the frozen run writes only into artifacts/independent ({path})")
+
+
+def guarded_write(path, text):
+    check_writable(path, _MODE["rehearsal"])
+    pathlib.Path(path).write_text(text)
+
+
+def run_pipeline(outdir, pairs_file, status, workers, in_container, rehearsal):
+    """Trace + score every pair of `pairs_file`, evaluate, write three files into `outdir`.  The ONE code path of both the frozen run and the rehearsal."""
+    _MODE["rehearsal"] = rehearsal
+    scored_p, eval_p, rec_p = outdir / "pairs_independent_v6exp.jsonl", outdir / "INDEPENDENT_EVALUATION.json", outdir / "RUN_RECORD.json"
+    for q in (scored_p, eval_p, rec_p):
+        check_writable(q, rehearsal)
+    _score_all(workers, pairs_file, scored_p)
+    mf = json.loads(MODELS.read_text())
+    forest = load_forest()
+    meta = {m["pair_id"]: m for m in jl(pairs_file)}
+    scored = {r["pair_id"]: r for r in jl(scored_p)}
+    rows = build_rows(meta, scored, forest)
+    res, pop = evaluate_primary(rows, mf, status, freeze_sha() if fm.MANIFEST.exists() else None)
+    res["extras"] = evaluate_extras(rows, mf, pop, meta)
+    guarded_write(eval_p, json.dumps(res, indent=2, default=str) + "\n")
+    guarded_write(rec_p, json.dumps({"python": platform.python_version(), "platform": platform.platform(), "scored_file_sha256": fm.sha(scored_p),
+                                     "manifest_sha256": fm.sha(fm.MANIFEST) if fm.MANIFEST.exists() else None, "evaluation_sha256": fm.sha(eval_p),
+                                     "forest_sha256": fm.sha(FOREST), "in_container": in_container, "rehearsal": rehearsal,
+                                     "pythonhashseed": os.environ.get("PYTHONHASHSEED")}, indent=1) + "\n")
+    print(("REHEARSAL " if rehearsal else "independent: ") + f"n_pairs {res['n_pairs']} sets {res['n_matched_sets']} programs {res['n_programs']} unevaluated {res['n_unevaluated']}")
+    for p in ("sbg_v5", "sbg_v6", "edit", "exception_fraction", "M_EX", "RF_X", "RF_EX", "trace_hash_differs"):
+        b = res["predictors"].get(p)
+        if b:
+            print(f"  {p:22s} AUROC {b['auroc']:.4f} {b['ci95_cluster_bootstrap']}")
+    return res, pop, rows, scored
+
+
+FROZEN_STATUS = ("PREREGISTERED SINGLE RUN of the pre-declared hypotheses H1-H6 on stratum S1 (plan with Amendment 1 timestamped by its git commit and an annotated tag; "
+                 "dataset, models, forests, scorer and harness frozen in benchmark/independent/FREEZE_MANIFEST.json before any pair was scored). "
+                 "V6 arm is EXPERIMENTAL. Amendment-1 comparators (matched-set concordance, trace-hash inequality, tuned execution-statistics forests) are pre-stated, "
+                 "outside the Holm family. Programs are written by third parties but the variants are synthetic and labels are dynamic-oracle labels on declared inputs only.")
 
 
 def frozen_run(args):
@@ -393,32 +492,102 @@ def frozen_run(args):
     bad = fm.verify(quiet=True)
     if bad:
         raise SystemExit("REFUSED: FREEZE_MANIFEST hash mismatch:\n  " + "\n  ".join(bad[:25]))
-    OUTDIR.mkdir(parents=True, exist_ok=True)
-    existing = [p for p in OUTDIR.iterdir() if p.name != ".gitkeep"]
+    want_py = json.loads(fm.MANIFEST.read_text()).get("environment", {}).get("interpreter_version")
+    if want_py != platform.python_version():
+        raise SystemExit(f"REFUSED: interpreter {platform.python_version()} differs from the manifest's {want_py}")
+    _MODE["rehearsal"] = False
+    FROZEN_OUTDIR.mkdir(parents=True, exist_ok=True)
+    existing = [p for p in FROZEN_OUTDIR.iterdir() if p.name != ".gitkeep"]
     if existing:
         raise SystemExit("REFUSED: artifacts/independent is not empty (single-run rule): " + ", ".join(p.name for p in existing))
-    _score_all(args.workers)
-    mf = json.loads(MODELS.read_text())
-    meta = {m["pair_id"]: m for m in jl(IND / "pairs.jsonl")}
-    scored = {r["pair_id"]: r for r in jl(SCORED)}
-    rows = build_rows(meta, scored)
-    status = ("CONFIRMATORY-BY-FREEZE for the pre-declared hypotheses H1-H6 on stratum S1 (single run; dataset, models, scorer, harness frozen in "
-              "benchmark/independent/FREEZE_MANIFEST.json before any pair was scored). V6 arm is EXPERIMENTAL. Programs are written by third parties but the "
-              "variants are synthetic and labels are dynamic-oracle labels on declared inputs only.")
-    res, pop = evaluate_primary(rows, mf, status, freeze_sha())
-    res["extras"] = evaluate_extras(rows, mf, pop, meta)
-    EVAL_OUT.write_text(json.dumps(res, indent=2, default=str) + "\n")
-    RUN_RECORD.write_text(json.dumps({"python": platform.python_version(), "platform": platform.platform(), "scored_file_sha256": fm.sha(SCORED),
-                                      "manifest_sha256": fm.sha(fm.MANIFEST), "evaluation_sha256": fm.sha(EVAL_OUT), "in_container": in_container,
-                                      "pythonhashseed": os.environ.get("PYTHONHASHSEED")}, indent=1) + "\n")
-    print("independent: n_pairs", res["n_pairs"], "sets", res["n_matched_sets"], "programs", res["n_programs"], "unevaluated", res["n_unevaluated"])
-    for p in ("sbg_v5", "sbg_v6", "edit", "exception_fraction", "M_EX"):
-        b = res["predictors"][p]
-        print(f"  {p:18s} AUROC {b['auroc']:.4f} {b['ci95_cluster_bootstrap']}")
+    try:
+        run_pipeline(FROZEN_OUTDIR, IND / "pairs.jsonl", FROZEN_STATUS, args.workers, in_container, rehearsal=False)
+    except BaseException as exc:                                                       # noqa: BLE001  (crash rule, plan Amendment 1)
+        if [p for p in FROZEN_OUTDIR.iterdir() if p.name != ".gitkeep"]:
+            guarded_write(FROZEN_OUTDIR / "RUN_ERROR.json", json.dumps({"error": repr(exc), "traceback": traceback.format_exc(),
+                                                                          "rule": "a score file was written: NO rerun is allowed; report the partial output as is"}, indent=1) + "\n")
+            print("CRASH AFTER A SCORE FILE WAS WRITTEN: no rerun allowed; partial output stays as is (RUN_ERROR.json)", file=sys.stderr)
+        else:
+            print("CRASH BEFORE ANY SCORE FILE WAS WRITTEN: fix and rerun is allowed; log the failure and the fix in reports/readiness/PHASE_4_REPORT.md", file=sys.stderr)
+        raise
 
 
 def freeze_sha():
     return fm.sha(fm.MANIFEST)
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# rehearsal on a V10 fixture
+# ---------------------------------------------------------------------------------------------------------------------
+FIXTURE_RULE = ("From benchmark/datasets/v10_independent/pairs_test.jsonl and artifacts/final/pairs_v10_test_v6exp.jsonl, take the matched-complete evaluated population "
+                "(as evaluate_v10); sort base programs by base_id; choose the first 5 programs whose matched-complete pairs contain both classes (CHANGED and EQUIVALENT); "
+                "the fixture is ALL pairs of those programs in pairs_test.jsonl.")
+
+
+def fixture_from_rule():
+    meta = {m["pair_id"]: m for m in jl(V10_META)}
+    scored = {r["pair_id"]: r for r in jl(V10_SCORED)}
+    pop = matched_population(build_rows(meta, scored))
+    by = collections.defaultdict(set)
+    for r in pop:
+        by[r["base_id"]].add(r["label"])
+    chosen = [b for b in sorted(by) if by[b] == {0, 1}][:5]
+    return {"artifact": "P4_REHEARSAL_FIXTURE", "rule": FIXTURE_RULE, "source": "benchmark/datasets/v10_independent/pairs_test.jsonl", "base_ids": chosen,
+            "pair_ids": [pid for pid, m in meta.items() if m["base_id"] in chosen]}
+
+
+def write_fixture():
+    if FIXTURE.exists():
+        raise SystemExit("REFUSED: fixture already exists")
+    FIXTURE.write_text(json.dumps(fixture_from_rule(), indent=1) + "\n")
+    print("wrote", FIXTURE)
+
+
+def rehearsal(args):
+    outdir = pathlib.Path(args.rehearsal_dir) if args.rehearsal_dir else REHEARSAL_DEFAULT
+    check_writable(outdir, True)                                                       # refuses artifacts/independent and anything inside it
+    fx = json.loads(FIXTURE.read_text())
+    if fx != fixture_from_rule():
+        raise SystemExit("REFUSED: REHEARSAL_FIXTURE.json does not match its stated rule")
+    if outdir.exists() and any(outdir.iterdir()):
+        raise SystemExit(f"REFUSED: rehearsal directory is not empty ({outdir})")
+    outdir.mkdir(parents=True, exist_ok=True)
+    meta = {m["pair_id"]: m for m in jl(V10_META)}
+    pairs_file = outdir / "fixture_pairs.jsonl"
+    _MODE["rehearsal"] = True
+    guarded_write(pairs_file, "".join(json.dumps(meta[i]) + "\n" for i in fx["pair_ids"]))
+    in_container = pathlib.Path("/run/.containerenv").exists() or pathlib.Path("/.dockerenv").exists()
+    status = "REHEARSAL on 5 V10 fixture programs (same pipeline as the frozen run); NOT a result; V10 is same-author data already analysed"
+    res, pop, rows, scored = run_pipeline(outdir, pairs_file, status, args.workers, in_container, rehearsal=True)
+    # determinism check against the frozen V10 scores of the same pairs (report only; not an assertion)
+    frozen = {r["pair_id"]: r for r in jl(V10_SCORED)}
+    cmp_ = {k: {"n_compared": 0, "n_equal": 0, "max_abs_diff": 0.0} for k in ("sbg_v5", "sbg_v6", "exception_fraction", "call_count", "coverage_size")}
+    n_eval_mismatch = 0
+    for pid, r in scored.items():
+        f = frozen[pid]
+        if bool(r["evaluated"]) != bool(f["evaluated"]):
+            n_eval_mismatch += 1
+        if r["evaluated"] and f["evaluated"]:
+            for k, c in cmp_.items():
+                a = r["sbg_v6"] if k == "sbg_v6" else r["scores"][k]
+                b = f["sbg_v6"] if k == "sbg_v6" else f["scores"][k]
+                c["n_compared"] += 1
+                c["n_equal"] += int(a == b)
+                c["max_abs_diff"] = max(c["max_abs_diff"], abs(a - b))
+    th = [r["trace_hash"] for r in scored.values() if r.get("trace_hash")]
+    bad = fm.verify(quiet=True)
+    rec = {"python": platform.python_version(), "in_container": in_container, "fixture_base_ids": fx["base_ids"], "n_fixture_pairs": len(fx["pair_ids"]),
+           "n_evaluated": sum(1 for r in scored.values() if r["evaluated"]), "evaluated_flag_mismatches_vs_frozen_v10": n_eval_mismatch, "scores_vs_frozen_v10_scored_file": cmp_,
+           "trace_hash_missing_on_evaluated_rows": sum(1 for t in th if None in (t["base"]["raw"], t["variant"]["raw"])),
+           "trace_hash_differs_fraction": round(sum(1 for t in th if t["base"]["raw"] != t["variant"]["raw"]) / max(1, len(th)), 4),
+           "manifest_verify_mismatches": len(bad), "artifacts_independent_exists_after": FROZEN_OUTDIR.exists(),
+           "n_matched_sets": res["n_matched_sets"], "n_programs": res["n_programs"], "has_amendment1_block": "amendment1_pre_stated" in res,
+           "predictors_present": sorted(res["predictors"])}
+    guarded_write(outdir / "REHEARSAL_RECORD.json", json.dumps(rec, indent=1) + "\n")
+    print("rehearsal record:", outdir / "REHEARSAL_RECORD.json")
+    if FROZEN_OUTDIR.exists() and any(FROZEN_OUTDIR.iterdir()):
+        raise SystemExit("REHEARSAL INVARIANT VIOLATED: artifacts/independent is not empty")
+    return rec
 
 
 def main(argv=None):
@@ -428,18 +597,28 @@ def main(argv=None):
     ap.add_argument("--score", action="store_true")
     ap.add_argument("--confirm-frozen-run", action="store_true")
     ap.add_argument("--allow-host", action="store_true")
+    ap.add_argument("--rehearsal", action="store_true")
+    ap.add_argument("--rehearsal-dir")
+    ap.add_argument("--write-fixture", action="store_true")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--worker")
     ap.add_argument("--only")
+    ap.add_argument("--pairs")
     a = ap.parse_args(argv)
     if a.worker:
         if os.environ.get("P4_FROZEN_WORKER") != "1":
             raise SystemExit("REFUSED: --worker is internal to the frozen scoring run")
-        _worker(a.worker, a.only)
+        _worker(a.worker, a.only, pathlib.Path(a.pairs) if a.pairs else None)
     elif a.dry_run_v10:
         dry_run_v10()
     elif a.verify_manifest:
         raise SystemExit(1 if fm.verify() else 0)
+    elif a.write_fixture:
+        write_fixture()
+    elif a.rehearsal:
+        if a.score or a.confirm_frozen_run:
+            raise SystemExit("REFUSED: --rehearsal cannot be combined with --score/--confirm-frozen-run")
+        rehearsal(a)
     elif a.score:
         frozen_run(a)
     else:
