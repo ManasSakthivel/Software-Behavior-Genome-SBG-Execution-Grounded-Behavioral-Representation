@@ -1,0 +1,688 @@
+{
+ "label": "EXPLORATORY diagnostic; scratch re-runs on Mac, CPython 3.13.5, PYTHONHASHSEED=0",
+ "datasets": [
+  {
+   "dataset": "V10 test",
+   "frozen_file": "artifacts/final/pairs_v10_test_v6exp.jsonl",
+   "n_evaluated": {
+    "frozen": 641,
+    "fixed": 641,
+    "revert": 641,
+    "common": 641
+   },
+   "frozen_vs_fixed": {
+    "n": 641,
+    "auroc": {
+     "sbg_v5": {
+      "a": 0.8970482291321872,
+      "b": 0.8970482291321872
+     },
+     "sbg_v3": {
+      "a": 0.8818561498471543,
+      "b": 0.8818561498471543
+     },
+     "sbg_state": {
+      "a": 0.9175363616892852,
+      "b": 0.9175363616892852
+     },
+     "sbg_temporal": {
+      "a": 0.8075410346774664,
+      "b": 0.8075410346774664
+     }
+    },
+    "max_abs_diff": {
+     "sbg_v5": 0.0,
+     "sbg_v3": 0.0,
+     "sbg_state": 0.0,
+     "sbg_temporal": 0.0
+    },
+    "pairs_changed": {
+     "sbg_v5": [],
+     "sbg_v3": [],
+     "sbg_state": [],
+     "sbg_temporal": []
+    }
+   },
+   "frozen_vs_revert": {
+    "n": 641,
+    "auroc": {
+     "sbg_v5": {
+      "a": 0.8970482291321872,
+      "b": 0.8970482291321872
+     },
+     "sbg_v3": {
+      "a": 0.8818561498471543,
+      "b": 0.8818561498471543
+     },
+     "sbg_state": {
+      "a": 0.9175363616892852,
+      "b": 0.9175363616892852
+     },
+     "sbg_temporal": {
+      "a": 0.8075410346774664,
+      "b": 0.8075410346774664
+     }
+    },
+    "max_abs_diff": {
+     "sbg_v5": 0.0,
+     "sbg_v3": 0.0,
+     "sbg_state": 0.0,
+     "sbg_temporal": 0.0
+    },
+    "pairs_changed": {
+     "sbg_v5": [],
+     "sbg_v3": [],
+     "sbg_state": [],
+     "sbg_temporal": []
+    }
+   },
+   "fixed_vs_revert": {
+    "n": 641,
+    "auroc": {
+     "sbg_v5": {
+      "a": 0.8970482291321872,
+      "b": 0.8970482291321872
+     },
+     "sbg_v3": {
+      "a": 0.8818561498471543,
+      "b": 0.8818561498471543
+     },
+     "sbg_state": {
+      "a": 0.9175363616892852,
+      "b": 0.9175363616892852
+     },
+     "sbg_temporal": {
+      "a": 0.8075410346774664,
+      "b": 0.8075410346774664
+     }
+    },
+    "max_abs_diff": {
+     "sbg_v5": 0.0,
+     "sbg_v3": 0.0,
+     "sbg_state": 0.0,
+     "sbg_temporal": 0.0
+    },
+    "pairs_changed": {
+     "sbg_v5": [],
+     "sbg_v3": [],
+     "sbg_state": [],
+     "sbg_temporal": []
+    }
+   }
+  },
+  {
+   "dataset": "V9c-val",
+   "frozen_file": "artifacts/final/pairs_v9c_val_output_free_v8.jsonl+artifacts/final/pairs_v8val_output_free_v8.jsonl",
+   "n_evaluated": {
+    "frozen": 675,
+    "fixed": 434,
+    "revert": 434,
+    "common": 434
+   },
+   "frozen_vs_fixed": {
+    "n": 434,
+    "auroc": {
+     "sbg_v5": {
+      "a": 0.752951919809718,
+      "b": 0.752951919809718
+     },
+     "sbg_v3": {
+      "a": 0.7415158851512063,
+      "b": 0.7415158851512063
+     },
+     "sbg_state": {
+      "a": 0.7633792048929664,
+      "b": 0.7633792048929664
+     },
+     "sbg_temporal": {
+      "a": 0.6195633707101597,
+      "b": 0.6195633707101597
+     }
+    },
+    "max_abs_diff": {
+     "sbg_v5": 0.0,
+     "sbg_v3": 0.0,
+     "sbg_state": 0.0,
+     "sbg_temporal": 0.0
+    },
+    "pairs_changed": {
+     "sbg_v5": [],
+     "sbg_v3": [],
+     "sbg_state": [],
+     "sbg_temporal": []
+    }
+   },
+   "frozen_vs_revert": {
+    "n": 434,
+    "auroc": {
+     "sbg_v5": {
+      "a": 0.752951919809718,
+      "b": 0.752951919809718
+     },
+     "sbg_v3": {
+      "a": 0.7415158851512063,
+      "b": 0.7415158851512063
+     },
+     "sbg_state": {
+      "a": 0.7633792048929664,
+      "b": 0.7633792048929664
+     },
+     "sbg_temporal": {
+      "a": 0.6195633707101597,
+      "b": 0.6195633707101597
+     }
+    },
+    "max_abs_diff": {
+     "sbg_v5": 0.0,
+     "sbg_v3": 0.0,
+     "sbg_state": 0.0,
+     "sbg_temporal": 0.0
+    },
+    "pairs_changed": {
+     "sbg_v5": [],
+     "sbg_v3": [],
+     "sbg_state": [],
+     "sbg_temporal": []
+    }
+   },
+   "fixed_vs_revert": {
+    "n": 434,
+    "auroc": {
+     "sbg_v5": {
+      "a": 0.752951919809718,
+      "b": 0.752951919809718
+     },
+     "sbg_v3": {
+      "a": 0.7415158851512063,
+      "b": 0.7415158851512063
+     },
+     "sbg_state": {
+      "a": 0.7633792048929664,
+      "b": 0.7633792048929664
+     },
+     "sbg_temporal": {
+      "a": 0.6195633707101597,
+      "b": 0.6195633707101597
+     }
+    },
+    "max_abs_diff": {
+     "sbg_v5": 0.0,
+     "sbg_v3": 0.0,
+     "sbg_state": 0.0,
+     "sbg_temporal": 0.0
+    },
+    "pairs_changed": {
+     "sbg_v5": [],
+     "sbg_v3": [],
+     "sbg_state": [],
+     "sbg_temporal": []
+    }
+   }
+  },
+  {
+   "dataset": "QuixBugs canonical v7",
+   "frozen_file": "artifacts/final/pairs_quixbugs_canonical_output_free_v7.jsonl",
+   "n_evaluated": {
+    "frozen": 152,
+    "fixed": 151,
+    "revert": 151,
+    "common": 151
+   },
+   "frozen_vs_fixed": {
+    "n": 151,
+    "auroc": {
+     "sbg_v5": {
+      "a": 0.37202380952380953,
+      "b": 0.37637362637362637
+     },
+     "sbg_v3": {
+      "a": 0.4384157509157509,
+      "b": 0.457760989010989
+     },
+     "sbg_state": {
+      "a": 0.5709706959706959,
+      "b": 0.5860805860805861
+     },
+     "sbg_temporal": {
+      "a": 0.42628205128205127,
+      "b": 0.42628205128205127
+     }
+    },
+    "max_abs_diff": {
+     "sbg_v5": 0.02596870100000001,
+     "sbg_v3": 0.05247735,
+     "sbg_state": 0.06779661,
+     "sbg_temporal": 0.0
+    },
+    "pairs_changed": {
+     "sbg_v5": [
+      "quixbugs__next_palindrome__sp-2_s0__canonical",
+      "quixbugs__next_palindrome__sp-3_s0__canonical",
+      "quixbugs__powerset__bug__canonical",
+      "quixbugs__powerset__sp-1_s0__canonical",
+      "quixbugs__powerset__sp-2_s0__canonical",
+      "quixbugs__powerset__sp-3_s0__canonical"
+     ],
+     "sbg_v3": [
+      "quixbugs__next_palindrome__sp-2_s0__canonical",
+      "quixbugs__next_palindrome__sp-3_s0__canonical",
+      "quixbugs__powerset__bug__canonical"
+     ],
+     "sbg_state": [
+      "quixbugs__next_palindrome__sp-2_s0__canonical",
+      "quixbugs__next_palindrome__sp-3_s0__canonical",
+      "quixbugs__powerset__bug__canonical",
+      "quixbugs__powerset__sp-1_s0__canonical",
+      "quixbugs__powerset__sp-2_s0__canonical",
+      "quixbugs__powerset__sp-3_s0__canonical"
+     ],
+     "sbg_temporal": []
+    }
+   },
+   "frozen_vs_revert": {
+    "n": 151,
+    "auroc": {
+     "sbg_v5": {
+      "a": 0.37202380952380953,
+      "b": 0.38026556776556775
+     },
+     "sbg_v3": {
+      "a": 0.4384157509157509,
+      "b": 0.44276556776556775
+     },
+     "sbg_state": {
+      "a": 0.5709706959706959,
+      "b": 0.581959706959707
+     },
+     "sbg_temporal": {
+      "a": 0.42628205128205127,
+      "b": 0.42628205128205127
+     }
+    },
+    "max_abs_diff": {
+     "sbg_v5": 0.027032326,
+     "sbg_v3": 0.05247735,
+     "sbg_state": 0.003174603,
+     "sbg_temporal": 0.0
+    },
+    "pairs_changed": {
+     "sbg_v5": [
+      "quixbugs__powerset__bug__canonical",
+      "quixbugs__powerset__sp-1_s0__canonical",
+      "quixbugs__powerset__sp-2_s0__canonical",
+      "quixbugs__powerset__sp-3_s0__canonical"
+     ],
+     "sbg_v3": [
+      "quixbugs__powerset__sp-1_s0__canonical",
+      "quixbugs__powerset__sp-3_s0__canonical"
+     ],
+     "sbg_state": [
+      "quixbugs__powerset__bug__canonical",
+      "quixbugs__powerset__sp-1_s0__canonical",
+      "quixbugs__powerset__sp-2_s0__canonical",
+      "quixbugs__powerset__sp-3_s0__canonical"
+     ],
+     "sbg_temporal": []
+    }
+   },
+   "fixed_vs_revert": {
+    "n": 151,
+    "auroc": {
+     "sbg_v5": {
+      "a": 0.37637362637362637,
+      "b": 0.38026556776556775
+     },
+     "sbg_v3": {
+      "a": 0.457760989010989,
+      "b": 0.44276556776556775
+     },
+     "sbg_state": {
+      "a": 0.5860805860805861,
+      "b": 0.581959706959707
+     },
+     "sbg_temporal": {
+      "a": 0.42628205128205127,
+      "b": 0.42628205128205127
+     }
+    },
+    "max_abs_diff": {
+     "sbg_v5": 0.026238675000000003,
+     "sbg_v3": 0.05247735,
+     "sbg_state": 0.06779661,
+     "sbg_temporal": 0.0
+    },
+    "pairs_changed": {
+     "sbg_v5": [
+      "quixbugs__next_palindrome__sp-2_s0__canonical",
+      "quixbugs__next_palindrome__sp-3_s0__canonical",
+      "quixbugs__powerset__bug__canonical",
+      "quixbugs__powerset__sp-1_s0__canonical",
+      "quixbugs__powerset__sp-2_s0__canonical",
+      "quixbugs__powerset__sp-3_s0__canonical"
+     ],
+     "sbg_v3": [
+      "quixbugs__next_palindrome__sp-2_s0__canonical",
+      "quixbugs__next_palindrome__sp-3_s0__canonical",
+      "quixbugs__powerset__bug__canonical",
+      "quixbugs__powerset__sp-1_s0__canonical",
+      "quixbugs__powerset__sp-3_s0__canonical"
+     ],
+     "sbg_state": [
+      "quixbugs__next_palindrome__sp-2_s0__canonical",
+      "quixbugs__next_palindrome__sp-3_s0__canonical",
+      "quixbugs__powerset__sp-2_s0__canonical"
+     ],
+     "sbg_temporal": []
+    }
+   }
+  },
+  {
+   "dataset": "QuixBugs declared v7",
+   "frozen_file": "artifacts/final/pairs_quixbugs_declared_output_free_v7.jsonl",
+   "n_evaluated": {
+    "frozen": 99,
+    "fixed": 103,
+    "revert": 100,
+    "common": 97
+   },
+   "frozen_vs_fixed": {
+    "n": 97,
+    "auroc": {
+     "sbg_v5": {
+      "a": 0.6956521739130435,
+      "b": 0.6956521739130435
+     },
+     "sbg_v3": {
+      "a": 0.6213278495887191,
+      "b": 0.6213278495887191
+     },
+     "sbg_state": {
+      "a": 0.7391304347826086,
+      "b": 0.7391304347826086
+     },
+     "sbg_temporal": {
+      "a": 0.663924794359577,
+      "b": 0.663924794359577
+     }
+    },
+    "max_abs_diff": {
+     "sbg_v5": 0.03979998399999998,
+     "sbg_v3": 0.009124225,
+     "sbg_state": 0.04609744399999999,
+     "sbg_temporal": 0.09485404000000003
+    },
+    "pairs_changed": {
+     "sbg_v5": [
+      "quixbugs__sieve__bug__declared"
+     ],
+     "sbg_v3": [
+      "quixbugs__sieve__bug__declared"
+     ],
+     "sbg_state": [
+      "quixbugs__sieve__bug__declared"
+     ],
+     "sbg_temporal": [
+      "quixbugs__sieve__bug__declared"
+     ]
+    }
+   },
+   "frozen_vs_revert": {
+    "n": 97,
+    "auroc": {
+     "sbg_v5": {
+      "a": 0.6956521739130435,
+      "b": 0.6956521739130435
+     },
+     "sbg_v3": {
+      "a": 0.6213278495887191,
+      "b": 0.6213278495887191
+     },
+     "sbg_state": {
+      "a": 0.7391304347826086,
+      "b": 0.7391304347826086
+     },
+     "sbg_temporal": {
+      "a": 0.663924794359577,
+      "b": 0.663924794359577
+     }
+    },
+    "max_abs_diff": {
+     "sbg_v5": 0.03979998399999998,
+     "sbg_v3": 0.009124225,
+     "sbg_state": 0.04609744399999999,
+     "sbg_temporal": 0.09485404000000003
+    },
+    "pairs_changed": {
+     "sbg_v5": [
+      "quixbugs__sieve__bug__declared"
+     ],
+     "sbg_v3": [
+      "quixbugs__sieve__bug__declared"
+     ],
+     "sbg_state": [
+      "quixbugs__sieve__bug__declared"
+     ],
+     "sbg_temporal": [
+      "quixbugs__sieve__bug__declared"
+     ]
+    }
+   },
+   "fixed_vs_revert": {
+    "n": 97,
+    "auroc": {
+     "sbg_v5": {
+      "a": 0.6956521739130435,
+      "b": 0.6956521739130435
+     },
+     "sbg_v3": {
+      "a": 0.6213278495887191,
+      "b": 0.6213278495887191
+     },
+     "sbg_state": {
+      "a": 0.7391304347826086,
+      "b": 0.7391304347826086
+     },
+     "sbg_temporal": {
+      "a": 0.663924794359577,
+      "b": 0.663924794359577
+     }
+    },
+    "max_abs_diff": {
+     "sbg_v5": 0.0,
+     "sbg_v3": 0.0,
+     "sbg_state": 0.0,
+     "sbg_temporal": 0.0
+    },
+    "pairs_changed": {
+     "sbg_v5": [],
+     "sbg_v3": [],
+     "sbg_state": [],
+     "sbg_temporal": []
+    }
+   }
+  },
+  {
+   "dataset": "BugsInPy v7",
+   "frozen_file": "artifacts/final/pairs_bugsinpy_output_free_v7.jsonl",
+   "n_evaluated": {
+    "frozen": 147,
+    "fixed": 147,
+    "revert": 147,
+    "common": 147
+   },
+   "frozen_vs_fixed": {
+    "n": 147,
+    "auroc": {
+     "sbg_v5": {
+      "a": 0.4099171652093879,
+      "b": 0.4099171652093879
+     },
+     "sbg_v3": {
+      "a": 0.43971468016566956,
+      "b": 0.43971468016566956
+     },
+     "sbg_state": {
+      "a": 0.5115048320294524,
+      "b": 0.5115048320294524
+     },
+     "sbg_temporal": {
+      "a": 0.3991026231017027,
+      "b": 0.3991026231017027
+     }
+    },
+    "max_abs_diff": {
+     "sbg_v5": 0.000651796999999954,
+     "sbg_v3": 0.0013035930000000195,
+     "sbg_state": 0.000124560999999912,
+     "sbg_temporal": 0.0
+    },
+    "pairs_changed": {
+     "sbg_v5": [
+      "black/21::black.py::dump_to_file::SP-2",
+      "black/21::black.py::dump_to_file::SP-3",
+      "black/21::black.py::dump_to_file::SP-4",
+      "black/21::black.py::dump_to_file::real_fix",
+      "youtube-dl/33::youtube_dl/utils.py::parse_iso8601::SP-1",
+      "youtube-dl/33::youtube_dl/utils.py::parse_iso8601::SP-2",
+      "youtube-dl/33::youtube_dl/utils.py::parse_iso8601::SP-4",
+      "youtube-dl/33::youtube_dl/utils.py::parse_iso8601::real_fix",
+      "youtube-dl/37::youtube_dl/utils.py::uppercase_escape::SP-2",
+      "youtube-dl/37::youtube_dl/utils.py::uppercase_escape::SP-3",
+      "youtube-dl/37::youtube_dl/utils.py::uppercase_escape::real_fix",
+      "youtube-dl/43::youtube_dl/utils.py::url_basename::SP-1",
+      "youtube-dl/43::youtube_dl/utils.py::url_basename::SP-2",
+      "youtube-dl/43::youtube_dl/utils.py::url_basename::SP-3",
+      "youtube-dl/6::youtube_dl/utils.py::parse_dfxp_time_expr::SP-2",
+      "youtube-dl/6::youtube_dl/utils.py::parse_dfxp_time_expr::SP-3",
+      "youtube-dl/6::youtube_dl/utils.py::parse_dfxp_time_expr::real_fix"
+     ],
+     "sbg_v3": [
+      "black/21::black.py::dump_to_file::SP-2",
+      "black/21::black.py::dump_to_file::SP-3",
+      "black/21::black.py::dump_to_file::SP-4",
+      "black/21::black.py::dump_to_file::real_fix",
+      "youtube-dl/33::youtube_dl/utils.py::parse_iso8601::SP-1",
+      "youtube-dl/33::youtube_dl/utils.py::parse_iso8601::SP-2",
+      "youtube-dl/33::youtube_dl/utils.py::parse_iso8601::SP-4",
+      "youtube-dl/33::youtube_dl/utils.py::parse_iso8601::real_fix",
+      "youtube-dl/43::youtube_dl/utils.py::url_basename::SP-1",
+      "youtube-dl/43::youtube_dl/utils.py::url_basename::SP-2",
+      "youtube-dl/43::youtube_dl/utils.py::url_basename::SP-3",
+      "youtube-dl/6::youtube_dl/utils.py::parse_dfxp_time_expr::SP-2",
+      "youtube-dl/6::youtube_dl/utils.py::parse_dfxp_time_expr::SP-3",
+      "youtube-dl/6::youtube_dl/utils.py::parse_dfxp_time_expr::real_fix"
+     ],
+     "sbg_state": [
+      "youtube-dl/37::youtube_dl/utils.py::uppercase_escape::SP-2",
+      "youtube-dl/37::youtube_dl/utils.py::uppercase_escape::SP-3",
+      "youtube-dl/37::youtube_dl/utils.py::uppercase_escape::real_fix"
+     ],
+     "sbg_temporal": []
+    }
+   },
+   "frozen_vs_revert": {
+    "n": 147,
+    "auroc": {
+     "sbg_v5": {
+      "a": 0.4099171652093879,
+      "b": 0.4099171652093879
+     },
+     "sbg_v3": {
+      "a": 0.43971468016566956,
+      "b": 0.43971468016566956
+     },
+     "sbg_state": {
+      "a": 0.5115048320294524,
+      "b": 0.5115048320294524
+     },
+     "sbg_temporal": {
+      "a": 0.3991026231017027,
+      "b": 0.3991026231017027
+     }
+    },
+    "max_abs_diff": {
+     "sbg_v5": 0.000651796999999954,
+     "sbg_v3": 0.0013035930000000195,
+     "sbg_state": 0.000124560999999912,
+     "sbg_temporal": 0.0
+    },
+    "pairs_changed": {
+     "sbg_v5": [
+      "black/21::black.py::dump_to_file::SP-2",
+      "black/21::black.py::dump_to_file::SP-3",
+      "black/21::black.py::dump_to_file::SP-4",
+      "black/21::black.py::dump_to_file::real_fix",
+      "youtube-dl/33::youtube_dl/utils.py::parse_iso8601::SP-1",
+      "youtube-dl/33::youtube_dl/utils.py::parse_iso8601::SP-2",
+      "youtube-dl/33::youtube_dl/utils.py::parse_iso8601::SP-4",
+      "youtube-dl/33::youtube_dl/utils.py::parse_iso8601::real_fix",
+      "youtube-dl/37::youtube_dl/utils.py::uppercase_escape::SP-2",
+      "youtube-dl/37::youtube_dl/utils.py::uppercase_escape::SP-3",
+      "youtube-dl/37::youtube_dl/utils.py::uppercase_escape::real_fix",
+      "youtube-dl/43::youtube_dl/utils.py::url_basename::SP-1",
+      "youtube-dl/43::youtube_dl/utils.py::url_basename::SP-2",
+      "youtube-dl/43::youtube_dl/utils.py::url_basename::SP-3",
+      "youtube-dl/6::youtube_dl/utils.py::parse_dfxp_time_expr::SP-2",
+      "youtube-dl/6::youtube_dl/utils.py::parse_dfxp_time_expr::SP-3",
+      "youtube-dl/6::youtube_dl/utils.py::parse_dfxp_time_expr::real_fix"
+     ],
+     "sbg_v3": [
+      "black/21::black.py::dump_to_file::SP-2",
+      "black/21::black.py::dump_to_file::SP-3",
+      "black/21::black.py::dump_to_file::SP-4",
+      "black/21::black.py::dump_to_file::real_fix",
+      "youtube-dl/33::youtube_dl/utils.py::parse_iso8601::SP-1",
+      "youtube-dl/33::youtube_dl/utils.py::parse_iso8601::SP-2",
+      "youtube-dl/33::youtube_dl/utils.py::parse_iso8601::SP-4",
+      "youtube-dl/33::youtube_dl/utils.py::parse_iso8601::real_fix",
+      "youtube-dl/43::youtube_dl/utils.py::url_basename::SP-1",
+      "youtube-dl/43::youtube_dl/utils.py::url_basename::SP-2",
+      "youtube-dl/43::youtube_dl/utils.py::url_basename::SP-3",
+      "youtube-dl/6::youtube_dl/utils.py::parse_dfxp_time_expr::SP-2",
+      "youtube-dl/6::youtube_dl/utils.py::parse_dfxp_time_expr::SP-3",
+      "youtube-dl/6::youtube_dl/utils.py::parse_dfxp_time_expr::real_fix"
+     ],
+     "sbg_state": [
+      "youtube-dl/37::youtube_dl/utils.py::uppercase_escape::SP-2",
+      "youtube-dl/37::youtube_dl/utils.py::uppercase_escape::SP-3",
+      "youtube-dl/37::youtube_dl/utils.py::uppercase_escape::real_fix"
+     ],
+     "sbg_temporal": []
+    }
+   },
+   "fixed_vs_revert": {
+    "n": 147,
+    "auroc": {
+     "sbg_v5": {
+      "a": 0.4099171652093879,
+      "b": 0.4099171652093879
+     },
+     "sbg_v3": {
+      "a": 0.43971468016566956,
+      "b": 0.43971468016566956
+     },
+     "sbg_state": {
+      "a": 0.5115048320294524,
+      "b": 0.5115048320294524
+     },
+     "sbg_temporal": {
+      "a": 0.3991026231017027,
+      "b": 0.3991026231017027
+     }
+    },
+    "max_abs_diff": {
+     "sbg_v5": 0.0,
+     "sbg_v3": 0.0,
+     "sbg_state": 0.0,
+     "sbg_temporal": 0.0
+    },
+    "pairs_changed": {
+     "sbg_v5": [],
+     "sbg_v3": [],
+     "sbg_state": [],
+     "sbg_temporal": []
+    }
+   }
+  }
+ ]
+}

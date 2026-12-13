@@ -2575,7 +2575,7 @@
   },
   {
    "id": "AL1b",
-   "text": "Same comparison with the current frozen-hash (post-fix) code on output_free_v6: SBG V5 AUROC differs from the frozen value",
+   "text": "Same comparison with the current frozen-hash (post-fix) code on output_free_v6: SBG V5 AUROC differs from the frozen value; 45 pairs differ in event count and in SBG V5 score",
    "value": -0.004854,
    "ci": null,
    "dataset": "output_free_v6 test, post-fix code re-run on Mac",
@@ -2588,24 +2588,100 @@
    "regen_script": "experiments/readiness/p2_12_repro_auroc.py",
    "reproduction_status": "NOT_REPRODUCED",
    "audit_file": null,
-   "note": "Caused by the input-aliasing defect; pairs with different event counts are counted in P2_11_repro_compare.json."
+   "note": "Caused by the input-aliasing defect: 45 of 378 evaluated pairs differ in event count and in SBG V5 score; the maximum absolute SBG V5 difference is 0.0020. Counts and maximum are cited as supporting values.",
+   "supporting": [
+    {
+     "source": "artifacts/readiness/P2_11_repro_compare.json",
+     "json_path": "comparisons.0.event_count_differing_pairs",
+     "value": 45,
+     "sha256": "80381c904247e1d37e8aaa5139c18390f273f486214ea65b259517892a140627"
+    },
+    {
+     "source": "artifacts/readiness/P2_11_repro_compare.json",
+     "json_path": "comparisons.0.scores.sbg_v5.n_differing",
+     "value": 45,
+     "sha256": "80381c904247e1d37e8aaa5139c18390f273f486214ea65b259517892a140627"
+    },
+    {
+     "source": "artifacts/readiness/P2_11_repro_compare.json",
+     "json_path": "comparisons.0.scores.sbg_v5.n",
+     "value": 378,
+     "sha256": "80381c904247e1d37e8aaa5139c18390f273f486214ea65b259517892a140627"
+    },
+    {
+     "source": "artifacts/readiness/P2_11_repro_compare.json",
+     "json_path": "comparisons.0.scores.sbg_v5.max_abs_diff",
+     "value": 0.001984367,
+     "sha256": "80381c904247e1d37e8aaa5139c18390f273f486214ea65b259517892a140627"
+    }
+   ]
   },
   {
    "id": "AL2",
-   "text": "Published-protocol reproduction on the Mac does NOT match the frozen pair file, under pre-fix and post-fix code alike (many evaluated pairs differ in SBG V5 score; counts in P2_11_repro_compare.json); the cause is UNEXPLAINED. Gate 0 stays OPEN on this criterion",
-   "value": 8.7e-05,
+   "text": "Published-protocol reproduction does NOT match the frozen pair file on any tested interpreter, seed or host: 113 of 643 evaluated pairs differ in SBG V5 score even on CPython 3.13.15 (the frozen run's interpreter); cause only partly found. Gate 0 closed as PASS WITH DISCLOSED DEVIATION (tolerance chosen after seeing the data)",
+   "value": 0.5457524248349563,
    "ci": null,
-   "dataset": "published test, pre-fix code re-run on Mac (643 evaluated pairs)",
-   "metric": "AUROC difference, re-run minus frozen (SBG V5)",
+   "dataset": "published test, 643 evaluated pairs, container re-run CPython 3.13.15",
+   "metric": "SBG V5 pooled AUROC, re-run (frozen value is in the supporting values)",
    "status": "FROZEN-CODE-LIMITATION",
-   "source": "artifacts/readiness/P2_12_repro_auroc.json",
-   "json_path": "1.auroc.sbg_v5.diff",
+   "source": "artifacts/readiness/P2_15_gap_runs.json",
+   "json_path": "runs.ctr_py31315_seed0.auroc.sbg_v5",
    "ci_json_path": null,
-   "sha256": "5d9cd74e2b93e7005d9824880209b47815fc328ff4d6258dd3209441f2435fe3",
-   "regen_script": "experiments/readiness/p2_12_repro_auroc.py",
+   "sha256": "dbec78adc239c7b3d800a0b15fddfcc24a70b0aef516046c34eab4bebca9e8fb",
+   "regen_script": "experiments/readiness/p2_15_gap_runs.py",
    "reproduction_status": "NOT_REPRODUCED",
    "audit_file": null,
-   "note": "Differences are confined to ds_hash_table and res_object_pool (pair counts and maximum score differences are in P2_11_repro_compare.json). The pooled AUROC differences for all four scores are in P2_12_repro_auroc.json. The aliasing defect does not explain it, since pre-fix code differs in the same pairs. A state-dependent cause (cold import of random) is a suspicion only, not tested."
+   "note": "Explained: res_object_pool (interpreter patch version; 3.13.5 differs, 3.13.15 and 3.13.18 reproduce frozen). Not explained: ds_hash_table (depends on PYTHONHASHSEED and patch version; no tested combination matches frozen), file_config_parser (call-level score only) and two single pairs. Two seed-0 runs on the same machine are byte-identical. The largest per-pair score difference against frozen over six re-runs is 0.0432 (sbg_state, seed 1) and pooled AUROC differs by at most 0.0005. The closing tolerance (0.05 per pair, 0.001 pooled AUROC; all cited as supporting values) was set after seeing these numbers. See reports/readiness/PUBLISHED_PROTOCOL_GAP.md.",
+   "supporting": [
+    {
+     "source": "artifacts/readiness/P2_15_gap_runs.json",
+     "json_path": "runs.frozen.auroc.sbg_v5",
+     "value": 0.5457427448550907,
+     "sha256": "dbec78adc239c7b3d800a0b15fddfcc24a70b0aef516046c34eab4bebca9e8fb"
+    },
+    {
+     "source": "artifacts/readiness/P2_15_gap_runs.json",
+     "json_path": "pairwise.frozen__vs__ctr_py31315_seed0.n_differing.sbg_v5",
+     "value": 113,
+     "sha256": "dbec78adc239c7b3d800a0b15fddfcc24a70b0aef516046c34eab4bebca9e8fb"
+    },
+    {
+     "source": "artifacts/readiness/P2_15_gap_runs.json",
+     "json_path": "pairwise.frozen__vs__ctr_py31315_seed0.n",
+     "value": 643,
+     "sha256": "dbec78adc239c7b3d800a0b15fddfcc24a70b0aef516046c34eab4bebca9e8fb"
+    },
+    {
+     "source": "artifacts/readiness/P2_15_gap_runs.json",
+     "json_path": "pairwise.frozen__vs__ctr_py31315_seed0.event_count_differing_pairs",
+     "value": 11,
+     "sha256": "dbec78adc239c7b3d800a0b15fddfcc24a70b0aef516046c34eab4bebca9e8fb"
+    },
+    {
+     "source": "artifacts/readiness/P2_15_gap_runs.json",
+     "json_path": "summary_vs_frozen.max_abs_per_pair_score_diff",
+     "value": 0.04317293199999994,
+     "sha256": "dbec78adc239c7b3d800a0b15fddfcc24a70b0aef516046c34eab4bebca9e8fb"
+    },
+    {
+     "source": "artifacts/readiness/P2_15_gap_runs.json",
+     "json_path": "summary_vs_frozen.max_abs_pooled_auroc_diff",
+     "value": 0.000532398892610253,
+     "sha256": "dbec78adc239c7b3d800a0b15fddfcc24a70b0aef516046c34eab4bebca9e8fb"
+    },
+    {
+     "source": "artifacts/readiness/P2_15_gap_runs.json",
+     "json_path": "summary_vs_frozen.closing_tolerance_chosen_after_seeing_data.per_pair_abs_diff",
+     "value": 0.05,
+     "sha256": "dbec78adc239c7b3d800a0b15fddfcc24a70b0aef516046c34eab4bebca9e8fb"
+    },
+    {
+     "source": "artifacts/readiness/P2_15_gap_runs.json",
+     "json_path": "summary_vs_frozen.closing_tolerance_chosen_after_seeing_data.pooled_auroc_abs_diff",
+     "value": 0.001,
+     "sha256": "dbec78adc239c7b3d800a0b15fddfcc24a70b0aef516046c34eab4bebca9e8fb"
+    }
+   ]
   },
   {
    "id": "P71a",

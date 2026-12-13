@@ -157,6 +157,9 @@ class Universe:
                 self.entries.append((n, cid, rs))
             for n in _flatten_numbers(c.get("dataset")):
                 self.entries.append((n, cid, rs))
+            for sp in c.get("supporting") or []:
+                for n in _flatten_numbers(sp.get("value") if isinstance(sp, dict) else None):
+                    self.entries.append((n, cid, rs))
 
     def find(self, printed: Decimal, places: int, scale: int = 1) -> List[Tuple[str, str]]:
         out = []
@@ -327,7 +330,38 @@ def verify_sources(root: pathlib.Path, claims: List[dict]) -> Tuple[List[str], L
                 warnings.append(f"claim {cid}: ci not verifiable (no ci_json_path, none beside value)")
             elif not _equal(list(ci_found), list(c["ci"])):
                 failures.append(f"claim {cid}: ci {c['ci']!r} != {list(ci_found)!r} at {src}")
+    failures += verify_supporting(root, claims)
     return failures, warnings
+
+
+def verify_supporting(root: pathlib.Path, claims: List[dict]) -> List[str]:
+    """Each `supporting` entry {source, json_path, value, sha256} is a citation (artifact path + key) for an extra
+    number quoted in the claim text or note. It must exist, hash-match, resolve, and equal the stated value."""
+    failures = []
+    for c in claims:
+        for k, sp in enumerate(c.get("supporting") or []):
+            cid = c.get("id")
+            if not isinstance(sp, dict) or not all(x in sp for x in ("source", "json_path", "value", "sha256")):
+                failures.append(f"claim {cid}: supporting[{k}] needs source, json_path, value, sha256")
+                continue
+            p = root / sp["source"]
+            if not p.is_file():
+                failures.append(f"claim {cid}: supporting source {sp['source']} does not exist")
+                continue
+            if hashlib.sha256(p.read_bytes()).hexdigest() != sp["sha256"]:
+                failures.append(f"claim {cid}: supporting sha256 of {sp['source']} differs from claims.yaml")
+                continue
+            try:
+                doc = json.loads(p.read_text(encoding="utf-8"))
+            except ValueError:
+                failures.append(f"claim {cid}: supporting source {sp['source']} is not JSON")
+                continue
+            ok, found = resolve_path(doc, sp["json_path"])
+            if not ok:
+                failures.append(f"claim {cid}: supporting json_path {sp['json_path']} not found in {sp['source']}")
+            elif not _equal(found, sp["value"]):
+                failures.append(f"claim {cid}: supporting value {sp['value']!r} != {found!r} at {sp['source']}:{sp['json_path']}")
+    return failures
 
 
 # ---------------------------------------------------------------- document scan

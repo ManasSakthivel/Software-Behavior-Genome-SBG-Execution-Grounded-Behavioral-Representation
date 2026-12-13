@@ -142,3 +142,38 @@ def test_cli_exit_codes_and_json(repo):
     bad = subprocess.run([sys.executable, str(script), "--root", str(repo)],
                          capture_output=True, text=True)
     assert bad.returncode == 1 and "0.111" in bad.stdout
+
+
+def _add_supporting(repo, **over):
+    import hashlib
+    cp = repo / "claims.yaml"
+    d = json.loads(cp.read_text())
+    ev = repo / "artifacts" / "evidence.json"
+    sp = {"source": "artifacts/evidence.json", "json_path": "h1.auroc", "value": 0.897,
+          "sha256": hashlib.sha256(ev.read_bytes()).hexdigest()}
+    sp.update(over)
+    d["claims"][0]["supporting"] = [sp]
+    cp.write_text(json.dumps(d))
+
+
+def test_supporting_value_makes_number_traceable(repo):
+    d = json.loads((repo / "claims.yaml").read_text())
+    d["claims"][0]["value"] = 0.5      # primary no longer prints 0.897; only the citation does
+    d["claims"][0].pop("json_path"); d["claims"][0].pop("ci_json_path"); d["claims"][0]["ci"] = None
+    (repo / "claims.yaml").write_text(json.dumps(d))
+    _add_supporting(repo)
+    readme(repo, "AUROC 0.897 on V10.\n")
+    assert cc.run(repo)["ok"]
+
+
+def test_supporting_wrong_value_fails(repo):
+    _add_supporting(repo, value=0.123)
+    res = cc.run(repo)
+    assert not res["ok"] and any("supporting value" in f for f in res["failures"])
+
+
+def test_supporting_bad_hash_or_path_fails(repo):
+    _add_supporting(repo, sha256="0" * 64)
+    assert any("supporting sha256" in f for f in cc.run(repo)["failures"])
+    _add_supporting(repo, json_path="nope.key")
+    assert any("supporting json_path" in f for f in cc.run(repo)["failures"])
