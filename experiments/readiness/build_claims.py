@@ -413,6 +413,18 @@ add("AL1b", "Same comparison with the current frozen-hash (post-fix) code on out
     supporting=[(P211, "comparisons.0.event_count_differing_pairs"), (P211, "comparisons.0.scores.sbg_v5.n_differing"),
                 (P211, "comparisons.0.scores.sbg_v5.n"), (P211, "comparisons.0.scores.sbg_v5.max_abs_diff")],
     note="Caused by the input-aliasing defect: 45 of 378 evaluated pairs differ in event count and in SBG V5 score; the maximum absolute SBG V5 difference is 0.0020. Counts and maximum are cited as supporting values.")
+P213 = "artifacts/readiness/ALIASING_IMPACT.json"
+S213 = "experiments/readiness/p2_13_aliasing_impact.py"
+add("AL3a", "Input-aliasing fix (commit d9d6380c): maximum per-pair SBG V5 score difference on V10 between the frozen file and a re-run with the fix reverted (zero: no V10 score changed)", P213, "EXPLORATORY", "V10 test (641 evaluated pairs), scratch re-run on Mac", "max abs per-pair difference, SBG V5",
+    "datasets.0.frozen_vs_revert.max_abs_diff.sbg_v5", None, regen=S213, supporting=[(P213, "datasets.0.frozen_vs_revert.auroc.sbg_v5.a"), (P213, "datasets.0.frozen_vs_revert.auroc.sbg_v5.b"), (P213, "datasets.0.n_evaluated.common")],
+    note="V10 artifacts were produced after the fix (2026-10-29/30), so this is a consistency check, not a correction.")
+add("AL3b", "Input-aliasing fix: maximum per-pair SBG V5 score difference on V9c-val between the frozen file and a re-run with the fix reverted (zero)", P213, "EXPLORATORY", "V9c-val (434 evaluated pairs), scratch re-run on Mac", "max abs per-pair difference, SBG V5",
+    "datasets.1.frozen_vs_revert.max_abs_diff.sbg_v5", None, regen=S213, supporting=[(P213, "datasets.1.frozen_vs_revert.auroc.sbg_v5.a"), (P213, "datasets.1.n_evaluated.common")])
+add("AL3c", "Input-aliasing fix: QuixBugs canonical (v7) SBG V5 AUROC on the common evaluated pairs, frozen vs re-run with the fix reverted; the evaluated sets differ because of load-dependent 1 s trace timeouts", P213, "EXPLORATORY", "QuixBugs canonical v7 (151 common pairs), scratch re-run on Mac", "SBG V5 AUROC, re-run with fix reverted",
+    "datasets.2.frozen_vs_revert.auroc.sbg_v5.b", None, regen=S213, supporting=[(P213, "datasets.2.frozen_vs_revert.auroc.sbg_v5.a"), (P213, "datasets.2.frozen_vs_fixed.auroc.sbg_v5.b"), (P213, "datasets.2.n_evaluated.common")],
+    note="The original headline (claim Q1) stays in the main tables; below chance in every variant.")
+add("AL3d", "Input-aliasing fix: BugsInPy v7 SBG V5 AUROC, re-run with the fix reverted (equal to the post-fix re-run); the frozen-vs-re-run differences are not caused by aliasing", P213, "EXPLORATORY", "BugsInPy v7 (147 pairs), scratch re-run on Mac", "SBG V5 AUROC, re-run with fix reverted",
+    "datasets.4.frozen_vs_revert.auroc.sbg_v5.b", None, regen=S213, supporting=[(P213, "datasets.4.frozen_vs_revert.auroc.sbg_v5.a"), (P213, "datasets.4.fixed_vs_revert.max_abs_diff.sbg_v5")])
 P215 = "artifacts/readiness/P2_15_gap_runs.json"
 add("AL2", "Published-protocol reproduction does NOT match the frozen pair file on any tested interpreter, seed or host: 113 of 643 evaluated pairs differ in SBG V5 score even on CPython 3.13.15 (the frozen run's interpreter); cause only partly found. Gate 0 closed as PASS WITH DISCLOSED DEVIATION (tolerance chosen after seeing the data)",
     P215, "FROZEN-CODE-LIMITATION", "published test, 643 evaluated pairs, container re-run CPython 3.13.15", "SBG V5 pooled AUROC, re-run (frozen value is in the supporting values)",
