@@ -140,8 +140,55 @@
    }
   },
   {
-   "status": "NOT_RUN",
-   "path": "artifacts/readiness/repro_mac/prefix/pairs_test_published.jsonl"
+   "protocol": "published",
+   "variant": "prefix",
+   "frozen_sha256": "b4095bbf888a65bf54751a342ea6acd4aaad432fc2c655e0e053ecff4b0021f7",
+   "rerun_sha256": "3475706700e0ffb284003a833d7c9577b1ae5ffcea5112d62adcf220c31081e8",
+   "byte_equal": false,
+   "n_pairs_frozen": 744,
+   "n_pairs_rerun": 744,
+   "n_evaluated_frozen": 643,
+   "n_evaluated_rerun": 643,
+   "n_both_evaluated": 643,
+   "scores": {
+    "sbg_v5": {
+     "n": 643,
+     "n_differing": 130,
+     "max_abs_diff": 0.009463102999999973
+    },
+    "sbg_v3": {
+     "n": 643,
+     "n_differing": 130,
+     "max_abs_diff": 0.012055558000000022
+    },
+    "sbg_state": {
+     "n": 643,
+     "n_differing": 73,
+     "max_abs_diff": 0.017932599999999965
+    },
+    "sbg_temporal": {
+     "n": 643,
+     "n_differing": 73,
+     "max_abs_diff": 0.01984175999999993
+    }
+   },
+   "event_count_differing_pairs": 59,
+   "event_count_differing_by_base": {
+    "ds_hash_table": 11,
+    "res_object_pool": 48
+   },
+   "variant_event_offset_frozen_minus_rerun": {
+    "30": 31,
+    "0": 17,
+    "35": 6,
+    "-635": 3,
+    "-35": 1,
+    "-665": 1
+   },
+   "sort_heapsort": {
+    "evaluated_pairs": 51,
+    "variant_events_differ": 0
+   }
   }
  ]
 }

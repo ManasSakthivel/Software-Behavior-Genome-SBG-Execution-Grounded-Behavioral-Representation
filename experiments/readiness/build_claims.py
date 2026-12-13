@@ -398,13 +398,21 @@ add("P210i", "Warm ds_hash_table variant, temporal extraction only: seconds on C
     "results.4.t_extract_s", None, regen=S210, note="Order of magnitude of the documented per-variant figure.")
 add("P210j", "Warm ds_hash_table variant, temporal extraction only: seconds on CPython `3.13`", P210X, EXPL, "ds_hash_table sp-1_s0 variant, warm, loaded machine", "seconds (load-inflated)",
     "results.8.t_extract_s", None, regen=S210, note="Slower than the older interpreter on the same program.")
-# input-aliasing limitation on frozen artifacts
-add("AL1", "Frozen-code limitation: current frozen-hash code cannot byte-reproduce the output_free_v6 and published artifacts for programs that mutate their input in place, because those artifacts were produced before the input-aliasing fix (October 2026)",
-    ALIAS_DOC, "FROZEN-CODE-LIMITATION", "output_free_v6 and published protocol, in-place-mutating programs (sort_heapsort, res_object_pool, ds_hash_table)", "reproducibility (not a numeric result)",
-    regen=S27, repro="PENDING",
-    note="No numeric value. The committed variant records of sort_heapsort were produced on inputs already sorted by earlier extractions in the same process (event counts differ from a pristine extraction); "
-         "res_object_pool and ds_hash_table are also affected. The per-pair counts reported for these programs during Phase 2 are not backed by an artifact in this repository, so none are stated here. "
-         "The size of the effect on any AUROC has not been computed; no frozen artifact was changed. Source: docs/current/INPUT_ALIASING_DEFECT.md.")
+# input-aliasing limitation on frozen artifacts and Gate 0 reproduction
+P212 = "artifacts/readiness/P2_12_repro_auroc.json"
+S212 = "experiments/readiness/p2_12_repro_auroc.py"
+add("AL1", "Frozen-code limitation: current frozen-hash code does not reproduce the output_free_v6 pair file because the artifact predates the October 2026 input-aliasing fix; the pre-fix code (commit dc09fe40) reproduces all 378 evaluated pairs",
+    P212, "FROZEN-CODE-LIMITATION", "output_free_v6 test, pre-fix code re-run on Mac (378 evaluated pairs)", "AUROC difference, re-run minus frozen (SBG V5)",
+    "3.auroc.sbg_v5.diff", None, regen=S212,
+    note="Value 0.0 for the pre-fix re-run. The post-fix re-run differs by the amount in claim AL1b. Event-count and score differences per pair come from experiments/readiness/p2_11_repro_compare.py (artifacts/readiness/P2_11_repro_compare.json). No frozen artifact was changed.")
+add("AL1b", "Same comparison with the current frozen-hash (post-fix) code on output_free_v6: SBG V5 AUROC differs from the frozen value", P212, "FROZEN-CODE-LIMITATION",
+    "output_free_v6 test, post-fix code re-run on Mac", "AUROC difference, re-run minus frozen (SBG V5)", "2.auroc.sbg_v5.diff", None, regen=S212,
+    note="Caused by the input-aliasing defect; pairs with different event counts are counted in P2_11_repro_compare.json.")
+add("AL2", "Published-protocol reproduction on the Mac does NOT match the frozen pair file, under pre-fix and post-fix code alike (many evaluated pairs differ in SBG V5 score; counts in P2_11_repro_compare.json); the cause is UNEXPLAINED. Gate 0 stays OPEN on this criterion",
+    P212, "FROZEN-CODE-LIMITATION", "published test, pre-fix code re-run on Mac (643 evaluated pairs)", "AUROC difference, re-run minus frozen (SBG V5)",
+    "1.auroc.sbg_v5.diff", None, regen=S212,
+    note="Differences are confined to ds_hash_table and res_object_pool (pair counts and maximum score differences are in P2_11_repro_compare.json). "
+         "The pooled AUROC differences for all four scores are in P2_12_repro_auroc.json. The aliasing defect does not explain it, since pre-fix code differs in the same pairs. A state-dependent cause (cold import of random) is a suspicion only, not tested.")
 # 2.7 multiplicity
 i_rf = tix("2.1/V10/RF_EX_tuned")
 add("P71a", "Raw bootstrap p-value of the V10 SBG V5 minus random-forest gap (R2)", P27, EXPL, "V10", "raw p", f"tests.{i_rf}.p_raw", None, regen=S27, note="Bootstrap p has a floor near one in a thousand.")
