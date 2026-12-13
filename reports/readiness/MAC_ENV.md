@@ -21,3 +21,6 @@
 | python:3.13-slim image (arm64 and s390x, 2026-12-12) | 3.13.18 | container, VM and Mac |
 
 No environment matches 3.13.15 exactly. Hash-seed pinning and the stdlib-only pipeline are the controls; any numeric difference from the frozen artifacts must be checked by `make verify-artifacts`.
+
+## Container-build VM (spec only; no host names or credentials are recorded in this repository)
+IBM Z (s390x) Linux VM, 1 vCPU, 1.7 GB RAM, 232 GB disk, Red Hat Enterprise Linux 9.9, Podman 5.8.2 (read on 2026-12-13). Used for container build and light tests only.
