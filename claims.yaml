@@ -3578,6 +3578,68 @@
    "note": "Figures are as stated by the owner; the auditor result CSV, key and labels were not available in the repository when this was written. 19 rows are PENDING HUMAN REVIEW."
   },
   {
+   "id": "VC1",
+   "text": "V10 label coverage (report only): CHANGED pairs whose whole difference lies in a function the oracle never calls (zero: each V10 program defines one function, which is the oracle entry)",
+   "value": 0,
+   "ci": null,
+   "dataset": "V10, 322 CHANGED pairs, 19 programs",
+   "metric": "count of CHANGED pairs with the change entirely outside the exercised functions",
+   "status": "EXPLORATORY",
+   "source": "artifacts/readiness/P5B_V10_LABEL_COVERAGE.json",
+   "json_path": "totals.class_counts_CHANGED.OUTSIDE_ALL",
+   "ci_json_path": null,
+   "sha256": "0badfa23775b9910bc9a9b9f987ceac6690cb5644245e7fcfed30822609be02b",
+   "regen_script": "experiments/readiness/p5b_v10_label_coverage.py",
+   "reproduction_status": "NOT_REGENERATED",
+   "audit_file": null,
+   "note": "Function-level coverage is uninformative with one function per program; statement coverage of the base programs is partial (see V10_LABEL_COVERAGE.md). No label was changed.",
+   "supporting": [
+    {
+     "source": "artifacts/readiness/P5B_V10_LABEL_COVERAGE.json",
+     "json_path": "totals.n_public_total",
+     "value": 19,
+     "sha256": "0badfa23775b9910bc9a9b9f987ceac6690cb5644245e7fcfed30822609be02b"
+    },
+    {
+     "source": "artifacts/readiness/P5B_V10_LABEL_COVERAGE.json",
+     "json_path": "totals.n_exercised_public_total",
+     "value": 19,
+     "sha256": "0badfa23775b9910bc9a9b9f987ceac6690cb5644245e7fcfed30822609be02b"
+    },
+    {
+     "source": "artifacts/readiness/P5B_V10_LABEL_COVERAGE.json",
+     "json_path": "totals.class_counts_EQUIVALENT.OUTSIDE_ALL",
+     "value": 0,
+     "sha256": "0badfa23775b9910bc9a9b9f987ceac6690cb5644245e7fcfed30822609be02b"
+    }
+   ]
+  },
+  {
+   "id": "VC2",
+   "text": "V10 label coverage: CHANGED pairs with at least one differing helper that the traced run never calls (each also has an exercised differing unit)",
+   "value": 3,
+   "ci": null,
+   "dataset": "V10, 322 CHANGED pairs",
+   "metric": "count of CHANGED pairs",
+   "status": "EXPLORATORY",
+   "source": "artifacts/readiness/P5B_V10_LABEL_COVERAGE.json",
+   "json_path": "totals.any_outside_CHANGED",
+   "ci_json_path": null,
+   "sha256": "0badfa23775b9910bc9a9b9f987ceac6690cb5644245e7fcfed30822609be02b",
+   "regen_script": "experiments/readiness/p5b_v10_label_coverage.py",
+   "reproduction_status": "NOT_REGENERATED",
+   "audit_file": null,
+   "note": "",
+   "supporting": [
+    {
+     "source": "artifacts/readiness/P5B_V10_LABEL_COVERAGE.json",
+     "json_path": "totals.any_outside_EQUIVALENT",
+     "value": 1,
+     "sha256": "0badfa23775b9910bc9a9b9f987ceac6690cb5644245e7fcfed30822609be02b"
+    }
+   ]
+  },
+  {
    "id": "AL2",
    "text": "Published-protocol reproduction does NOT match the frozen pair file on any tested interpreter, seed or host: 113 of 643 evaluated pairs differ in SBG V5 score even on CPython 3.13.15 (the frozen run's interpreter); cause only partly found. Gate 0 closed as PASS WITH DISCLOSED DEVIATION (tolerance chosen after seeing the data)",
    "value": 0.5457524248349563,
