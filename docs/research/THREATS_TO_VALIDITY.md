@@ -562,7 +562,7 @@ SBG genome measurements are by design environment-sensitive (Definition 1 define
 - Genome archives (proposed as supply-chain artifacts in CG-3) become stale when the deployment environment changes.
 
 **Mitigation:**  
-1. Provide a fully containerized replication environment (Docker or OCI container) with pinned OS version, compiler, runtime, and dependency versions.  
+1. Provide a fully containerized replication environment (an OCI container (Podman)) with pinned OS version, compiler, runtime, and dependency versions.  
 2. Report all experiments with the full $\mathcal{E}$ specification (hardware, OS, kernel, language runtime, library versions).  
 3. Conduct a cross-machine reproducibility study: run identical experiments on at least two different hardware configurations and report genome variance attributable to environment.  
 4. For TEMPORAL and RESOURCE dimensions, use relative normalization (as noted in Definition 13, Remark R5) to reduce environment sensitivity.
