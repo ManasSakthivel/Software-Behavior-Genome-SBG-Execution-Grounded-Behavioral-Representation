@@ -248,7 +248,7 @@ Original negative results stay in the main tables.
 | V8: reversed edit size against SBG V5 | {A6.d} | {A6} {A6.ci} against {A6b} {A6b.ci} | A6, A6b | {A6.st} |
 | H5: V6 minus V5 | {A11.d} | {A11.pm4} {A11.ci4}, not rejected after correction | A11 | {A11.st} |
 | QuixBugs, canonical inputs (primary) | {Q1.d} | {Q1} {Q1.ci}; the interval includes 0.5 | Q1 | {Q1.st} |
-| QuixBugs, declared inputs (reported alongside the primary) | QuixBugs declared | see the QuixBugs `output_free_v7` result file in `artifacts/final/` (name starts `QUIXBUGS_output_free_v7`, extension `.json`); not yet in the ledger, so no value is printed here | none yet | pending ledger entry |
+| QuixBugs, declared inputs (reported alongside the primary) | {P3e2.d} | {P3e2} {P3e2.ci} | P3e2 | {P3e2.st} |
 | BugsInPy | {BP1.d} | {BP1} {BP1.ci} | BP1 | {BP1.st} |
 | Hard negatives, SBG V5 accuracy at the pre-fixed threshold | {N1a.d} | {N1a}; output-reading reference {N1a.s0} (a ceiling that reads outputs, not an SBG result) | N1a, N1b | {N1a.st} |
 | Regression corpus, detection rate | {N2.d} | {N2} {N2.ci}; output-reading reference {N2.s1} | N2 | {N2.st} |

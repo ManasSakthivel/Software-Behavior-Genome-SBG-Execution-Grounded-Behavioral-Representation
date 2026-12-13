@@ -96,7 +96,7 @@ Original negative results stay in the main tables.
 | V8: reversed edit size against SBG V5 | V8 test (956 pairs, 22 programs) | 0.876 [0.859, 0.892] against 0.694 [0.659, 0.727] | A6, A6b | NEGATIVE |
 | H5: V6 minus V5 | V10 | +0.0029 [0.0003, 0.0060], not rejected after correction | A11 | NEGATIVE |
 | QuixBugs, canonical inputs (primary) | QuixBugs canonical (152 pairs, 40 programs) | 0.388 [0.285, 0.503]; the interval includes 0.5 | Q1 | NEGATIVE |
-| QuixBugs, declared inputs (reported alongside the primary) | QuixBugs declared | see the QuixBugs `output_free_v7` result file in `artifacts/final/` (name starts `QUIXBUGS_output_free_v7`, extension `.json`); not yet in the ledger, so no value is printed here | none yet | pending ledger entry |
+| QuixBugs, declared inputs (reported alongside the primary) | QuixBugs declared (99 evaluated of 152) | 0.702 [0.584, 0.817] | P3e2 | EXPLORATORY |
 | BugsInPy | BugsInPy (147 pairs, 39 bugs) | 0.410 [0.326, 0.494] | BP1 | NEGATIVE |
 | Hard negatives, SBG V5 accuracy at the pre-fixed threshold | hard negatives, 12 pairs, canonical inputs | 0.417; output-reading reference 1.000 (a ceiling that reads outputs, not an SBG result) | N1a, N1b | NEGATIVE |
 | Regression corpus, detection rate | regression corpus, 15 pairs | 0.467 [0.248, 0.699]; output-reading reference 0.867 | N2 | NEGATIVE |

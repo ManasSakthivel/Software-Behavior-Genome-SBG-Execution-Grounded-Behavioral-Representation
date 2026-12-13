@@ -486,6 +486,29 @@ add("P3F", "V10 re-extracted in the arm64 container (CPython 3.13.18, PYTHONHASH
     "V10 test, 641 evaluated pairs, container re-run", "max abs per-pair score difference", "max_abs_diff_any_score", None, regen="experiments/readiness/p3f_v10_container_compare.py",
     supporting=[(P3F, "pooled_auroc_sbg_v5.frozen"), (P3F, "pooled_auroc_sbg_v5.container"), (P3F, "n_both_evaluated")],
     note="Re-run output kept in artifacts/readiness/v10_container/; nothing under artifacts/final was overwritten.")
+# close-out analyses 3a to 3e (EXPLORATORY)
+P3A = "artifacts/readiness/P3_3a_trace_hash_baseline.json"; P3B = "artifacts/readiness/P3_3b_silent_exclusion.json"
+P3C = "artifacts/readiness/P3_3c_dropped_pairs.json"; P3D = "artifacts/readiness/P3_3d_bootstrap_sim.json"; P3E = "artifacts/readiness/P3_quixbugs_rule.json"
+add("P3a1", "Trace-hash inequality baseline (base and variant event-sequence hashes differ) on V10: AUROC, below the binary score>0 indicator and SBG V5", P3A, "EXPLORATORY", "V10 (638 pairs, 19 programs)", "AUROC of 1[trace hash differs]",
+    "V10.trace_hash_inequality.auroc", "V10.trace_hash_inequality.ci", regen="experiments/readiness/p3_3a_trace_hash.py", supporting=[(P3A, "V10.trace_hash_inequality.frac_differs_CHANGED"), (P3A, "V10.trace_hash_inequality.frac_differs_EQUIVALENT")],
+    note="The hash differs on almost every CHANGED pair and also on about half of EQUIVALENT pairs.")
+add("P3a2", "Trace-hash inequality baseline on V9c-val: AUROC", P3A, "EXPLORATORY", "V9c-val (432 pairs, 11 programs)", "AUROC of 1[trace hash differs]",
+    "V9c_val.trace_hash_inequality.auroc", "V9c_val.trace_hash_inequality.ci", regen="experiments/readiness/p3_3a_trace_hash.py")
+add("P3b1", "V9c-val: CHANGED pairs with no output difference on any of the 11 protocol inputs (output-silent CHANGED class)", P3B, "EXPLORATORY", "V9c-val CHANGED pairs (216)", "count of output-silent CHANGED pairs",
+    "V9c_val.n_output_silent_changed", None, regen="experiments/readiness/p3_3b_silent_exclusion.py", note="Roughly three in ten V9c-val CHANGED pairs; labels there are assigned by transformation family.")
+add("P3b2", "V9c-val SBG V5 AUROC after dropping the output-silent CHANGED pairs; the pooled value with all pairs (claim A2) is adopted as the less favourable reading", P3B, "EXPLORATORY", "V9c-val without output-silent CHANGED pairs (365 pairs)", "AUROC (SBG V5)",
+    "V9c_val.A_drop_silent.auroc", "V9c_val.A_drop_silent.ci", regen="experiments/readiness/p3_3b_silent_exclusion.py", supporting=[(P3B, "V9c_val.B_drop_sets.auroc")])
+add("P3c1", "V10 headline when the 3 dropped non-terminating CHANGED pairs and their matched partners are restored with the lowest possible score (worst case)", P3C, "EXPLORATORY", "V10, 644 pairs", "AUROC (SBG V5), worst-case bound",
+    "worst_case_below_all.auroc", "worst_case_below_all.ci", regen="experiments/readiness/p3_3c_dropped_pairs.py", supporting=[(P3C, "best_case_above_all.auroc")], note="Bounds, not estimates: a non-terminating variant has no score.")
+add("P3d1", "Simulated null: share of 95% program-cluster bootstrap intervals that exclude 0.5 with 19 clusters and the V10 score structure (nominal 5 percent): the interval is anticonservative", P3D, "EXPLORATORY", "simulation, 19 clusters", "Type I error",
+    "cells.0.p_ci_excludes_0.5", None, regen="experiments/readiness/p3_3d_bootstrap_sim.py", supporting=[(P3D, "cells.0.coverage_of_true_auroc"), (P3D, "cells.0.mc_se_excl")], note="Parametric simulation; heterogeneity parameters are assumptions documented in the script.")
+add("P3d2", "Simulated null with 11 clusters and the V9c-val score structure: share of 95% intervals that exclude 0.5 (nominal 5 percent)", P3D, "EXPLORATORY", "simulation, 11 clusters", "Type I error",
+    "cells.5.p_ci_excludes_0.5", None, regen="experiments/readiness/p3_3d_bootstrap_sim.py", supporting=[(P3D, "cells.5.coverage_of_true_auroc")])
+add("P3e1", "QuixBugs canonical-input SBG V5 AUROC (primary under the stated rule); the declared-input value is always reported alongside (claim P3e2)", P3E, "NEGATIVE", "QuixBugs canonical (152 pairs, 40 programs)", "AUROC (SBG V5)",
+    "canonical.sbg_v5.auroc", "canonical.sbg_v5.ci", regen="experiments/readiness/p3_3e_quixbugs_rule.py", supporting=[(P3E, "canonical.pairs_evaluated")])
+add("P3e2", "QuixBugs declared-input SBG V5 AUROC, reported alongside the canonical value; only 99 of 152 pairs are evaluated under declared inputs", P3E, "EXPLORATORY", "QuixBugs declared (99 evaluated of 152)", "AUROC (SBG V5)",
+    "declared.sbg_v5.auroc", "declared.sbg_v5.ci", regen="experiments/readiness/p3_3e_quixbugs_rule.py", supporting=[(P3E, "declared.pairs_evaluated"), (P3E, "declared.pairs_total")],
+    note="Rule: canonical (primary) and declared (alongside), always together with the evaluated-pair counts.")
 P215 = "artifacts/readiness/P2_15_gap_runs.json"
 add("AL2", "Published-protocol reproduction does NOT match the frozen pair file on any tested interpreter, seed or host: 113 of 643 evaluated pairs differ in SBG V5 score even on CPython 3.13.15 (the frozen run's interpreter); cause only partly found. Gate 0 closed as PASS WITH DISCLOSED DEVIATION (tolerance chosen after seeing the data)",
     P215, "FROZEN-CODE-LIMITATION", "published test, 643 evaluated pairs, container re-run CPython 3.13.15", "SBG V5 pooled AUROC, re-run (frozen value is in the supporting values)",
