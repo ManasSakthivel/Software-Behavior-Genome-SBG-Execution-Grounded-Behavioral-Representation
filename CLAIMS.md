@@ -3,7 +3,7 @@
 Generated from `claims.yaml` by `experiments/readiness/build_claims.py`. Do not edit by hand.
 Every number is read from the cited artifact; NOT_FOUND means no computed artifact contains it.
 Negative results stay in this main table. `reproduction_status`: PENDING_GATE0 = depends on the published protocol / v6-v8 reproduction;
-AUDIT_REDERIVED = point value among the numbers re-derived (claim AUD1) in `INCREMENTAL_CONTRIBUTION_ANALYSIS_main.json` (S1_verification); NOT_REPRODUCED = otherwise.
+AUDIT_REDERIVED = point value among the numbers re-derived (claim AUD1) in `INCREMENTAL_CONTRIBUTION_ANALYSIS_main.json` (S1_verification); NOT_REPRODUCED = not covered by the Gate 0 criterion or the audit table (this does NOT mean a re-run failed; the independent audit re-ran many of these claims from their scripts to identical values, counts in reports/readiness/AUDIT_LEDGER.md).
 
 | ID | Claim | Value | CI | Dataset | Metric | Status | Source | Reproduction |
 |---|---|---|---|---|---|---|---|---|
@@ -58,9 +58,9 @@ AUDIT_REDERIVED = point value among the numbers re-derived (claim AUD1) in `INCR
 | Z2 | Exact-zero rate of SBG V5 on EQUIVALENT pairs | 0.6364 | - | V10 EQUIVALENT (319) | exact-zero rate | FROZEN | `artifacts/paper_evidence/V10_INDEPENDENT_EVALUATION.json` | NOT_REPRODUCED |
 | Z3 | Exact-zero rate of SBG V5 on CHANGED pairs | 0.0564 | - | V10 CHANGED (319) | exact-zero rate | FROZEN | `artifacts/paper_evidence/V10_INDEPENDENT_EVALUATION.json` | NOT_REPRODUCED |
 | Z4 | Exact-zero rate of SBG V5 on SC-6 CHANGED pairs (73.9%) | 0.7391 | - | V10 SC-6 CHANGED (n=23) | exact-zero rate | FROZEN | `artifacts/paper_evidence/V10_INDEPENDENT_EVALUATION.json` | NOT_REPRODUCED |
-| S1 | SeqCoBench (e<=2 stratum) SBG V5 AUROC | 0.6120 | - | SeqCoBench e<=2 (1364 pairs, 486 clusters) | AUROC (SBG V5 raw) | EXPLORATORY | `reports/external_validation/SBG_UPDATED_EXTERNAL_RESULTS_MATRIX.csv` | NOT_REPRODUCED |
-| S2 | SeqCoBench (e<=2 stratum): static token-bag baseline AUROC | 0.8240 | - | SeqCoBench e<=2 | AUROC (token bag, per matrix verdict) | EXPLORATORY | `reports/external_validation/SBG_UPDATED_EXTERNAL_RESULTS_MATRIX.csv` | NOT_REPRODUCED |
-| S3 | BugsInPy formatting/format shortcut AUROC (RF on conventional+exec+edit features per matrix column) | 0.9150 | - | BugsInPy (147 pairs, 39 clusters) | AUROC (baseline column) | EXPLORATORY | `reports/external_validation/SBG_UPDATED_EXTERNAL_RESULTS_MATRIX.csv` | NOT_REPRODUCED |
+| S1 | SeqCoBench (e<=2 stratum) SBG V5 AUROC (hand-typed value, no script computes it; do not cite) | 0.6120 | - | SeqCoBench e<=2 (1364 pairs, 486 clusters) | AUROC (SBG V5 raw) | NOT_FOUND | `reports/external_validation/SBG_UPDATED_EXTERNAL_RESULTS_MATRIX.csv` | NOT_REPRODUCED |
+| S2 | SeqCoBench (e<=2 stratum): static token-bag baseline AUROC (hand-typed value, no script computes it; do not cite) | 0.8240 | - | SeqCoBench e<=2 | AUROC (token bag, per matrix verdict) | NOT_FOUND | `reports/external_validation/SBG_UPDATED_EXTERNAL_RESULTS_MATRIX.csv` | NOT_REPRODUCED |
+| S3 | BugsInPy formatting/format shortcut AUROC (RF on conventional+exec+edit features per matrix column; hand-typed value, no script computes it; do not cite) | 0.9150 | - | BugsInPy (147 pairs, 39 clusters) | AUROC (baseline column) | NOT_FOUND | `reports/external_validation/SBG_UPDATED_EXTERNAL_RESULTS_MATRIX.csv` | NOT_REPRODUCED |
 | Q1 | QuixBugs original (published, canonical inputs) SBG V5 AUROC | 0.3877 | [0.2847, 0.5034] | QuixBugs canonical (152 pairs, 40 programs) | AUROC (SBG V5) | NEGATIVE | `artifacts/paper_evidence/DIAGNOSTIC_EXTERNAL.json` | PENDING_GATE0 |
 | Q2 | QuixBugs repaired-harness SBG V5 AUROC | 0.4563 | [0.3342, 0.5721] | QuixBugs repaired native, all (152 pairs, 40 programs) | AUROC (SBG V5 raw) | EXPLORATORY | `reports/external_validation/quixbugs_full_recomputation_summary.json` | NOT_REPRODUCED |
 | BP1 | BugsInPy (published headline) SBG V5 AUROC | 0.4099 | [0.3262, 0.4939] | BugsInPy (147 pairs, 39 bugs) | AUROC (SBG V5) | NEGATIVE | `artifacts/paper_evidence/DIAGNOSTIC_EXTERNAL.json` | PENDING_GATE0 |
@@ -152,6 +152,13 @@ AUDIT_REDERIVED = point value among the numbers re-derived (claim AUD1) in `INCR
 | AL3b | Input-aliasing fix: maximum per-pair SBG V5 score difference on V9c-val between the frozen file and a re-run with the fix reverted (zero) | 0.0000 | - | V9c-val (434 evaluated pairs), scratch re-run on Mac | max abs per-pair difference, SBG V5 | EXPLORATORY | `artifacts/readiness/ALIASING_IMPACT.json` | NOT_REPRODUCED |
 | AL3c | Input-aliasing fix: QuixBugs canonical (v7) SBG V5 AUROC on the common evaluated pairs, frozen vs re-run with the fix reverted; the evaluated sets differ because of load-dependent 1 s trace timeouts | 0.3803 | - | QuixBugs canonical v7 (151 common pairs), scratch re-run on Mac | SBG V5 AUROC, re-run with fix reverted | EXPLORATORY | `artifacts/readiness/ALIASING_IMPACT.json` | NOT_REPRODUCED |
 | AL3d | Input-aliasing fix: BugsInPy v7 SBG V5 AUROC, re-run with the fix reverted (equal to the post-fix re-run); the frozen-vs-re-run differences are not caused by aliasing | 0.4099 | - | BugsInPy v7 (147 pairs), scratch re-run on Mac | SBG V5 AUROC, re-run with fix reverted | EXPLORATORY | `artifacts/readiness/ALIASING_IMPACT.json` | NOT_REPRODUCED |
+| N1a | Hard negatives (12 pairs, canonical inputs): SBG V5 classifies 5 of 12 correctly at the pre-fixed threshold; the output-reading reference classifies all 12 (a ceiling that reads outputs, not an SBG result) | 0.4167 | - | hard negatives, 12 pairs, canonical inputs | accuracy at tau* (SBG V5) | NEGATIVE | `artifacts/final/HARD_NEGATIVE_V5_RESULTS.json` | NOT_REPRODUCED |
+| N1b | Hard negatives (12 pairs, declared inputs): SBG V5 accuracy at the pre-fixed threshold | 0.4167 | - | hard negatives, 12 pairs, declared inputs | accuracy at tau* (SBG V5) | NEGATIVE | `artifacts/final/HARD_NEGATIVE_V5_RESULTS.json` | NOT_REPRODUCED |
+| N2 | Regression corpus (15 bug/fix pairs): SBG V5 detection rate; the output-reading reference reaches a higher rate (a ceiling that reads outputs) | 0.4667 | [0.2481, 0.6988] | regression corpus, 15 pairs | detection rate at tau* (SBG V5) | NEGATIVE | `artifacts/final/REGRESSION_V5_RESULTS.json` | NOT_REPRODUCED |
+| N3 | Silent bugs (9 regression pairs invisible to exception and volume shortcuts): SBG V5 detection rate | 0.3333 | [0.1206, 0.6458] | silent-bug subset, 9 pairs | detection rate at tau* (SBG V5) | NEGATIVE | `artifacts/final/REGRESSION_V5_RESULTS.json` | NOT_REPRODUCED |
+| N4 | Published-protocol entry discovery selected a self-test driver in most base programs, so the published protocol violated the output-free constraint (static audit) | 47 | - | 64 base programs | programs whose traced entry is a self-test driver | NEGATIVE | `artifacts/final/OUTPUT_ORACLE_LEAK_AUDIT.json` | NOT_REPRODUCED |
+| N5 | Published protocol, pooled SBG V5 AUROC over the 643 evaluated test pairs (frozen file) | 0.5457 | - | published test, 643 evaluated pairs | AUROC (SBG V5) | NEGATIVE | `artifacts/readiness/P2_12_repro_auroc.json` | NOT_REPRODUCED |
+| N6 | output_free_v6 protocol, pooled SBG V5 AUROC over the 378 evaluated test pairs (frozen file): at chance | 0.5025 | - | output_free_v6 test, 378 evaluated pairs | AUROC (SBG V5) | NEGATIVE | `artifacts/readiness/P2_12_repro_auroc.json` | NOT_REPRODUCED |
 | AL2 | Published-protocol reproduction does NOT match the frozen pair file on any tested interpreter, seed or host: 113 of 643 evaluated pairs differ in SBG V5 score even on CPython 3.13.15 (the frozen run's interpreter); cause only partly found. Gate 0 closed as PASS WITH DISCLOSED DEVIATION (tolerance chosen after seeing the data) | 0.5458 | - | published test, 643 evaluated pairs, container re-run CPython 3.13.15 | SBG V5 pooled AUROC, re-run (frozen value is in the supporting values) | FROZEN-CODE-LIMITATION | `artifacts/readiness/P2_15_gap_runs.json` | NOT_REPRODUCED |
 | P71a | Raw bootstrap p-value of the V10 SBG V5 minus random-forest gap (R2) | 0.0060 | - | V10 | raw p | EXPLORATORY | `artifacts/readiness/P2_7_multiplicity.json` | NOT_REPRODUCED |
 | P71b | Holm-adjusted p-value of the V10 SBG V5 minus random-forest gap over the baseline-comparison family: not significant | 0.0540 | - | V10 | Holm-adjusted p (family) | EXPLORATORY | `artifacts/readiness/P2_7_multiplicity.json` | NOT_REPRODUCED |
@@ -173,45 +180,58 @@ AUDIT_REDERIVED = point value among the numbers re-derived (claim AUD1) in `INCR
 
 ## Notes per entry
 
-- **A1**: Holm-adjusted p-value is claim A1h. Synthetic; same author/procedure as development; labels = equivalence on protocol inputs. Audit (S1_verification, claims AUD1 and AUD2) covers the point value; the CI is not among the audited checks.
-- **A2**: Audit (S1_verification, claims AUD1 and AUD2) covers the point value; the CI is not among the audited checks.
-- **A3**: Holm-adjusted p-value is claim A3h.
-- **A4**: Holm-adjusted p-value is claim A4h. Edit-size AUROC itself is entry A7.
-- **A5**: No CI in the frozen output; edit size is at chance in this stratification (claim A5b). Not among the audited numbers (claim AUD1).
-- **A5b**: Companion to A5.
-- **A6**: Pre-declared verdict: NOT DEMONSTRATED (VALID.pre_declared_success_criterion.verdict). Design artefact, not a code defect. SBG V5 value is entry A6b.
-- **A7**: Changed variant has the larger edit in 91.5% of V10 matched sets (V10_POSTHOC_SUPPLEMENT fraction_sets_changed_edit_gt_equivalent_edit); the matrix text quotes 92%. Audit (S1_verification, claims AUD1 and AUD2) covers the point value; the CI is not among the audited checks.
-- **A8**: Raw and Holm-adjusted p-values are claims A8p and A8h. Does not show equivalence: the CI leaves roughly 0.05-0.07 AUROC open.
-- **A8b**: Raw p-value is claim A8bp (not rejected). Does not show equivalence.
-- **A9**: Audit (S1_verification, claims AUD1 and AUD2) covers the point value; the CI is not among the audited checks.
+- **A1**: Holm-adjusted p-value is claim A1h. Synthetic; same author/procedure as development; labels = equivalence on protocol inputs. Audit (S1_verification, claims AUD1 and AUD2) covers the point value; the CI is not among the audited checks. regen_script re-reads the frozen artifact into the ledger only; the frozen evaluator was not re-run in the readiness work (audit F2).
+- **A2**: Audit (S1_verification, claims AUD1 and AUD2) covers the point value; the CI is not among the audited checks. regen_script re-reads the frozen artifact into the ledger only; the frozen evaluator was not re-run in the readiness work (audit F2).
+- **A3**: Holm-adjusted p-value is claim A3h. regen_script re-reads the frozen artifact into the ledger only; the frozen evaluator was not re-run in the readiness work (audit F2).
+- **A4**: Holm-adjusted p-value is claim A4h. Edit-size AUROC itself is entry A7. regen_script re-reads the frozen artifact into the ledger only; the frozen evaluator was not re-run in the readiness work (audit F2).
+- **A5**: No CI in the frozen output; edit size is at chance in this stratification (claim A5b). Not among the audited numbers (claim AUD1). regen_script re-reads the frozen artifact into the ledger only; the frozen evaluator was not re-run in the readiness work (audit F2).
+- **A5b**: Companion to A5. regen_script re-reads the frozen artifact into the ledger only; the frozen evaluator was not re-run in the readiness work (audit F2).
+- **A6**: Pre-declared verdict: NOT DEMONSTRATED (VALID.pre_declared_success_criterion.verdict). Design artefact, not a code defect. SBG V5 value is entry A6b. regen_script re-reads the frozen artifact into the ledger only; the frozen evaluator was not re-run in the readiness work (audit F2).
+- **A6b**: regen_script re-reads the frozen artifact into the ledger only; the frozen evaluator was not re-run in the readiness work (audit F2).
+- **A7**: Changed variant has the larger edit in 91.5% of V10 matched sets (V10_POSTHOC_SUPPLEMENT fraction_sets_changed_edit_gt_equivalent_edit); the matrix text quotes 92%. Audit (S1_verification, claims AUD1 and AUD2) covers the point value; the CI is not among the audited checks. regen_script re-reads the frozen artifact into the ledger only; the frozen evaluator was not re-run in the readiness work (audit F2).
+- **A8**: Raw and Holm-adjusted p-values are claims A8p and A8h. Does not show equivalence: the CI leaves roughly 0.05-0.07 AUROC open. regen_script re-reads the frozen artifact into the ledger only; the frozen evaluator was not re-run in the readiness work (audit F2).
+- **A8b**: Raw p-value is claim A8bp (not rejected). Does not show equivalence. regen_script re-reads the frozen artifact into the ledger only; the frozen evaluator was not re-run in the readiness work (audit F2).
+- **A9**: Audit (S1_verification, claims AUD1 and AUD2) covers the point value; the CI is not among the audited checks. regen_script re-reads the frozen artifact into the ledger only; the frozen evaluator was not re-run in the readiness work (audit F2).
 - **A9b**: LOPO fits use same-set programs, never the scored one.
 - **A10**: Post hoc, uncorrected p. Narrower after in-distribution refit (A10b).
 - **A10b**: Not significant.
-- **A11**: Raw and Holm-adjusted p-values are claims A11p and A11h (not rejected). Effect about 0.003 AUROC. Depends on V6 definition, which is in the published-protocol lineage; point value matched by audit.
-- **A12**: Rate over the SC-6 CHANGED pairs (n from changed_zero_rate_by_sc_family.SC-6.n). Single mutation family; mechanism verified for one case in REPRESENTATION_CASE_STUDIES.md.
-- **A13a**: CI includes 0.5. The count of real-bug pairs scoring exactly 0 is claim A13e (see also REAL_BUG_GENERALISATION_AUDIT.md).
-- **A13b**: CI includes 0.5.
-- **A13c**: CI includes 0.5.
-- **A13d**: CI includes 0.5.
+- **A11**: Raw and Holm-adjusted p-values are claims A11p and A11h (not rejected). Effect about 0.003 AUROC. Depends on V6 definition, which is in the published-protocol lineage; point value matched by audit. regen_script re-reads the frozen artifact into the ledger only; the frozen evaluator was not re-run in the readiness work (audit F2).
+- **A12**: Rate over the SC-6 CHANGED pairs (n from changed_zero_rate_by_sc_family.SC-6.n). Single mutation family; mechanism verified for one case in REPRESENTATION_CASE_STUDIES.md. regen_script re-reads the frozen artifact into the ledger only; the frozen evaluator was not re-run in the readiness work (audit F2).
+- **A13a**: CI includes 0.5. The count of real-bug pairs scoring exactly 0 is claim A13e (see also REAL_BUG_GENERALISATION_AUDIT.md). regen_script re-reads the frozen artifact into the ledger only; the frozen evaluator was not re-run in the readiness work (audit F2).
+- **A13b**: CI includes 0.5. regen_script re-reads the frozen artifact into the ledger only; the frozen evaluator was not re-run in the readiness work (audit F2).
+- **A13c**: CI includes 0.5. regen_script re-reads the frozen artifact into the ledger only; the frozen evaluator was not re-run in the readiness work (audit F2).
+- **A13d**: CI includes 0.5. regen_script re-reads the frozen artifact into the ledger only; the frozen evaluator was not re-run in the readiness work (audit F2).
+- **A13e**: regen_script re-reads the frozen artifact into the ledger only; the frozen evaluator was not re-run in the readiness work (audit F2).
+- **A1h**: regen_script re-reads the frozen artifact into the ledger only; the frozen evaluator was not re-run in the readiness work (audit F2).
+- **A3h**: regen_script re-reads the frozen artifact into the ledger only; the frozen evaluator was not re-run in the readiness work (audit F2).
+- **A4h**: regen_script re-reads the frozen artifact into the ledger only; the frozen evaluator was not re-run in the readiness work (audit F2).
+- **A8p**: regen_script re-reads the frozen artifact into the ledger only; the frozen evaluator was not re-run in the readiness work (audit F2).
+- **A8h**: regen_script re-reads the frozen artifact into the ledger only; the frozen evaluator was not re-run in the readiness work (audit F2).
+- **A8bp**: regen_script re-reads the frozen artifact into the ledger only; the frozen evaluator was not re-run in the readiness work (audit F2).
+- **A11p**: regen_script re-reads the frozen artifact into the ledger only; the frozen evaluator was not re-run in the readiness work (audit F2).
+- **A11h**: regen_script re-reads the frozen artifact into the ledger only; the frozen evaluator was not re-run in the readiness work (audit F2).
 - **A14a**: 50% prevalence by construction; precision not interpretable. Compare A14b (edit order).
-- **A15a**: Descriptive; no leave-one-component-out ablation; V5 weights unchanged.
+- **A15a**: Descriptive; no leave-one-component-out ablation; V5 weights unchanged. regen_script re-reads the frozen artifact into the ledger only; the frozen evaluator was not re-run in the readiness work (audit F2).
+- **A15b**: regen_script re-reads the frozen artifact into the ledger only; the frozen evaluator was not re-run in the readiness work (audit F2).
 - **A16**: Qualitative/negative; tracer is Python-only. No numeric value by design.
-- **AUD1**: Recomputed values match the frozen values in every check (claim AUD2).
+- **AUD1**: Recomputed values match the frozen values in every check (claim AUD2). regen_script re-reads the frozen artifact into the ledger only; the frozen evaluator was not re-run in the readiness work (audit F2).
+- **AUD2**: regen_script re-reads the frozen artifact into the ledger only; the frozen evaluator was not re-run in the readiness work (audit F2).
 - **R1**: Script-backed (P2_1_baselines.json; scikit-learn random forest, hyperparameters chosen by program-grouped cross-validation on development programs only; scored sets never used for tuning). Replaces the earlier NOT_FOUND status. The earlier hand-typed random-forest value in the matrix generator did not reproduce (claim R1x). Exploratory and uncorrected; see P71a to P71c for the multiplicity-corrected verdict of the gap R2.
 - **R1x**: Kept only so the discrepancy is visible. Its feature set and training data are undocumented, and the H4 values in the same CSV row disagree with the frozen V10 JSON. Do not use.
 - **R2**: Raw verdict: the interval excludes zero, random forest above SBG V5. Corrected verdict: borderline and dependent on how the family is drawn. NOT significant after Holm over the pooled baseline-comparison family (claim P71b, fixed before results were seen); significant if Holm is applied within the V10 baselines alone (claim P71q) and under Benjamini-Hochberg (claim P71c). Treat as suggestive; the validation-split gap (P21b) is significant after correction. Does not change a frozen conclusion; see CONCLUSION_CHANGES.md.
-- **M1**: Edit size 0.9545 vs SBG V5 0.931 (M2); the changed variant has the larger edit in 91.5% of sets, so this is the residual confound. Not a pre-declared test.
-- **Z1**: 221/638 per reports/sprint2/05_DUPLICATE_EXACTZERO_MATCHEDPAIR_INTEGRITY.md. Many ties; AUROC uses expected value under random tie order.
-- **Z3**: Almost all CHANGED pairs scoring 0 are SC-6 (claim A12; PRACTICAL_SIGNIFICANCE_ASSESSMENT.md).
-- **Z4**: Same cell as A12; listed separately because the task asks for it explicitly.
+- **M1**: Edit size 0.9545 vs SBG V5 0.931 (M2); the changed variant has the larger edit in 91.5% of sets, so this is the residual confound. Not a pre-declared test. regen_script re-reads the frozen artifact into the ledger only; the frozen evaluator was not re-run in the readiness work (audit F2).
+- **Z1**: 221/638 per reports/sprint2/05_DUPLICATE_EXACTZERO_MATCHEDPAIR_INTEGRITY.md. Many ties; AUROC uses expected value under random tie order. regen_script re-reads the frozen artifact into the ledger only; the frozen evaluator was not re-run in the readiness work (audit F2).
+- **Z2**: regen_script re-reads the frozen artifact into the ledger only; the frozen evaluator was not re-run in the readiness work (audit F2).
+- **Z3**: Almost all CHANGED pairs scoring 0 are SC-6 (claim A12; PRACTICAL_SIGNIFICANCE_ASSESSMENT.md). regen_script re-reads the frozen artifact into the ledger only; the frozen evaluator was not re-run in the readiness work (audit F2).
+- **Z4**: Same cell as A12; listed separately because the task asks for it explicitly. regen_script re-reads the frozen artifact into the ledger only; the frozen evaluator was not re-run in the readiness work (audit F2).
 - **S1**: CSV is generated by reports/external_validation/generate_updated_manifest_and_matrix.py from hand-typed literals; no per-pair score file or recomputation found in the repo. Its CI appears only in the same CSV (ci_sbg_95 column). Provenance unverified; independent replication of the generation procedure only.
 - **S2**: Column header is auroc_rf_conv_exec_edit but the verdict text says 'static token bag reaches 0.824'; ambiguous labelling in the source. Same provenance caveat as S1. The baseline exceeds SBG V5 (S1).
 - **S3**: The matrix verdict text quotes counts of bases raising on all inputs. Hand-typed in generator script; no recomputation found. Exploratory task mismatch.
-- **Q1**: Negative result; stays in the main table. Value 0.3877 (0.388).
+- **Q1**: Negative result; stays in the main table. Value 0.3877 (0.388). The 95% interval includes 0.5, so the result is consistent with no detection, not proof of below-chance behaviour. regen_script re-reads the frozen artifact into the ledger only; the frozen evaluator was not re-run in the readiness work (audit F2).
 - **Q2**: The harness was changed after the negative result Q1 was observed; this is exploratory and must not replace Q1. CI includes 0.5.
-- **BP1**: Negative; CI includes 0.5.
-- **V8**: Duplicate of A6b kept for the explicit request; reversed edit size value in A6.
-- **H4**: Duplicate of A8 kept for the explicit request.
+- **BP1**: Negative result. The 95% interval lies below 0.5 (upper bound 0.494). regen_script re-reads the frozen artifact into the ledger only; the frozen evaluator was not re-run in the readiness work (audit F2).
+- **V8**: Duplicate of A6b kept for the explicit request; reversed edit size value in A6. regen_script re-reads the frozen artifact into the ledger only; the frozen evaluator was not re-run in the readiness work (audit F2).
+- **H4**: Duplicate of A8 kept for the explicit request. regen_script re-reads the frozen artifact into the ledger only; the frozen evaluator was not re-run in the readiness work (audit F2).
 - **L1**: No numeric value. Frozen file, not modified. The observation is recorded in reports/readiness/PAIR112_PROVENANCE.md. Phase 2 item 10 (P2_10) found the slowness is STATE DEPENDENT: the traced entry function does a lazy import of `random`; if `random` is not yet loaded (cold process) importlib frames enter the call trace, giving many more distinct functions (claims P210c and P210d) than in a warm process (claims P210e and P210f). The frozen records match a serial run in which the base was traced cold (claims P210g and P210h) and every variant warm. A warm variant extraction takes tens of seconds (claims P210i and P210j), so the documented figure of roughly 25 s per variant is plausible for a warm older interpreter; the cold base is far more expensive (timeouts in the same run) and the interpreter used by the frozen run is unrecorded. Cost model: extraction scales with the square of call count and the square of function count (claims P210a and P210b). Documented per-variant time in docs/current/REPRODUCTION.md is therefore narrowed, not closed.
 - **P21a**: Same recipe as R1; hyperparameters from development programs only.
 - **P21b**: Random forest above SBG V5 on the validation split; remains significant after Holm correction over the baseline-comparison family (claims P71d).
@@ -259,6 +279,8 @@ AUDIT_REDERIVED = point value among the numbers re-derived (claim AUD1) in `INCR
 - **AL1b**: Caused by the input-aliasing defect: 45 of 378 evaluated pairs differ in event count and in SBG V5 score; the maximum absolute SBG V5 difference is 0.0020. Counts and maximum are cited as supporting values.
 - **AL3a**: V10 artifacts were produced after the fix (2026-10-29/30), so this is a consistency check, not a correction.
 - **AL3c**: The original headline (claim Q1) stays in the main tables; below chance in every variant.
+- **N1a**: The threshold tau* provenance is unverified in the archive (see docs/current/THRESHOLD_PROVENANCE.md).
+- **N5**: No CI is stored with this recomputation; the older report quoted an interval that is not reproduced here.
 - **AL2**: Explained: res_object_pool (interpreter patch version; 3.13.5 differs, 3.13.15 and 3.13.18 reproduce frozen). Not explained: ds_hash_table (depends on PYTHONHASHSEED and patch version; no tested combination matches frozen), file_config_parser (call-level score only) and two single pairs. Two seed-0 runs on the same machine are byte-identical. The largest per-pair score difference against frozen over six re-runs is 0.0432 (sbg_state, seed 1) and pooled AUROC differs by at most 0.0005. The closing tolerance (0.05 per pair, 0.001 pooled AUROC; all cited as supporting values) was set after seeing these numbers. See reports/readiness/PUBLISHED_PROTOCOL_GAP.md.
 - **P71a**: Bootstrap p has a floor near one in a thousand.
 - **P71b**: Corrected verdict differs from the raw verdict (raw: interval excludes zero).
