@@ -2617,6 +2617,142 @@
    ]
   },
   {
+   "id": "AL3a",
+   "text": "Input-aliasing fix (commit d9d6380c): maximum per-pair SBG V5 score difference on V10 between the frozen file and a re-run with the fix reverted (zero: no V10 score changed)",
+   "value": 0.0,
+   "ci": null,
+   "dataset": "V10 test (641 evaluated pairs), scratch re-run on Mac",
+   "metric": "max abs per-pair difference, SBG V5",
+   "status": "EXPLORATORY",
+   "source": "artifacts/readiness/ALIASING_IMPACT.json",
+   "json_path": "datasets.0.frozen_vs_revert.max_abs_diff.sbg_v5",
+   "ci_json_path": null,
+   "sha256": "c32fa788e9eb85843c41e55fb0c9b279432b1e16dccd286c9f4ef26c52f36897",
+   "regen_script": "experiments/readiness/p2_13_aliasing_impact.py",
+   "reproduction_status": "NOT_REPRODUCED",
+   "audit_file": null,
+   "note": "V10 artifacts were produced after the fix (2026-10-29/30), so this is a consistency check, not a correction.",
+   "supporting": [
+    {
+     "source": "artifacts/readiness/ALIASING_IMPACT.json",
+     "json_path": "datasets.0.frozen_vs_revert.auroc.sbg_v5.a",
+     "value": 0.8970482291321872,
+     "sha256": "c32fa788e9eb85843c41e55fb0c9b279432b1e16dccd286c9f4ef26c52f36897"
+    },
+    {
+     "source": "artifacts/readiness/ALIASING_IMPACT.json",
+     "json_path": "datasets.0.frozen_vs_revert.auroc.sbg_v5.b",
+     "value": 0.8970482291321872,
+     "sha256": "c32fa788e9eb85843c41e55fb0c9b279432b1e16dccd286c9f4ef26c52f36897"
+    },
+    {
+     "source": "artifacts/readiness/ALIASING_IMPACT.json",
+     "json_path": "datasets.0.n_evaluated.common",
+     "value": 641,
+     "sha256": "c32fa788e9eb85843c41e55fb0c9b279432b1e16dccd286c9f4ef26c52f36897"
+    }
+   ]
+  },
+  {
+   "id": "AL3b",
+   "text": "Input-aliasing fix: maximum per-pair SBG V5 score difference on V9c-val between the frozen file and a re-run with the fix reverted (zero)",
+   "value": 0.0,
+   "ci": null,
+   "dataset": "V9c-val (434 evaluated pairs), scratch re-run on Mac",
+   "metric": "max abs per-pair difference, SBG V5",
+   "status": "EXPLORATORY",
+   "source": "artifacts/readiness/ALIASING_IMPACT.json",
+   "json_path": "datasets.1.frozen_vs_revert.max_abs_diff.sbg_v5",
+   "ci_json_path": null,
+   "sha256": "c32fa788e9eb85843c41e55fb0c9b279432b1e16dccd286c9f4ef26c52f36897",
+   "regen_script": "experiments/readiness/p2_13_aliasing_impact.py",
+   "reproduction_status": "NOT_REPRODUCED",
+   "audit_file": null,
+   "note": "",
+   "supporting": [
+    {
+     "source": "artifacts/readiness/ALIASING_IMPACT.json",
+     "json_path": "datasets.1.frozen_vs_revert.auroc.sbg_v5.a",
+     "value": 0.752951919809718,
+     "sha256": "c32fa788e9eb85843c41e55fb0c9b279432b1e16dccd286c9f4ef26c52f36897"
+    },
+    {
+     "source": "artifacts/readiness/ALIASING_IMPACT.json",
+     "json_path": "datasets.1.n_evaluated.common",
+     "value": 434,
+     "sha256": "c32fa788e9eb85843c41e55fb0c9b279432b1e16dccd286c9f4ef26c52f36897"
+    }
+   ]
+  },
+  {
+   "id": "AL3c",
+   "text": "Input-aliasing fix: QuixBugs canonical (v7) SBG V5 AUROC on the common evaluated pairs, frozen vs re-run with the fix reverted; the evaluated sets differ because of load-dependent 1 s trace timeouts",
+   "value": 0.38026556776556775,
+   "ci": null,
+   "dataset": "QuixBugs canonical v7 (151 common pairs), scratch re-run on Mac",
+   "metric": "SBG V5 AUROC, re-run with fix reverted",
+   "status": "EXPLORATORY",
+   "source": "artifacts/readiness/ALIASING_IMPACT.json",
+   "json_path": "datasets.2.frozen_vs_revert.auroc.sbg_v5.b",
+   "ci_json_path": null,
+   "sha256": "c32fa788e9eb85843c41e55fb0c9b279432b1e16dccd286c9f4ef26c52f36897",
+   "regen_script": "experiments/readiness/p2_13_aliasing_impact.py",
+   "reproduction_status": "NOT_REPRODUCED",
+   "audit_file": null,
+   "note": "The original headline (claim Q1) stays in the main tables; below chance in every variant.",
+   "supporting": [
+    {
+     "source": "artifacts/readiness/ALIASING_IMPACT.json",
+     "json_path": "datasets.2.frozen_vs_revert.auroc.sbg_v5.a",
+     "value": 0.37202380952380953,
+     "sha256": "c32fa788e9eb85843c41e55fb0c9b279432b1e16dccd286c9f4ef26c52f36897"
+    },
+    {
+     "source": "artifacts/readiness/ALIASING_IMPACT.json",
+     "json_path": "datasets.2.frozen_vs_fixed.auroc.sbg_v5.b",
+     "value": 0.37637362637362637,
+     "sha256": "c32fa788e9eb85843c41e55fb0c9b279432b1e16dccd286c9f4ef26c52f36897"
+    },
+    {
+     "source": "artifacts/readiness/ALIASING_IMPACT.json",
+     "json_path": "datasets.2.n_evaluated.common",
+     "value": 151,
+     "sha256": "c32fa788e9eb85843c41e55fb0c9b279432b1e16dccd286c9f4ef26c52f36897"
+    }
+   ]
+  },
+  {
+   "id": "AL3d",
+   "text": "Input-aliasing fix: BugsInPy v7 SBG V5 AUROC, re-run with the fix reverted (equal to the post-fix re-run); the frozen-vs-re-run differences are not caused by aliasing",
+   "value": 0.4099171652093879,
+   "ci": null,
+   "dataset": "BugsInPy v7 (147 pairs), scratch re-run on Mac",
+   "metric": "SBG V5 AUROC, re-run with fix reverted",
+   "status": "EXPLORATORY",
+   "source": "artifacts/readiness/ALIASING_IMPACT.json",
+   "json_path": "datasets.4.frozen_vs_revert.auroc.sbg_v5.b",
+   "ci_json_path": null,
+   "sha256": "c32fa788e9eb85843c41e55fb0c9b279432b1e16dccd286c9f4ef26c52f36897",
+   "regen_script": "experiments/readiness/p2_13_aliasing_impact.py",
+   "reproduction_status": "NOT_REPRODUCED",
+   "audit_file": null,
+   "note": "",
+   "supporting": [
+    {
+     "source": "artifacts/readiness/ALIASING_IMPACT.json",
+     "json_path": "datasets.4.frozen_vs_revert.auroc.sbg_v5.a",
+     "value": 0.4099171652093879,
+     "sha256": "c32fa788e9eb85843c41e55fb0c9b279432b1e16dccd286c9f4ef26c52f36897"
+    },
+    {
+     "source": "artifacts/readiness/ALIASING_IMPACT.json",
+     "json_path": "datasets.4.fixed_vs_revert.max_abs_diff.sbg_v5",
+     "value": 0.0,
+     "sha256": "c32fa788e9eb85843c41e55fb0c9b279432b1e16dccd286c9f4ef26c52f36897"
+    }
+   ]
+  },
+  {
    "id": "AL2",
    "text": "Published-protocol reproduction does NOT match the frozen pair file on any tested interpreter, seed or host: 113 of 643 evaluated pairs differ in SBG V5 score even on CPython 3.13.15 (the frozen run's interpreter); cause only partly found. Gate 0 closed as PASS WITH DISCLOSED DEVIATION (tolerance chosen after seeing the data)",
    "value": 0.5457524248349563,
