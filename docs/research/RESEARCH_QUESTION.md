@@ -19,12 +19,12 @@ This is the sharpened form produced after adversarial review by Agent 0C. It rep
 
 | ID | Question | Maps to | Nature |
 |---|---|---|---|
-| RQ1 | Does the behavioral genome remain stable (D < 0.05) under semantics-preserving transformations and sensitive (D > 0.25) under semantics-changing mutations? | H1, H3, SH-1 | Confirmatory |
-| RQ2 | Does the structured 8-dimensional SBG outperform single-signal and static-code baselines in regression detection? | H2, H5 | Confirmatory |
-| RQ3 | Which refactoring transformation types stress which genome dimensions, and which dimensions are most/least stable? | H3, SH-1 | Confirmatory |
-| RQ4 | Can SBG identify semantically equivalent programs across programming languages using language-portable genome dimensions (g_D, g_X, partial g_C)? | H4 (FORMAL_MODEL H3) | Confirmatory-exploratory |
-| RQ5 | Does richer input sampling (coverage-guided) improve regression recall, especially for rare-trigger bugs? | H5, SH-2 | Confirmatory |
-| RQ6 | Does each genome dimension contribute independent, non-redundant behavioral signal? | H6, SH-1, SH-5 | Confirmatory |
+| RQ1 | Does the behavioral genome remain stable (D < 0.05) under semantics-preserving transformations and sensitive (D > 0.25) under semantics-changing mutations? | H1, H3, SH-1 | Single-frozen-run |
+| RQ2 | Does the structured 8-dimensional SBG outperform single-signal and static-code baselines in regression detection? | H2, H5 | Single-frozen-run |
+| RQ3 | Which refactoring transformation types stress which genome dimensions, and which dimensions are most/least stable? | H3, SH-1 | Single-frozen-run |
+| RQ4 | Can SBG identify semantically equivalent programs across programming languages using language-portable genome dimensions (g_D, g_X, partial g_C)? | H4 (FORMAL_MODEL H3) | Single-frozen-run-exploratory |
+| RQ5 | Does richer input sampling (coverage-guided) improve regression recall, especially for rare-trigger bugs? | H5, SH-2 | Single-frozen-run |
+| RQ6 | Does each genome dimension contribute independent, non-redundant behavioral signal? | H6, SH-1, SH-5 | Single-frozen-run |
 | RQ7 | What is the minimum sample size N* for reliable genome estimation, and does convergence follow O(1/√N)? | SH-3 | Exploratory (addresses OP-1) |
 | RQ8 | Do specific dimensions provide dominant signal for specific task categories? | SH-5 | Exploratory |
 | RQ9 | Is genome distance locally monotone in syntactic change magnitude? | SH-4, H4 | Exploratory |
@@ -246,7 +246,7 @@ The following must be true before Phase 1 experiments start:
 
 9. **A canonical non-determinism policy** must be documented and applied uniformly across all C7 programs (concurrent category). The current policy (seed = 42, fixed thread count, round-robin scheduling) in BENCHMARK_DESIGN.md §8.1 is adequate; it must be enforced from day one.
 
-10. **H3 (cross-language, FORMAL_MODEL numbering)** must be formally marked as exploratory/preliminary in all Phase 1 documentation. It should not be a primary confirmatory hypothesis until OP-4 is resolved.
+10. **H3 (cross-language, FORMAL_MODEL numbering)** must be formally marked as exploratory/preliminary in all Phase 1 documentation. It should not be a primary single-frozen-run hypothesis until OP-4 is resolved.
 
 ---
 

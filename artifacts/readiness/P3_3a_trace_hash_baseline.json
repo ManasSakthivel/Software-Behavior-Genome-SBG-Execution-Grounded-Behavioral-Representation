@@ -1,0 +1,88 @@
+{
+ "label": "EXPLORATORY",
+ "predictor": "1[event_hash(base) != event_hash(variant)]; hash = sha256 of the flat (event_type, function_name, depth) list over all traces/runs under protocol output_free_v8 (frozen extraction.extract_program, unedited)",
+ "hash_python": "3.13.5 (main, Jul 28 2026, 11:59:44) [Clang 17.0.0 (clang-1700.0.13.5)]",
+ "call_cap_runtime_guard": 6000,
+ "V10": {
+  "n_pairs": 638,
+  "n_programs": 19,
+  "n_pairs_missing_hash_or_failed_reextract": 0,
+  "sbg_v5": {
+   "auroc": 0.896768,
+   "ci": [
+    0.862918,
+    0.921553
+   ]
+  },
+  "binary_score_gt_0": {
+   "auroc": 0.789969,
+   "ci": [
+    0.757525,
+    0.81348
+   ]
+  },
+  "trace_hash_inequality": {
+   "auroc": 0.741379,
+   "ci": [
+    0.709821,
+    0.765528
+   ],
+   "frac_differs_CHANGED": 0.9969,
+   "frac_differs_EQUIVALENT": 0.5141
+  },
+  "trace_hash_incl_exception_flag_inequality": {
+   "auroc": 0.741379,
+   "ci": [
+    0.709821,
+    0.765528
+   ]
+  },
+  "n_pairs_hash_indicator_disagrees_with_score_gt_0": 71,
+  "sanity_rescore_vs_frozen_sbg_v5": {
+   "n_compared": 638,
+   "max_abs_diff": 0.0,
+   "n_exact_within_1e-9": 638
+  }
+ },
+ "V9c_val": {
+  "n_pairs": 432,
+  "n_programs": 11,
+  "n_pairs_missing_hash_or_failed_reextract": 0,
+  "sbg_v5": {
+   "auroc": 0.751372,
+   "ci": [
+    0.706258,
+    0.79356
+   ]
+  },
+  "binary_score_gt_0": {
+   "auroc": 0.717593,
+   "ci": [
+    0.685714,
+    0.743243
+   ]
+  },
+  "trace_hash_inequality": {
+   "auroc": 0.696759,
+   "ci": [
+    0.661905,
+    0.726293
+   ],
+   "frac_differs_CHANGED": 0.9028,
+   "frac_differs_EQUIVALENT": 0.5093
+  },
+  "trace_hash_incl_exception_flag_inequality": {
+   "auroc": 0.696759,
+   "ci": [
+    0.661905,
+    0.726293
+   ]
+  },
+  "n_pairs_hash_indicator_disagrees_with_score_gt_0": 61,
+  "sanity_rescore_vs_frozen_sbg_v5": {
+   "n_compared": 432,
+   "max_abs_diff": 0.0,
+   "n_exact_within_1e-9": 432
+  }
+ }
+}

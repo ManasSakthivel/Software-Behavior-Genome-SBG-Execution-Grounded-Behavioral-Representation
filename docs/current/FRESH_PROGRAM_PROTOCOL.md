@@ -10,7 +10,7 @@
 
 ## 1. Why fresh programs are required
 
-All 64 existing programs (benchmark/corpus, QuixBugs, BugsInPy, regression corpus) have been used in development — their per-pair scores have been committed and analysed. Using any of them in the confirmatory test set would mean the test set is contaminated. The confirmatory test set must consist entirely of programs that:
+All 64 existing programs (benchmark/corpus, QuixBugs, BugsInPy, regression corpus) have been used in development — their per-pair scores have been committed and analysed. Using any of them in the single-frozen-run test set would mean the test set is contaminated. The single-frozen-run test set must consist entirely of programs that:
 
 1. Have never been scored under any SBG protocol.
 2. Were not used to choose the entry-point policy, thresholds, weights, or baselines.

@@ -463,7 +463,7 @@ SBG evaluates six distinct hypotheses (H1–H6) across multiple sub-experiments 
 **Mitigation:**  
 1. Pre-register the primary hypothesis and statistical test for each H1–H6 before conducting experiments.  
 2. Apply Holm-Bonferroni or Benjamini-Hochberg FDR correction to all $p$-values reported across the full experiment family.  
-3. Report adjusted $p$-values and distinguish primary (confirmatory) from secondary (exploratory) analyses.
+3. Report adjusted $p$-values and distinguish primary (single-frozen-run) from secondary (exploratory) analyses.
 
 **Residual risk after mitigation:** LOW — standard statistical practice; fully addressable.
 

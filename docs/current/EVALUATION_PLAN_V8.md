@@ -20,7 +20,7 @@ or publication readiness.
 
 See `TEST_SET_CHRONOLOGY.md`. The 13 v6 test programs have had per-pair scores
 committed and analysed. Any further result on them is exploratory. Reusing them
-for a confirmatory claim would also inherit (a) the SP-2 label defect
+for a single-frozen-run claim would also inherit (a) the SP-2 label defect
 (`BENCHMARK_LABEL_DEFECT_SP2.md`), (b) the entry-point instability
 (`ENTRY_POINT_POLICY.md`), (c) the input-aliasing defect
 (`INPUT_ALIASING_DEFECT.md`).
@@ -29,9 +29,9 @@ for a confirmatory claim would also inherit (a) the SP-2 label defect
 
 | Option | Cost | Consequence |
 |---|---|---|
-| A. Write ≥ 20 new base programs, not derived from the current 64; freeze them before any extraction | High | Only option that supports a confirmatory claim. |
+| A. Write ≥ 20 new base programs, not derived from the current 64; freeze them before any extraction | High | Only option that supports a single-frozen-run claim. |
 | B. Use the existing 13 test programs, report as exploratory | None | Results cannot support "held-out" language. |
-| C. Re-split train/dev/val/test among existing programs | Medium | Still contaminated: every program has been used in development. Not acceptable as confirmatory. |
+| C. Re-split train/dev/val/test among existing programs | Medium | Still contaminated: every program has been used in development. Not acceptable as single-frozen-run. |
 
 Recommendation: A. Sizing: 7 contributing clusters gave a cluster-bootstrap CI
 of width 0.22. At roughly 7-10 pairs-bearing programs, to resolve a 0.10 AUROC

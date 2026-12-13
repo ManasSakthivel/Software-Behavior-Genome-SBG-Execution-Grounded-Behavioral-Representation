@@ -16,6 +16,7 @@ def fill(t):
 # (sentence, ledger ids, status-of-evidence)
 MAY = [
  ("On the same-author synthetic benchmark V10 (638 pairs, 19 programs) the fixed SBG V5 combiner reaches, on same-author synthetic pairs, a pooled AUROC of {A1} {A1.ci} (Holm-adjusted p {A1h}), the frozen primary result; on the validation split V9c-val it is {A2} {A2.ci}.", "A1, A1h, A2", "FROZEN"),
+ ("On V10 matched sets (one CHANGED and one EQUIVALENT member each) the forward edit-size predictor orders the pair correctly in {M1} {M1.ci} of sets against {M2} {M2.ci} for SBG V5; the difference (edit minus SBG V5) is {M3} {M3.ci}, so SBG V5 does not beat edit size on matched sets, and in {P25c} of sets the CHANGED variant has the larger edit.", "M1, M2, M3, P25c", "NEGATIVE"),
  ("In the pre-declared test H4 the gain from adding SBG V5 to edit size plus execution statistics is {A8} {A8.ci} on V10 (raw p {A8p}, Holm p {A8h}); the test did not reject the null and has a minimum detectable effect of about {P29a} AUROC, so it cannot distinguish a small gain from none.", "A8, A8p, A8h, P29a", "NEGATIVE"),
  ("A tuned random forest on execution statistics plus edit size reaches {R1} {R1.ci} on V10, above SBG V5 by {R2.neg}; after a pooled Holm correction the V10 gap is borderline (adjusted p {P71b}) and significant under Benjamini-Hochberg ({P71c}); on V9c-val the forest scores {P21a} against SBG V5, a gap that survives Holm (adjusted p {P71d}).", "R1, R2, P71b, P71c, P21a, P21b, P71d", "EXPLORATORY"),
  ("The V10 headline is sensitive to exact-zero scores and moves by a few hundredths under tie handling: counting ties pessimistically gives {P24a}, optimistically {P24b}, and excluding every pair with an exact-zero score gives {P24f} {P24f.ci}; on V9c-val the same exclusion gives {P24j} {P24j.ci}.", "A1, P24a, P24b, P24f, P24j, Z1, Z2, Z3", "EXPLORATORY"),
@@ -63,7 +64,7 @@ def main():
             "## 5. Notes", "",
             "- Status words: FROZEN = pre-declared and frozen before scoring; NEGATIVE = original result below chance or null, kept in main tables; EXPLORATORY = analysis run after seeing data (labelled as such in the manuscript); QUALITATIVE/FROZEN-CODE-LIMITATION = no or non-numeric evidence.",
             "- Where a result admits two readings, the less favourable to SBG is used (decision D9). The V10 headline is therefore presented with its tie and zero sensitivity (M4) next to it.",
-            "- All numbers in the MAY table trace to `claims.yaml`; IDs without a reproduction by the Gate 0 criterion are `NOT_REPRODUCED` in the ledger and the reproduction deviations are in `PUBLISHED_PROTOCOL_GAP.md`.",
+            "- All numbers in the MAY table trace to `claims.yaml`; reproduction status per ID (REGENERATED_IDENTICAL, REGENERATED_WITH_DEVIATION, AUDIT_REDERIVED, NOT_REGENERATED = no independent re-run recorded) is in the ledger and the reproduction deviations are in `PUBLISHED_PROTOCOL_GAP.md`.",
             "- A human must approve: the framing in section 1, each MAY sentence, the NOT list, and whether any section-4 candidate is adopted."]
     (R/"reports/readiness/CLAIM_DECISION.md").write_text("\n".join(out)+"\n")
     left = re.findall(r"\{[A-Za-z0-9_.]+\}", "\n".join(out))
