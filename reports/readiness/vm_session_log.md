@@ -1,6 +1,6 @@
 
 ## Phase 0.5 (container) VM commands
-Host root@<vm-redacted>, key auth (BatchMode). Work dir /root/sbg_work/.
+Host root@<VM-HOST-REDACTED>, key auth (BatchMode). Work dir /root/sbg_work/.
 | # | Command (abridged) | Exit |
 |---|---|---|
 | 1 | `uname -m; free -m; podman pull --arch s390x docker.io/library/python:3.13-slim` | 0 (s390x, 1731 MB total) |
