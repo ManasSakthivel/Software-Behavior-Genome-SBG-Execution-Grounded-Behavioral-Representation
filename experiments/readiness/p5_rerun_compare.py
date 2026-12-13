@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """P5 (a): compare unloaded re-runs of the ORIGINAL QuixBugs / BugsInPy harnesses (scratch copies of HEAD) with the frozen artifacts.
-Usage: p5_rerun_compare.py LABEL=ROOT [LABEL=ROOT ...]   ROOT/P5_META.json holds interpreter build string + image digest + load notes.
+Usage: p5_rerun_compare.py LABEL=ROOT[,ROOT2] ...  (QuixBugs root and BugsInPy root of one run, comma-separated)   each ROOT/P5_META.json holds interpreter build string + image digest + load notes.
 Adapted from p2_13_aliasing_impact.py (that file is not edited).  Headline AUROC definitions: QuixBugs = all evaluated canonical pairs
 (frozen QUIXBUGS_output_free_v7.json: 0.387723); BugsInPy = VALID set (evaluated and (negative or observable)); 0.409917.
 AUROC = sbg.statistics.auroc; CI = sbg.statistics.cluster_bootstrap_ci (seed 42, 2000, cluster = program / bug).
@@ -24,9 +24,9 @@ def main():
     runs = dict(a.split("=", 1) for a in sys.argv[1:])
     out = {"label": "P5(a): unloaded re-runs of original harnesses; EXPLORATORY diagnostics of reproducibility (headline numbers unchanged)", "runs": {}}
     for lab, root in runs.items():
-        root = pathlib.Path(root); meta = json.loads((root / "P5_META.json").read_text()); res = {"meta": meta, "datasets": {}}
+        roots = [pathlib.Path(x) for x in root.split(",")]; meta = {x.name: json.loads((x / "P5_META.json").read_text()) for x in roots}; res = {"meta": meta, "datasets": {}}
         for name, (f, kind, regime) in DS.items():
-            fz = {r["pair_id"]: r for r in jl(R / f)}; fp = root / f
+            fz = {r["pair_id"]: r for r in jl(R / f)}; fp = next((x / f for x in roots if (x / f).exists()), roots[0] / f)
             if not fp.exists(): res["datasets"][name] = {"status": "NOT_RUN"}; continue
             rn = {r["pair_id"]: r for r in jl(fp)}
             fe = {i for i, r in fz.items() if ok(r, kind)}; re_ = {i for i, r in rn.items() if ok(r, kind)}
@@ -51,7 +51,7 @@ def main():
         for name, d in res["datasets"].items():
             if d.get("status"): L.append(f"| {name} | {lab} | | NOT RUN | | | | | | |"); continue
             ci = lambda s: f'{f4(s["auroc"])} [{f4(s["ci95"][0])}, {f4(s["ci95"][1])}]'
-            L.append(f'| {name} | {lab} | {res["meta"]["interpreter"]} | {d["evaluated_frozen"]} / {d["evaluated_rerun"]} | {len(d["only_in_frozen"])} / {len(d["only_in_rerun"])} | '
+            L.append(f'| {name} | {lab} | {list(res["meta"].values())[0]["interpreter"][:40]} | {d["evaluated_frozen"]} / {d["evaluated_rerun"]} | {len(d["only_in_frozen"])} / {len(d["only_in_rerun"])} | '
                      f'{ci(d["frozen_own_set"])} | {ci(d["rerun_own_set"])} | {f4(d["frozen_common"]["auroc"])} / {f4(d["rerun_common"]["auroc"])} (n={d["common"]}) | '
                      f'{d["per_key"]["sbg_v5"]["n_pairs_changed"]} | {d["per_key"]["sbg_v5"]["max_abs_diff"]} |')
     L += ["", "Run metadata (from P5_META.json of each scratch copy):", ""]

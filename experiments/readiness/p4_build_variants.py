@@ -267,7 +267,7 @@ def main():
                     mk = ("mut", bid, sc)
                     if mk not in cands:
                         continue
-                    m = rec1[ek if False else mk] if mk in rec1 else None
+                    m = rec1.get(mk)
                     if m is None or not p4_oracle.usable(m) or not same_iface(m, b) or not p4_oracle.compare(b, m)["b1_diff_inputs"]:
                         continue
                     try:
