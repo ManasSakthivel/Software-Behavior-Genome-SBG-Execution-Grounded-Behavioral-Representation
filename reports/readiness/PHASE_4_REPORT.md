@@ -1,6 +1,6 @@
 # Phase 4 report: independent evaluation set, preparation only
 
-Gate: PASS for preparation (all deliverables exist; no SBG, component or baseline score exists on the new programs). The frozen scoring run is NOT RUN: waits for the lead.
+Gate: PASS for preparation (Amendment 1 below supersedes the manifest and harness described here; the manifest must be rebuilt) (all deliverables exist; no SBG, component or baseline score exists on the new programs). The frozen scoring run is NOT RUN: waits for the lead.
 
 ## Built
 * Preregistration: `docs/current/EVALUATION_PLAN_INDEPENDENT.md` (hypotheses H1-H6 as in evaluate_v10, AUROC + program-cluster bootstrap seed 42 / 2000, Holm, ties/zeros, MDE, exclusions, stop rules).
@@ -35,3 +35,15 @@ It verifies the manifest, refuses if `artifacts/independent` is non-empty, score
 
 ## No-score check
 No file under `benchmark/independent` or `artifacts/independent` contains a predictor score: `artifacts/independent` does not exist; `tests/test_p4_dataset.py::test_no_predictor_score_in_new_data` passes; a grep for `"sbg_v5"`/`"auroc"` keys over `benchmark/independent` found nothing. Edit-size per-pair values were never written (only aggregate overlap).
+
+## Amendment 1 (2026-12-13, before any scoring; disclosed deviation following red-team review R1-R10)
+Nothing was scored on `benchmark/independent`; `artifacts/independent` is absent. Plan text: `docs/current/EVALUATION_PLAN_INDEPENDENT.md`, section "Amendment 1" (new comparators, outcome table, crash rule; "confirmatory" wording replaced).
+* New pre-stated comparators in the one-shot run: (a) matched-set concordance, co-primary with pooled AUROC (claims M1/M2/M3 are the V10 analogue); (b) trace-hash inequality (raw and function-name-canonicalised), computed by wrapping the frozen `extract_temporal` in the worker (no p3 script exists; no frozen file edited); (c) tuned execution-statistics random forests RF_X and RF_EX fitted on v9c train+dev only (`p4_export_forest.py`, hyperparameters equal to P2.1's choice, max_depth None / min_samples_leaf 5), exported to `benchmark/independent/FOREST_RF.json` (2.1 MB, stdlib-only), predictions bit-for-bit identical to scikit-learn 1.7.2 on 638 V10 pairs (`artifacts/readiness/P4_FOREST_EXPORT.json`), evaluated by `p4_forest_predict.py`.
+* Harness: `--rehearsal`, `--write-fixture`, single pipeline function shared by rehearsal and frozen run, write guards, crash handling, interpreter-version check against the manifest. Rehearsal results: `reports/readiness/REHEARSAL_REPORT.md`; tests: `tests/test_p4_rehearsal.py` (29 passed in the container together with the two older P4 test files).
+* Manifest script ready for the lead: extra files (Containerfile, REPRODUCE.md, FOREST_RF.json, REHEARSAL_FIXTURE.json), `environment` record (image digest `sha256:<64 hex>`, interpreter version) from `--image-digest/--interpreter-version` or `--env-file`; `verify` fails when missing. State now: `verify` FAILS (expected: the manifest was not rebuilt; plan, harness, scripts and tests changed and new files are not in it). The lead must run `p4_freeze_manifest.py build --image-digest ... --interpreter-version ...` after Containerfile and REPRODUCE.md settle, then create the annotated tag.
+* Run command (unchanged):
+```
+cd /Users/manassakthivel/Desktop/SBGFINAL/sbg && mkdir -p artifacts/independent && podman run --rm --network none --memory 6g --cpus 4 -v $PWD:/repo:ro -v $PWD/artifacts/independent:/repo/artifacts/independent:rw --userns keep-id -e PYTHONHASHSEED=0 -w /repo localhost/sbg-repro:local python -B experiments/readiness/p4_score_independent.py --score --confirm-frozen-run
+```
+* Crash rule: if `--score` fails before any file is written into `artifacts/independent`, fix and rerun is allowed and must be logged here (failure, fix, new manifest if a hashed file changed); if any file was written, no rerun is allowed and the partial output (with `RUN_ERROR.json`) is reported as is.
+

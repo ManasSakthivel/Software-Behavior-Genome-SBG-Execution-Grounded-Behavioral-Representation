@@ -4,7 +4,10 @@ import csv
 import hashlib
 import json
 import pathlib
+import sys
 import collections
+
+import pytest
 
 REPO = pathlib.Path(__file__).resolve().parents[1]
 IND = REPO / "benchmark" / "independent"
@@ -15,6 +18,7 @@ def jl(p):
     return [json.loads(l) for l in p.read_text().splitlines() if l.strip()]
 
 
+@pytest.mark.skipif(sys.version_info < (3, 13), reason='independent-set programs target CPython 3.13; run in the 3.13 container')
 def test_pairs_labels_consistent():
     pairs, labels = jl(IND / "pairs.jsonl"), {l["pair_id"]: l for l in jl(IND / "labels.jsonl")}
     assert len(pairs) == len(labels) > 0
